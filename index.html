@@ -1,0 +1,2181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Green Garden Landscape Consultancy | Landscaping in Hyderabad</title>
+<meta name="description" content="Explore Green Garden Landscape Consultancy for landscaping and gardening enquiries in Hafeezpet, Hyderabad. Contact us to discuss your outdoor space.">
+<meta name="theme-color" content="#0c160f">
+<meta property="og:title" content="Green Garden Landscape Consultancy | Landscaping in Hyderabad">
+<meta property="og:description" content="Explore Green Garden Landscape Consultancy for landscaping and gardening enquiries in Hafeezpet, Hyderabad. Contact us to discuss your outdoor space.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/hero.webp">
+<meta property="og:locale" content="en_IN">
+<meta name="robots" content="index, follow">
+<link rel="preload" as="image" href="assets/hero.webp" fetchpriority="high">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c160f'/%3E%3Cpath d='M32 50c0-14 4-24 16-30-2 14-6 24-16 30zm0 0c0-10-3-18-12-23 1 10 4 18 12 23z' fill='%23cfe3b2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,420;0,9..144,520;0,9..144,600;1,9..144,460&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Green Garden Landscape Consultancy",
+  "description": "Landscaping and gardening enquiries in Hafeezpet, Hyderabad. Contact us to discuss your outdoor space.",
+  "telephone": "+917093143507",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Gachibowli - Miyapur Road, Allwyn X Road, Indra Reddy Allwyn Colony, Hafeezpet",
+    "addressLocality": "Hyderabad",
+    "addressRegion": "Telangana",
+    "postalCode": "500049",
+    "addressCountry": "IN"
+  },
+  "geo": { "@type": "GeoCoordinates", "latitude": 17.4919919, "longitude": 78.3520977 },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "00:00", "closes": "23:59" }
+  ]
+}
+</script>
+<style>
+/* ============================================================
+   GREEN GARDEN LANDSCAPE CONSULTANCY — design system
+   Palette: deep pine greens, warm limestone, bronze accents
+   Type: Fraunces (display) + Manrope (body)
+   ============================================================ */
+:root{
+  --ink:#0b150e;
+  --pine:#122419;
+  --moss:#1d3a27;
+  --leaf:#3f6b4a;
+  --sage:#9db89a;
+  --lime:#cfe3b2;
+  --limestone:#f4f0e5;
+  --cream:#faf8f1;
+  --sand:#e5dcc6;
+  --bronze:#c08e55;
+  --bronze-soft:#d9b285;
+  --tx-dark:#1a2119;
+  --tx-mut:#5c685c;
+  --tx-light:#eef2e8;
+  --tx-light-mut:#b7c3b0;
+  --line-d:rgba(238,242,232,.14);
+  --line-l:rgba(26,33,25,.14);
+  --ff-display:"Fraunces",Georgia,"Times New Roman",serif;
+  --ff-body:"Manrope",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --rad:18px;
+  --wrap:1240px;
+  --nav-h:76px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--ff-body);
+  background:var(--ink);
+  color:var(--tx-light);
+  line-height:1.6;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;background:none;border:none;color:inherit}
+::selection{background:var(--bronze);color:var(--ink)}
+.wrap{width:min(var(--wrap),92%);margin-inline:auto}
+section{position:relative}
+.skip{position:fixed;top:-60px;left:16px;z-index:300;background:var(--bronze);color:var(--ink);padding:.7rem 1.2rem;border-radius:8px;font-weight:700;transition:top .3s}
+.skip:focus{top:14px}
+:focus-visible{outline:2px solid var(--bronze);outline-offset:3px;border-radius:4px}
+
+/* ---------- shared type ---------- */
+.eyebrow{
+  font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;font-weight:600;
+  color:var(--bronze);display:inline-flex;align-items:center;gap:.9rem;
+}
+.eyebrow::before{content:"";width:34px;height:1px;background:currentColor;opacity:.7}
+.h-display{
+  font-family:var(--ff-display);font-weight:520;line-height:1.04;
+  letter-spacing:-.015em;font-size:clamp(2.4rem,5.6vw,4.6rem);
+}
+.h-sec{
+  font-family:var(--ff-display);font-weight:520;line-height:1.08;
+  letter-spacing:-.01em;font-size:clamp(1.9rem,3.6vw,3.1rem);
+}
+.h-sec em{font-style:italic;font-weight:460;color:var(--bronze-soft)}
+.on-light .h-sec em{color:#8a6a3f}
+.lede{font-size:clamp(1.02rem,1.35vw,1.18rem);max-width:56ch}
+.mut{opacity:.72}
+.sec-head{display:grid;gap:1.1rem;max-width:720px;margin-bottom:clamp(2.4rem,5vw,4.2rem)}
+.sec-pad{padding:clamp(4.5rem,9vw,8.5rem) 0}
+.dark{background:var(--ink)}
+.pine{background:var(--pine)}
+.light{background:var(--limestone);color:var(--tx-dark)}
+.cream{background:var(--cream);color:var(--tx-dark)}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:.65rem;
+  padding:.95rem 1.7rem;border-radius:999px;font-weight:700;font-size:.95rem;
+  letter-spacing:.01em;transition:transform .35s var(--ease),background .35s,color .35s,box-shadow .35s;
+  will-change:transform;
+}
+.btn svg{width:17px;height:17px;transition:transform .35s var(--ease)}
+.btn:hover svg{transform:translateX(4px)}
+.btn-solid{background:var(--bronze);color:var(--ink)}
+.btn-solid:hover{background:var(--bronze-soft);transform:translateY(-2px);box-shadow:0 14px 34px -14px rgba(192,142,85,.55)}
+.btn-ghost{border:1px solid var(--line-d);color:var(--tx-light)}
+.btn-ghost:hover{border-color:var(--bronze);color:var(--bronze-soft);transform:translateY(-2px)}
+.on-light .btn-ghost,.light .btn-ghost,.cream .btn-ghost{border-color:var(--line-l);color:var(--tx-dark)}
+.light .btn-ghost:hover,.cream .btn-ghost:hover{border-color:#8a6a3f;color:#8a6a3f}
+.btn-wa{background:#1f8f4e;color:#fff}
+.btn-wa:hover{background:#25a55b;transform:translateY(-2px);box-shadow:0 14px 34px -14px rgba(37,165,91,.5)}
+
+/* ---------- nav ---------- */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--bronze),var(--lime));z-index:210}
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;height:var(--nav-h);
+  display:flex;align-items:center;
+  transition:background .4s,box-shadow .4s,backdrop-filter .4s;
+}
+.nav.scrolled{background:rgba(11,21,14,.82);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line-d)}
+.nav-in{width:min(1360px,94%);margin-inline:auto;display:flex;align-items:center;gap:2rem}
+.logo{display:flex;flex-direction:column;line-height:1.05}
+.logo b{font-family:var(--ff-display);font-weight:600;font-size:1.28rem;letter-spacing:.04em}
+.logo span{font-size:.56rem;letter-spacing:.42em;text-transform:uppercase;color:var(--sage);font-weight:600}
+.nav-links{display:flex;gap:1.9rem;margin-left:auto;list-style:none}
+.nav-links a{
+  font-size:.85rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--tx-light-mut);
+  position:relative;padding:.4rem 0;transition:color .3s;
+}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--bronze);transition:width .35s var(--ease)}
+.nav-links a:hover,.nav-links a.active{color:var(--tx-light)}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.nav-cta{margin-left:.5rem;padding:.7rem 1.35rem;font-size:.85rem}
+.burger{display:none;margin-left:auto;width:44px;height:44px;position:relative;z-index:230}
+.burger i,.burger i::before,.burger i::after{
+  content:"";position:absolute;left:10px;right:10px;height:2px;background:var(--tx-light);transition:transform .4s var(--ease),top .4s,opacity .3s;
+}
+.burger i{top:50%}
+.burger i::before{left:0;right:0;top:-8px}
+.burger i::after{left:0;right:0;top:8px}
+body.menu-open .burger i{background:transparent}
+body.menu-open .burger i::before{top:0;transform:rotate(45deg)}
+body.menu-open .burger i::after{top:0;transform:rotate(-45deg)}
+.m-menu{
+  position:fixed;inset:0;z-index:220;background:rgba(11,21,14,.97);backdrop-filter:blur(10px);
+  display:flex;flex-direction:column;justify-content:center;padding:0 8%;
+  opacity:0;pointer-events:none;transition:opacity .45s var(--ease);
+}
+body.menu-open .m-menu{opacity:1;pointer-events:auto}
+.m-menu a{
+  font-family:var(--ff-display);font-size:clamp(1.7rem,6vw,2.6rem);font-weight:520;
+  padding:.55rem 0;border-bottom:1px solid var(--line-d);
+  display:flex;justify-content:space-between;align-items:center;
+  transform:translateY(18px);opacity:0;transition:transform .6s var(--ease),opacity .6s;
+}
+body.menu-open .m-menu a{transform:none;opacity:1}
+.m-menu a span{font-size:.8rem;font-family:var(--ff-body);color:var(--bronze);letter-spacing:.2em}
+.m-menu .btn{margin-top:2rem;align-self:flex-start}
+
+/* ---------- hero ---------- */
+.hero{min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:var(--ink);perspective:1200px}
+.hero-bg{position:absolute;inset:-8% 0;transform-style:preserve-3d}
+.hl{position:absolute;inset:-4%;background:url("assets/hero-scene.webp") center 42%/cover no-repeat;will-change:transform;transform:scale(1.16)}
+.hl-base{inset:0;background:url("assets/hero.webp") center 62%/cover no-repeat;transform:none}
+.hl-sky{mask-image:linear-gradient(180deg,#000 0%,#000 46%,transparent 63%);-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 46%,transparent 63%)}
+.hl-far{mask-image:linear-gradient(180deg,transparent 22%,#000 36%,#000 58%,transparent 71%);-webkit-mask-image:linear-gradient(180deg,transparent 22%,#000 36%,#000 58%,transparent 71%)}
+.hl-mid{mask-image:linear-gradient(180deg,transparent 44%,#000 57%,#000 75%,transparent 86%);-webkit-mask-image:linear-gradient(180deg,transparent 44%,#000 57%,#000 75%,transparent 86%)}
+.hl-near{mask-image:linear-gradient(180deg,transparent 64%,#000 79%,#000 100%);-webkit-mask-image:linear-gradient(180deg,transparent 64%,#000 79%,#000 100%)}
+.hl-haze{position:absolute;left:-10%;right:-10%;top:30%;height:55%;pointer-events:none;background:radial-gradient(120% 100% at 50% 100%,rgba(26,47,32,.5),transparent 70%);animation:hazeDrift 14s ease-in-out infinite alternate}
+@keyframes hazeDrift{from{transform:translate3d(-2%,1.5%,0)}to{transform:translate3d(2%,-1.5%,0)}}
+.hl-rays{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 52%,rgba(255,190,120,.15) 70%,transparent 86%);mix-blend-mode:screen;animation:raysSway 11s ease-in-out infinite alternate}
+@keyframes raysSway{from{opacity:.55;transform:translateX(-1.5%)}to{opacity:1;transform:translateX(1.5%)}}
+.hero-shade{position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(11,21,14,.62) 0%,rgba(11,21,14,.18) 38%,rgba(11,21,14,.55) 72%,rgba(11,21,14,.94) 100%)}
+#fireflies{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.75}
+.hero-in{position:relative;z-index:3;padding-bottom:clamp(4rem,9vh,7rem)}
+.hero .eyebrow{color:var(--lime)}
+.hero h1{
+  font-family:var(--ff-display);font-weight:520;letter-spacing:-.02em;line-height:.98;
+  font-size:clamp(3rem,9.2vw,7.6rem);margin:1.3rem 0 1.4rem;max-width:12ch;
+}
+.hero h1 em{font-style:italic;font-weight:460;color:var(--lime)}
+.hero p.lede{color:var(--tx-light);opacity:.86}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2.3rem}
+.scroll-cue{
+  position:absolute;right:4%;bottom:2.2rem;z-index:3;display:flex;flex-direction:column;align-items:center;gap:.7rem;
+  font-size:.62rem;letter-spacing:.34em;text-transform:uppercase;color:var(--tx-light-mut);writing-mode:vertical-rl;
+}
+.scroll-cue i{width:1px;height:56px;background:var(--line-d);position:relative;overflow:hidden}
+.scroll-cue i::after{content:"";position:absolute;top:-40%;left:0;width:100%;height:40%;background:var(--bronze);animation:cue 2.2s var(--ease) infinite}
+@keyframes cue{0%{top:-40%}100%{top:110%}}
+
+/* ---------- marquee ---------- */
+.marquee{background:var(--pine);border-block:1px solid var(--line-d);overflow:hidden;padding:1.15rem 0}
+.marquee-track{display:flex;gap:3.2rem;width:max-content;animation:mq 42s linear infinite}
+.marquee span{
+  font-family:var(--ff-display);font-style:italic;font-weight:460;font-size:1.05rem;color:var(--sage);
+  display:flex;align-items:center;gap:3.2rem;white-space:nowrap;
+}
+.marquee span::after{content:"✦";font-style:normal;font-size:.7rem;color:var(--bronze)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- about ---------- */
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2.5rem,6vw,6rem);align-items:start}
+.about-sticky{position:sticky;top:calc(var(--nav-h) + 2rem)}
+.about-fig{margin-top:2.4rem;border-radius:var(--rad);overflow:hidden;position:relative}
+.about-fig img{width:100%;height:clamp(260px,34vw,430px);object-fit:cover;transform:scale(1.04);transition:transform 1.2s var(--ease)}
+.about-fig:hover img{transform:scale(1.09)}
+.about-fig figcaption{
+  position:absolute;left:1rem;bottom:1rem;background:rgba(11,21,14,.72);backdrop-filter:blur(8px);
+  padding:.5rem 1rem;border-radius:999px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);
+}
+.caps{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2rem}
+.caps li{
+  list-style:none;border:1px solid var(--line-l);border-radius:999px;padding:.5rem 1.1rem;
+  font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--tx-mut);
+  transition:background .3s,color .3s,border-color .3s;
+}
+.caps li:hover{background:var(--moss);color:var(--lime);border-color:var(--moss)}
+.about-copy p+p{margin-top:1.2rem}
+.about-copy .h-sec{margin-bottom:1.6rem}
+.stats-qual{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line-l);border:1px solid var(--line-l);border-radius:var(--rad);overflow:hidden;margin-top:2.6rem}
+.stats-qual div{background:var(--cream);padding:1.5rem 1.6rem}
+.stats-qual b{font-family:var(--ff-display);font-size:1.25rem;font-weight:600;display:block;margin-bottom:.3rem}
+.stats-qual small{color:var(--tx-mut);font-size:.85rem;line-height:1.5;display:block}
+
+/* ---------- before / after ---------- */
+.ba-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1.5rem;margin-bottom:2.6rem}
+.ba-stage{
+  position:relative;border-radius:calc(var(--rad) + 6px);overflow:hidden;
+  height:clamp(340px,62vw,640px);user-select:none;touch-action:pan-y;
+  box-shadow:0 40px 90px -40px rgba(0,0,0,.7);
+}
+.ba-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba-before{clip-path:inset(0 calc(100% - var(--ba,52%)) 0 0)}
+.ba-handle{
+  position:absolute;top:0;bottom:0;left:var(--ba,52%);width:2px;background:#fff;transform:translateX(-1px);
+  cursor:ew-resize;z-index:4;
+}
+.ba-handle::before{
+  content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:52px;height:52px;border-radius:50%;background:#fff;
+  box-shadow:0 8px 26px rgba(0,0,0,.4);
+  background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 52 52"><path d="M20 26l-6 0m0 0l4-4m-4 4l4 4M32 26l6 0m0 0l-4-4m4 4l-4 4" stroke="%230b150e" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+}
+.ba-handle:focus-visible{outline:none}
+.ba-handle:focus-visible::before{outline:3px solid var(--bronze);outline-offset:3px}
+.ba-tag{
+  position:absolute;top:1.1rem;z-index:3;padding:.45rem 1.05rem;border-radius:999px;
+  font-size:.68rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;
+  background:rgba(11,21,14,.66);backdrop-filter:blur(6px);color:var(--tx-light);
+}
+.ba-tag.before{left:1.1rem}
+.ba-tag.after{right:1.1rem;background:rgba(192,142,85,.9);color:var(--ink)}
+.ba-note{margin-top:1.3rem;font-size:.85rem;color:var(--tx-light-mut);display:flex;gap:.7rem;align-items:center}
+.ba-note svg{width:15px;height:15px;flex:none;color:var(--bronze)}
+
+/* ---------- services ---------- */
+.svc-list{border-top:1px solid var(--line-l)}
+.svc-row{border-bottom:1px solid var(--line-l);position:relative}
+.svc-row-head{
+  width:100%;display:grid;grid-template-columns:74px 1fr auto;align-items:center;gap:1.4rem;
+  padding:1.7rem 0;text-align:left;transition:padding-left .45s var(--ease);
+}
+.svc-row-head:hover{padding-left:.8rem}
+.svc-num{font-family:var(--ff-display);font-style:italic;color:#8a6a3f;font-size:1rem}
+.svc-name{font-family:var(--ff-display);font-weight:520;font-size:clamp(1.35rem,2.6vw,2rem);letter-spacing:-.01em;transition:color .3s}
+.svc-row-head:hover .svc-name{color:#7d5f37}
+.svc-toggle{
+  width:42px;height:42px;border-radius:50%;border:1px solid var(--line-l);display:grid;place-items:center;
+  transition:background .3s,transform .45s var(--ease),border-color .3s;
+}
+.svc-toggle svg{width:15px;height:15px;transition:transform .45s var(--ease)}
+.svc-row.open .svc-toggle{background:var(--moss);border-color:var(--moss);color:var(--lime)}
+.svc-row.open .svc-toggle svg{transform:rotate(45deg)}
+.svc-body{max-height:0;overflow:hidden;transition:max-height .6s var(--ease)}
+.svc-body-in{padding:0 0 2rem 74px;display:grid;gap:1rem;max-width:760px}
+.svc-body p{color:var(--tx-mut)}
+.svc-chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.svc-chips span{
+  font-size:.76rem;font-weight:600;letter-spacing:.05em;padding:.38rem .85rem;border-radius:999px;
+  background:var(--sand);color:#5c5138;
+}
+.svc-thumb{display:none}
+#svc-preview{
+  position:fixed;z-index:150;width:300px;height:210px;border-radius:14px;object-fit:cover;pointer-events:none;
+  opacity:0;transform:scale(.92) rotate(-2deg);transition:opacity .3s var(--ease),transform .45s var(--ease);
+  box-shadow:0 30px 60px -20px rgba(0,0,0,.45);top:0;left:0;
+}
+#svc-preview.on{opacity:1;transform:scale(1) rotate(0)}
+
+/* ---------- projects (horizontal) ---------- */
+#projects{background:var(--pine)}
+.proj-sticky{display:flex;flex-direction:column;justify-content:center}
+@media (min-width:1025px){
+  .proj-sticky{position:sticky;top:0;height:100vh;overflow:hidden}
+}
+.proj-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;width:min(var(--wrap),92%);margin:0 auto 2.4rem}
+.proj-head .mut{max-width:34ch;font-size:.9rem}
+.proj-track{display:flex;gap:clamp(1.2rem,3vw,2.6rem);padding:0 max(4vw,calc((100vw - var(--wrap))/2)) 1rem;will-change:transform}
+.proj-card{
+  flex:0 0 auto;width:min(680px,78vw);border-radius:var(--rad);overflow:hidden;position:relative;
+  background:var(--moss);display:flex;flex-direction:column;
+}
+.proj-media{position:relative;overflow:hidden;aspect-ratio:4/3}
+.proj-media img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
+.proj-card:hover .proj-media img{transform:scale(1.06)}
+.proj-cat{
+  position:absolute;top:1rem;left:1rem;background:rgba(11,21,14,.68);backdrop-filter:blur(6px);
+  color:var(--lime);font-size:.66rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+  padding:.5rem 1rem;border-radius:999px;
+}
+.proj-info{padding:1.5rem 1.6rem 1.7rem;display:grid;gap:.55rem}
+.proj-info h3{font-family:var(--ff-display);font-weight:520;font-size:1.45rem}
+.proj-info p{color:var(--tx-light-mut);font-size:.92rem;max-width:52ch}
+.proj-meta{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);margin-top:.4rem}
+.proj-note{width:min(var(--wrap),92%);margin:2.2rem auto 0;font-size:.82rem;color:var(--tx-light-mut);opacity:.8}
+
+/* ---------- process ---------- */
+.proc-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(2.5rem,6vw,6rem)}
+.proc-sticky{position:sticky;top:calc(var(--nav-h) + 2rem);align-self:start}
+.steps{position:relative;padding-left:2.2rem}
+.steps::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:1px;background:var(--line-l)}
+.steps-fill{position:absolute;left:9px;top:8px;width:1px;height:0;background:var(--bronze);transition:height .2s linear}
+.step{position:relative;padding:1.35rem 0;display:grid;grid-template-columns:56px 1fr;gap:1.2rem;align-items:start}
+.step-dot{
+  width:19px;height:19px;border-radius:50%;border:1px solid var(--line-l);background:var(--limestone);
+  position:absolute;left:-2.2rem;top:1.85rem;margin-left:0;transition:background .4s,border-color .4s,box-shadow .4s;
+}
+.step.in .step-dot{background:var(--bronze);border-color:var(--bronze);box-shadow:0 0 0 5px rgba(192,142,85,.18)}
+.step b{font-family:var(--ff-display);font-weight:600;font-size:1.05rem;color:#8a6a3f}
+.step h3{font-family:var(--ff-display);font-weight:520;font-size:1.35rem;margin-bottom:.3rem}
+.step p{color:var(--tx-mut);font-size:.94rem;max-width:52ch}
+
+/* ---------- commitments ---------- */
+.commit-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.commit{
+  background:var(--pine);border:1px solid var(--line-d);border-radius:var(--rad);padding:1.9rem 1.7rem;
+  transition:transform .5s var(--ease),border-color .4s,background .4s;
+}
+.commit:hover{transform:translateY(-8px);border-color:rgba(192,142,85,.5);background:#152c1e}
+.commit i{
+  font-style:normal;font-family:var(--ff-display);font-size:.95rem;color:var(--bronze);display:block;margin-bottom:1.2rem;
+}
+.commit h3{font-family:var(--ff-display);font-weight:520;font-size:1.22rem;margin-bottom:.55rem}
+.commit p{font-size:.9rem;color:var(--tx-light-mut)}
+
+/* ---------- audience split ---------- */
+.aud-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+.aud-card{position:relative;border-radius:var(--rad);overflow:hidden;min-height:460px;display:flex;align-items:flex-end}
+.aud-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.aud-card:hover img{transform:scale(1.05)}
+.aud-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,21,14,.05) 30%,rgba(11,21,14,.88) 100%)}
+.aud-in{position:relative;z-index:2;padding:2rem;width:100%}
+.aud-in .eyebrow{color:var(--lime)}
+.aud-in h3{font-family:var(--ff-display);font-weight:520;font-size:clamp(1.5rem,2.6vw,2.1rem);margin:.7rem 0 .6rem}
+.aud-in p{color:var(--tx-light);opacity:.85;font-size:.95rem;max-width:44ch;margin-bottom:1.4rem}
+.aud-list{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.6rem}
+.aud-list span{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(238,242,232,.3);border-radius:999px;padding:.4rem .9rem;color:var(--tx-light)}
+
+/* ---------- plans ---------- */
+.plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.plan{
+  border:1px solid var(--line-l);border-radius:var(--rad);padding:2.1rem 1.9rem;background:var(--cream);
+  display:flex;flex-direction:column;transition:transform .5s var(--ease),box-shadow .5s,border-color .4s;
+}
+.plan:hover{transform:translateY(-8px);box-shadow:0 30px 60px -30px rgba(26,33,25,.28)}
+.plan.featured{background:var(--pine);color:var(--tx-light);border-color:var(--pine)}
+.plan.featured:hover{box-shadow:0 30px 60px -30px rgba(18,36,25,.55)}
+.plan .tag{font-size:.66rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--bronze)}
+.plan h3{font-family:var(--ff-display);font-weight:520;font-size:1.6rem;margin:.7rem 0 .4rem}
+.plan .price{font-size:.85rem;color:var(--tx-mut);margin-bottom:1.4rem}
+.plan.featured .price{color:var(--tx-light-mut)}
+.plan ul{list-style:none;display:grid;gap:.65rem;margin-bottom:1.8rem}
+.plan li{display:flex;gap:.7rem;font-size:.92rem;align-items:flex-start}
+.plan li svg{width:15px;height:15px;flex:none;margin-top:.28rem;color:var(--bronze)}
+.plan .btn{margin-top:auto;justify-content:center}
+.plans-note{text-align:center;margin-top:2rem;font-size:.88rem;color:var(--tx-mut)}
+
+/* ---------- gallery ---------- */
+.gal{columns:3 300px;column-gap:1.1rem}
+.gal figure{
+  break-inside:avoid;margin-bottom:1.1rem;border-radius:14px;overflow:hidden;position:relative;cursor:zoom-in;
+}
+.gal img{width:100%;transition:transform 1s var(--ease)}
+.gal figure:hover img{transform:scale(1.06)}
+.gal figcaption{
+  position:absolute;inset:auto 0 0 0;padding:2.2rem 1.1rem .9rem;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;
+  background:linear-gradient(180deg,transparent,rgba(11,21,14,.8));color:var(--tx-light);
+  opacity:0;transform:translateY(8px);transition:opacity .4s,transform .5s var(--ease);
+}
+.gal figure:hover figcaption{opacity:1;transform:none}
+dialog#lightbox{
+  border:none;background:transparent;max-width:none;max-height:none;padding:0;width:100vw;height:100vh;
+}
+dialog#lightbox::backdrop{background:rgba(11,21,14,.94)}
+.lb-wrap{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:3rem 5vw}
+.lb-wrap img{max-width:100%;max-height:78vh;border-radius:12px;object-fit:contain}
+.lb-cap{color:var(--tx-light-mut);font-size:.85rem;letter-spacing:.12em;text-transform:uppercase}
+.lb-ctrl{display:flex;gap:1rem}
+.lb-ctrl button,.lb-close{
+  width:48px;height:48px;border-radius:50%;border:1px solid var(--line-d);color:var(--tx-light);
+  display:grid;place-items:center;font-size:1.1rem;transition:background .3s,border-color .3s;
+}
+.lb-ctrl button:hover,.lb-close:hover{background:var(--moss);border-color:var(--moss)}
+.lb-close{position:absolute;top:1.4rem;right:1.6rem}
+
+/* ---------- insights ---------- */
+.ins-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.ins-card{
+  border:1px solid var(--line-l);border-radius:var(--rad);padding:2rem 1.8rem;background:var(--limestone);
+  display:flex;flex-direction:column;gap:.8rem;transition:transform .5s var(--ease),box-shadow .5s;
+}
+.ins-card:hover{transform:translateY(-6px);box-shadow:0 26px 50px -30px rgba(26,33,25,.3)}
+.ins-card .k{font-size:.66rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#8a6a3f}
+.ins-card h3{font-family:var(--ff-display);font-weight:520;font-size:1.35rem;line-height:1.25}
+.ins-card p{font-size:.92rem;color:var(--tx-mut)}
+
+/* ---------- areas ---------- */
+.areas-in{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+.areas-list{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.6rem}
+.areas-list span{
+  border:1px solid var(--line-d);border-radius:999px;padding:.55rem 1.2rem;font-size:.85rem;color:var(--tx-light-mut);
+  transition:color .3s,border-color .3s,background .3s;
+}
+.areas-list span:hover{color:var(--lime);border-color:var(--bronze);background:rgba(192,142,85,.08)}
+.areas-card{
+  background:var(--pine);border:1px solid var(--line-d);border-radius:var(--rad);padding:2.2rem;
+}
+.areas-card h3{font-family:var(--ff-display);font-weight:520;font-size:1.4rem;margin-bottom:.6rem}
+.areas-card p{font-size:.92rem;color:var(--tx-light-mut);margin-bottom:1.5rem}
+.addr{display:flex;gap:.9rem;align-items:flex-start;font-style:normal;margin-bottom:1.5rem;font-size:.95rem;color:var(--tx-light)}
+.addr svg{width:18px;height:18px;flex:none;color:var(--bronze);margin-top:.2rem}
+
+/* ---------- FAQ ---------- */
+.faq{max-width:820px;margin-inline:auto}
+.faq-item{border-bottom:1px solid var(--line-l)}
+.faq-q{
+  width:100%;display:flex;justify-content:space-between;align-items:center;gap:1.5rem;text-align:left;
+  padding:1.5rem 0;font-family:var(--ff-display);font-weight:520;font-size:clamp(1.1rem,2vw,1.35rem);
+  transition:color .3s;
+}
+.faq-q:hover{color:#7d5f37}
+.faq-q svg{width:16px;height:16px;flex:none;transition:transform .45s var(--ease);color:#8a6a3f}
+.faq-item.open .faq-q svg{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .55s var(--ease)}
+.faq-a p{padding:0 0 1.5rem;color:var(--tx-mut);max-width:64ch}
+
+/* ---------- contact ---------- */
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2.5rem,5vw,5rem)}
+.c-rows{display:grid;gap:1.1rem;margin:2rem 0}
+.c-row{display:flex;gap:1rem;align-items:flex-start}
+.c-row .ic{
+  width:44px;height:44px;flex:none;border-radius:12px;background:var(--pine);display:grid;place-items:center;color:var(--lime);
+}
+.c-row .ic svg{width:19px;height:19px}
+.c-row b{display:block;font-size:.95rem}
+.c-row a:hover{color:var(--bronze-soft)}
+.c-row small{color:var(--tx-light-mut);font-size:.84rem}
+.open-badge{
+  display:inline-flex;align-items:center;gap:.6rem;border-radius:999px;padding:.5rem 1.1rem;margin-top:.4rem;
+  font-size:.8rem;font-weight:700;letter-spacing:.06em;border:1px solid var(--line-d);
+}
+.open-badge i{width:9px;height:9px;border-radius:50%;background:#7fd18a;box-shadow:0 0 0 4px rgba(127,209,138,.15)}
+.open-badge.closed i{background:#e08b7c;box-shadow:0 0 0 4px rgba(224,139,124,.15)}
+.hours-t{width:100%;border-collapse:collapse;margin-top:1.6rem;font-size:.9rem}
+.hours-t td{padding:.5rem 0;border-bottom:1px solid var(--line-d)}
+.hours-t td:last-child{text-align:right;color:var(--tx-light-mut)}
+.hours-t tr.today td{color:var(--lime);font-weight:700}
+.form-card{
+  background:var(--cream);color:var(--tx-dark);border-radius:calc(var(--rad) + 6px);padding:clamp(1.6rem,3.5vw,2.8rem);
+  box-shadow:0 40px 90px -50px rgba(0,0,0,.8);
+}
+.form-card h3{font-family:var(--ff-display);font-weight:520;font-size:1.6rem;margin-bottom:.4rem}
+.form-card>p{font-size:.92rem;color:var(--tx-mut);margin-bottom:1.6rem}
+.f-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.f-field{display:grid;gap:.35rem}
+.f-field.full{grid-column:1/-1}
+.f-field label{font-size:.76rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--tx-mut)}
+.f-field label b{color:#b0563f}
+.f-field input,.f-field select,.f-field textarea{
+  font-family:inherit;font-size:.95rem;padding:.85rem 1rem;border-radius:10px;border:1px solid var(--line-l);
+  background:#fff;color:var(--tx-dark);transition:border-color .3s,box-shadow .3s;width:100%;
+}
+.f-field textarea{resize:vertical;min-height:110px}
+.f-field input:focus,.f-field select:focus,.f-field textarea:focus{outline:none;border-color:var(--bronze);box-shadow:0 0 0 3px rgba(192,142,85,.2)}
+.form-note{font-size:.78rem;color:var(--tx-mut);margin-top:1rem}
+.form-ok{
+  display:none;background:#e9f3e4;border:1px solid #b9d4a8;color:#2e5339;border-radius:12px;
+  padding:1rem 1.2rem;font-size:.9rem;margin-top:1.2rem;
+}
+.form-ok.show{display:block}
+
+/* ---------- booking address (under the form) ---------- */
+.book-col{display:grid;gap:1.4rem;align-content:start}
+.booking-addr{
+  background:rgba(255,255,255,.04);border:1px solid var(--line-d);border-radius:var(--rad);
+  padding:1.6rem 1.7rem;
+}
+.booking-addr h3{font-family:var(--ff-display);font-weight:520;font-size:1.25rem;margin-bottom:.6rem}
+.booking-addr .ba-addr{font-size:.95rem;color:var(--tx-light);line-height:1.6;margin-bottom:1.2rem}
+.ba-actions{display:flex;flex-wrap:wrap;gap:.6rem}
+.ba-actions .btn{padding:.7rem 1.2rem;font-size:.85rem;justify-content:center}
+.ba-actions .btn-solid{background:var(--moss);border-color:var(--moss);color:var(--lime)}
+.ba-actions .btn-solid:hover{background:var(--lime);color:var(--ink)}
+
+/* ---------- map ---------- */
+.map-band{position:relative;margin-top:clamp(3rem,6vw,5rem)}
+.map-frame{position:relative;height:clamp(380px,48vw,540px);border-radius:calc(var(--rad) + 6px);overflow:hidden;border:1px solid var(--line-d);background:var(--pine)}
+#map{width:100%;height:100%;filter:saturate(.92) contrast(1.02)}
+/* live Google Maps — the real integrated map, revealed over the offline base when it loads */
+#gmap{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:5;opacity:0;pointer-events:none;transition:opacity 1s ease}
+#gmap.on{opacity:1;pointer-events:auto}
+.map-fallback{
+  position:absolute;inset:0;z-index:1200;display:flex;align-items:center;justify-content:center;text-align:center;
+  background:linear-gradient(180deg,rgba(11,21,14,.88),rgba(11,21,14,.94));padding:1.5rem;
+}
+.map-fallback[hidden]{display:none}
+.map-fallback h3{font-family:var(--ff-display);font-weight:520;font-size:1.5rem;margin-bottom:.6rem}
+.map-fallback p{color:var(--tx-light-mut);max-width:44ch;margin:0 auto 1.5rem;font-size:.95rem}
+.map-fallback .btn{margin:.35rem .4rem;justify-content:center}
+.map-card{
+  position:absolute;left:clamp(1rem,4vw,3rem);top:50%;transform:translateY(-50%);z-index:1200;
+  background:rgba(11,21,14,.9);backdrop-filter:blur(12px);border:1px solid var(--line-d);
+  border-radius:var(--rad);padding:1.8rem;max-width:340px;
+}
+.map-card h3{font-family:var(--ff-display);font-weight:520;font-size:1.3rem;margin-bottom:.5rem}
+.map-card p{font-size:.88rem;color:var(--tx-light-mut);margin-bottom:1.3rem}
+.map-card .btn{width:100%;justify-content:center;margin-bottom:.7rem}
+
+/* ---------- footer ---------- */
+footer{background:var(--ink);border-top:1px solid var(--line-d);padding:clamp(3.5rem,7vw,5.5rem) 0 2rem}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1.3fr 1fr 1fr;gap:2.2rem;margin-bottom:3rem}
+.foot-brand p{color:var(--tx-light-mut);font-size:.9rem;max-width:32ch;margin-top:1rem}
+.foot h4{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--sage);margin-bottom:1.2rem}
+.foot ul{list-style:none;display:grid;gap:.6rem;font-size:.92rem}
+.foot a{color:var(--tx-light-mut);transition:color .3s}
+.foot a:hover{color:var(--lime)}
+.foot-bottom{
+  border-top:1px solid var(--line-d);padding-top:1.6rem;display:flex;flex-wrap:wrap;gap:1rem;
+  justify-content:space-between;font-size:.8rem;color:var(--tx-light-mut);
+}
+
+/* ---------- leaflet map theming ---------- */
+.sl-pin-wrap{background:none;border:none}
+.sl-pin{position:relative;width:44px;height:54px;animation:pin-drop .9s var(--ease)}
+@keyframes pin-drop{from{transform:translateY(-16px);opacity:0}to{transform:none;opacity:1}}
+.sl-pin::after{content:"";position:absolute;left:50%;bottom:-5px;width:24px;height:8px;transform:translateX(-50%);background:rgba(0,0,0,.35);border-radius:50%;filter:blur(3px)}
+.leaflet-container{font-family:var(--ff-body);background:var(--pine)}
+.leaflet-popup-content-wrapper{background:rgba(11,21,14,.96);color:var(--tx-light);border-radius:14px;box-shadow:0 20px 50px -18px rgba(0,0,0,.6);border:1px solid var(--line-d)}
+.leaflet-popup-content{margin:1rem 1.15rem;font-size:.85rem;line-height:1.55}
+.leaflet-popup-content b{font-family:var(--ff-display);font-weight:600;font-size:1rem;display:block;margin-bottom:.3rem}
+.leaflet-popup-content span{color:var(--tx-light-mut);display:block;margin-bottom:.8rem}
+.leaflet-popup-content a{display:inline-block;background:var(--bronze);color:var(--ink);font-weight:700;border-radius:999px;padding:.5rem 1.1rem;font-size:.8rem;transition:background .3s}
+.leaflet-popup-content a:hover{background:var(--bronze-soft)}
+.leaflet-popup-tip{background:rgba(11,21,14,.96)}
+.leaflet-control-zoom a{background:rgba(11,21,14,.92)!important;color:var(--tx-light)!important;border-color:var(--line-d)!important;transition:background .25s,color .25s}
+.leaflet-control-zoom a:hover{background:var(--moss)!important;color:var(--lime)!important}
+.leaflet-control-attribution{background:rgba(11,21,14,.72)!important;color:var(--tx-light-mut)!important;font-size:10px!important}
+.leaflet-control-attribution a{color:var(--sage)!important}
+
+/* ---------- floating whatsapp (always visible) ---------- */
+.wa-float{
+  position:fixed;right:clamp(1rem,3vw,2rem);bottom:clamp(1rem,3vw,2rem);z-index:495;
+  width:62px;height:62px;border-radius:50%;background:#1f8f4e;display:grid;place-items:center;color:#fff;
+  box-shadow:0 16px 40px -12px rgba(31,143,78,.65);transition:transform .35s var(--ease),background .3s;
+}
+.wa-float:hover{transform:translateY(-4px) scale(1.06);background:#25a55b}
+.wa-float svg{width:30px;height:30px;position:relative;z-index:2}
+.wa-float::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(31,143,78,.5);animation:wa-pulse 2.6s ease-out infinite}
+.wa-float::after{
+  content:"WhatsApp us";position:absolute;right:calc(100% + 12px);top:50%;
+  transform:translateY(-50%) translateX(6px);
+  background:rgba(11,21,14,.92);border:1px solid var(--line-d);color:var(--lime);
+  font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  padding:.5rem .95rem;border-radius:999px;white-space:nowrap;
+  opacity:0;pointer-events:none;transition:opacity .3s,transform .35s var(--ease);
+}
+.wa-float:hover::after,.wa-float:focus-visible::after{opacity:1;transform:translateY(-50%)}
+@media (pointer:coarse){.wa-float::after{display:none}}
+@keyframes wa-pulse{0%{transform:scale(.8);opacity:1}100%{transform:scale(1.35);opacity:0}}
+
+/* ---------- reveal system ---------- */
+[data-reveal]{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+[data-reveal].in{opacity:1;transform:none}
+.split .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em}
+.split .w i{display:inline-block;font-style:inherit;transform:translateY(112%);transition:transform 1s var(--ease)}
+.split.in .w i{transform:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:1024px){
+  .nav-links,.nav .nav-cta{display:none}
+  .burger{display:block}
+  .about-grid,.proc-grid,.contact-grid,.areas-in{grid-template-columns:1fr}
+  .about-sticky,.proc-sticky{position:static}
+  .commit-grid,.plans-grid,.ins-grid{grid-template-columns:1fr 1fr}
+  #projects{height:auto!important}
+  .proj-sticky{position:static!important;height:auto!important}
+  .proj-track{transform:none!important;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:1.4rem;-webkit-overflow-scrolling:touch}
+  .proj-card{scroll-snap-align:center;width:min(560px,82vw)}
+  .map-card{position:static;transform:none;max-width:none;border-radius:var(--rad);margin-top:1rem}
+  .map-band{display:grid;gap:0}
+}
+@media (max-width:640px){
+  .commit-grid,.plans-grid,.ins-grid,.f-grid,.aud-grid,.stats-qual{grid-template-columns:1fr}
+  .svc-row-head{grid-template-columns:44px 1fr auto;gap:.9rem}
+  .svc-body-in{padding-left:0}
+  .hero-ctas .btn{width:100%;justify-content:center}
+  .aud-card{min-height:400px}
+  .proj-head{flex-direction:column;align-items:flex-start}
+}
+
+/* ---------- intro loader ---------- */
+#intro{position:fixed;inset:0;z-index:500;background:var(--ink);display:flex;align-items:center;justify-content:center;transition:transform .9s var(--ease);will-change:transform}
+#intro.intro-exit{transform:translateY(-101%)}
+.intro-mark{display:flex;flex-direction:column;align-items:center;gap:.9rem;text-align:center;padding:0 6%}
+.intro-eyebrow{font-size:.6rem;letter-spacing:.42em;text-transform:uppercase;color:var(--sage);opacity:0;transition:opacity .8s .1s}
+#intro.intro-go .intro-eyebrow{opacity:.9}
+.intro-word{font-family:var(--ff-display);font-weight:520;font-size:clamp(2.4rem,8vw,5.2rem);letter-spacing:.08em;color:var(--tx-light);display:flex;overflow:hidden}
+.intro-word span{display:inline-block;transform:translateY(120%);opacity:0;transition:transform .8s var(--ease),opacity .6s;transition-delay:calc(.08s + var(--i)*.055s)}
+#intro.intro-go .intro-word span{transform:none;opacity:1}
+.intro-sub{font-size:.64rem;letter-spacing:.5em;text-transform:uppercase;color:var(--bronze);opacity:0;transition:opacity .8s .55s}
+#intro.intro-go .intro-sub{opacity:.95}
+
+/* hero 3D depth handled by layered parallax */
+.hero-shade{z-index:2}
+
+/* ---------- boutique amber cursor with chromatic lighting ---------- */
+@property --spin{syntax:'<angle>';inherits:false;initial-value:0deg}
+.cur-dot,.cur-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:480;border-radius:50%;opacity:0;transition:opacity .35s}
+.cur-dot{
+  width:10px;height:10px;
+  background:radial-gradient(circle at 35% 35%, #ffd9a0, #f0a34e 60%, #c97f2e);
+  box-shadow:0 0 14px 2px rgba(240,163,78,.65), 0 0 34px 6px rgba(240,163,78,.25);
+  transition:opacity .35s, width .3s var(--ease), height .3s var(--ease), box-shadow .3s;
+}
+.cur-ring{width:38px;height:38px;transition:opacity .35s, width .35s var(--ease), height .35s var(--ease)}
+.cur-ring i{
+  display:block;width:100%;height:100%;border-radius:50%;opacity:.95;
+  background:conic-gradient(from var(--spin), #f3b25c, #cfe3b2, #7fd1b8, #e8c98f, #f3b25c);
+  -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - 2.6px), #000 calc(100% - 2px));
+  mask:radial-gradient(farthest-side, transparent calc(100% - 2.6px), #000 calc(100% - 2px));
+  filter:drop-shadow(0 0 6px rgba(243,178,92,.55));
+  animation:curSpin 3.4s linear infinite;
+}
+@keyframes curSpin{to{--spin:360deg}}
+body.cur-on .cur-dot,body.cur-on .cur-ring{opacity:1}
+body.cur-big .cur-ring{width:60px;height:60px}
+body.cur-big .cur-dot{
+  width:7px;height:7px;
+  box-shadow:0 0 18px 4px rgba(207,227,178,.8), 0 0 42px 10px rgba(243,178,92,.4);
+}
+body.cur-down .cur-ring{width:30px;height:30px}
+/* chromatic touch/click burst */
+.cur-burst{
+  position:fixed;top:0;left:0;width:14px;height:14px;border-radius:50%;pointer-events:none;z-index:479;
+  transform:translate(-50%,-50%);
+  background:radial-gradient(circle, rgba(255,214,140,.9) 0%, rgba(243,178,92,.5) 35%, transparent 70%);
+  animation:curBurst .65s var(--ease) forwards;
+}
+.cur-burst::after{
+  content:"";position:absolute;inset:-3px;border-radius:50%;
+  background:conic-gradient(from 40deg, #f3b25c, #cfe3b2, #7fd1b8, #f3b25c);
+  -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - 2.4px), #000 calc(100% - 2px));
+  mask:radial-gradient(farthest-side, transparent calc(100% - 2.4px), #000 calc(100% - 2px));
+}
+@keyframes curBurst{0%{opacity:.95;scale:1}100%{opacity:0;scale:9}}
+
+/* live-map loader button */
+.livemap-btn{
+  position:absolute;left:12px;bottom:12px;z-index:1100;display:inline-flex;align-items:center;gap:.55rem;
+  background:rgba(11,21,14,.82);backdrop-filter:blur(8px);border:1px solid var(--line-d);color:var(--tx-light);
+  padding:.6rem 1.15rem;border-radius:999px;font-size:.76rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  transition:background .3s,border-color .3s,color .3s,transform .3s var(--ease);
+}
+.livemap-btn:hover{background:var(--moss);border-color:var(--bronze);color:var(--lime);transform:translateY(-2px)}
+.livemap-btn svg{width:15px;height:15px;color:var(--bronze)}
+.livemap-btn.done{color:var(--lime);border-color:rgba(207,227,178,.4)}
+.nav-links a.rad,.m-menu a.rad,.foot a.rad{border-radius:10px}
+
+/* ambient depth orbs */
+.orb{position:absolute;border-radius:50%;filter:blur(78px);pointer-events:none;z-index:0}
+.orb-a{width:460px;height:460px;background:rgba(63,107,74,.32);top:-150px;right:-130px}
+.orb-b{width:380px;height:380px;background:rgba(192,142,85,.15);bottom:-130px;left:-110px}
+#why,#transform,footer{overflow:hidden}
+#why .wrap,#transform .wrap,footer .wrap{position:relative;z-index:1}
+
+/* reveal variant: cinematic zoom */
+[data-reveal="zoom"]{opacity:0;transform:scale(.94);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease);transition-delay:var(--d,0s)}
+[data-reveal="zoom"].in{opacity:1;transform:none}
+
+/* gate hero content until intro completes */
+body:not(.loaded) .hero [data-reveal]{opacity:0!important;transform:translateY(30px)!important}
+body:not(.loaded) .hero .split .w i{transform:translateY(112%)!important}
+
+/* marquee edge fade */
+.marquee{mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+
+/* nav hide/show */
+.nav{transition:background .4s,box-shadow .4s,backdrop-filter .4s,transform .5s var(--ease)}
+.nav.hide{transform:translateY(-110%)}
+
+/* before/after idle invitation */
+@property --ba{syntax:'<percentage>';inherits:false;initial-value:52%}
+.ba-stage.auto{animation:baNudge 4.5s ease-in-out infinite}
+@keyframes baNudge{0%,100%{--ba:46%}50%{--ba:58%}}
+
+/* 3D tilt */
+.tilt{transition:transform .5s var(--ease);position:relative}
+
+/* ---------- chromatic radiance engine ---------- */
+.rad:not(.map-card){position:relative}
+.rad{--hue:145;transition:box-shadow .5s var(--ease)}
+.rad::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;
+  opacity:0;transition:opacity .5s var(--ease);
+  background:
+    radial-gradient(230px circle at var(--gx,50%) var(--gy,50%), hsla(var(--hue),85%,66%,.22), transparent 68%),
+    radial-gradient(460px circle at var(--gx,50%) var(--gy,50%), hsla(calc(var(--hue) + 48),80%,60%,.10), transparent 72%);
+}
+.rad::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:2;
+  opacity:0;transition:opacity .5s var(--ease);
+  background:radial-gradient(220px circle at var(--gx,50%) var(--gy,50%),
+    hsla(var(--hue),92%,70%,.95),
+    hsla(calc(var(--hue) + 60),90%,64%,.35) 46%, transparent 74%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+}
+.rad.lit::before,.rad.lit::after{opacity:1}
+.rad.lit{box-shadow:0 24px 64px -24px hsla(var(--hue),85%,55%,.5)}
+
+/* progress glow */
+.progress{box-shadow:0 0 12px rgba(207,227,178,.45)}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  [data-reveal]{opacity:1;transform:none}
+  .split .w i{transform:none}
+  .marquee-track{animation:none;flex-wrap:wrap;width:auto}
+  #fireflies{display:none}
+  .hl{transform:scale(1.08)!important}
+  .hl-haze,.hl-rays{animation:none}
+  #intro{display:none}
+  .cur-dot,.cur-ring{display:none!important}
+  .ba-stage.auto{animation:none}
+  .tilt{transition:none}
+}
+
+/* ---------- Green Garden additions: header WhatsApp, footer, performance ---------- */
+@media (max-width:1280px) and (min-width:1025px){
+  .nav-links{gap:1.1rem}
+  .nav-links a{font-size:.78rem}
+  .nav-cta{padding:.65rem 1.1rem;font-size:.8rem}
+  .nav-in{gap:1rem}
+}
+.nav-wa{margin-left:.6rem}
+.nav-cta + .nav-cta{margin-left:.6rem}
+@media (max-width:1024px){
+  .nav-wa{display:none}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:2rem}
+}
+@media (max-width:640px){
+  .foot-grid{grid-template-columns:1fr;gap:1.8rem}
+  .logo b{font-size:1.05rem}
+  .logo span{font-size:.5rem;letter-spacing:.34em}
+  .hero h1{font-size:clamp(2.6rem,13vw,3.4rem)}
+  .ba-stage{height:clamp(280px,78vw,420px)}
+  .gal{columns:2 160px}
+  .map-frame{height:360px}
+  .form-card{padding:1.4rem}
+  .lb-ctrl{flex-wrap:wrap;justify-content:center}
+  .wa-float{width:56px;height:56px}
+}
+@media (max-width:420px){
+  .gal{columns:1 100%}
+  .hero-ctas .btn{font-size:.9rem;padding:.9rem 1.2rem}
+}
+/* reserve image space to prevent layout shift */
+img{aspect-ratio:auto}
+.proj-media img,.about-fig img,.aud-card img,.gal img,.ba-stage img{width:100%;height:100%;object-fit:cover}
+.proj-media{aspect-ratio:16/10}
+.aud-card img{aspect-ratio:16/10}
+.gal figure img{aspect-ratio:4/3}
+.about-fig img{aspect-ratio:16/10}
+.ba-stage img{aspect-ratio:auto}
+#svc-preview{aspect-ratio:auto}
+/* smooth scrolling + refined motion (respects reduced-motion) */
+html{scroll-padding-top:calc(var(--nav-h) + 12px)}
+@media (prefers-reduced-motion:no-preference){
+  .btn,.svc-row-head,.faq-q,.ins-card,.plan,.commit,.aud-card{transition-property:transform,background,color,border-color,box-shadow,padding-left}
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<!-- ======================= NAV ======================= -->
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="logo" href="#top" aria-label="Green Garden Landscape Consultancy — home">
+      <b>GREEN GARDEN</b><span>Landscape Consultancy</span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#plans">Care Plans</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-wa nav-cta nav-wa wa-link" href="https://wa.me/917093143507?text=Hello%2C%20I%20found%20Green%20Garden%20Landscape%20Consultancy%20online%20and%20would%20like%20to%20discuss%20a%20landscaping%20project." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a>
+    <a class="btn btn-solid nav-cta" href="#contact">Book a Site Visit</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="m-menu"><i></i></button>
+  </div>
+</header>
+
+<div class="m-menu" id="m-menu" aria-hidden="true">
+  <a href="#about">About <span>01</span></a>
+  <a href="#services">Services <span>02</span></a>
+  <a href="#projects">Projects <span>03</span></a>
+  <a href="#process">Process <span>04</span></a>
+  <a href="#plans">Care Plans <span>05</span></a>
+  <a href="#gallery">Gallery <span>06</span></a>
+  <a href="#faq">FAQ <span>07</span></a>
+  <a href="#contact">Contact <span>08</span></a>
+  <a class="btn btn-wa wa-link" id="m-wa" href="https://wa.me/917093143507?text=Hello%2C%20I%20found%20Green%20Garden%20Landscape%20Consultancy%20online%20and%20would%20like%20to%20discuss%20a%20landscaping%20project." target="_blank" rel="noopener">WhatsApp Us</a>
+</div>
+
+<main id="main">
+<!-- ======================= HERO ======================= -->
+<section class="hero" id="top">
+  <div class="hero-bg" id="heroBg" aria-hidden="true">
+    <div class="hl hl-base"></div>
+    <div class="hl hl-sky" id="hlSky"></div>
+    <div class="hl hl-far" id="hlFar"></div>
+    <div class="hl hl-mid" id="hlMid"></div>
+    <div class="hl-haze"></div>
+    <div class="hl hl-near" id="hlNear"></div>
+    <div class="hl-rays"></div>
+  </div>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <canvas id="fireflies" aria-hidden="true"></canvas>
+  <div class="wrap hero-in">
+    <span class="eyebrow" data-reveal>Landscape · Design · Build · Care — Hyderabad</span>
+    <h1 class="split" id="heroTitle">Ground, <em>transformed.</em></h1>
+    <p class="lede" data-reveal style="--d:.35s">Green Garden Landscape Consultancy designs, builds and cares for gardens and outdoor spaces across Hyderabad — from the first sketch to full bloom.</p>
+    <div class="hero-ctas" data-reveal style="--d:.5s">
+      <a class="btn btn-solid" href="#contact">Book a Site Visit
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <a class="btn btn-wa wa-link" href="https://wa.me/917093143507?text=Hello%2C%20I%20found%20Green%20Garden%20Landscape%20Consultancy%20online%20and%20would%20like%20to%20discuss%20a%20landscaping%20project." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.5A9.9 9.9 0 1 0 12.04 2zm5.8 14.1c-.25.7-1.45 1.35-2 1.4-.55.1-1.05.25-3.55-.75-3-1.2-4.9-4.25-5.05-4.45-.15-.2-1.2-1.6-1.2-3.05 0-1.45.75-2.15 1-2.45.25-.3.55-.35.75-.35h.55c.2 0 .45-.05.7.5.25.6.85 2.05.9 2.2.05.15.1.3 0 .5-.1.2-.15.3-.3.5-.15.2-.3.4-.45.55-.15.15-.3.3-.15.6.15.3.75 1.25 1.6 2 1.1.95 2.05 1.25 2.35 1.4.3.15.45.1.6-.05.2-.2.75-.85.95-1.15.2-.3.4-.25.65-.15.25.1 1.7.8 2 .95.3.15.5.2.55.3.1.15.1.75-.15 1.45z"/></svg>
+        WhatsApp Us
+      </a>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true">Scroll<i></i></div>
+</section>
+
+<!-- ======================= MARQUEE ======================= -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="mqTrack">
+    <span>Landscape Design</span><span>Garden Development</span><span>Hardscape</span><span>Softscape &amp; Planting</span><span>Lawns &amp; Turf</span><span>Irrigation</span><span>Water Features</span><span>Outdoor Living</span><span>Landscape Lighting</span><span>Maintenance &amp; Care</span>
+  </div>
+</div>
+
+<!-- ======================= ABOUT ======================= -->
+<section class="light sec-pad on-light" id="about">
+  <div class="wrap about-grid">
+    <div class="about-sticky">
+      <div class="sec-head" data-reveal>
+        <span class="eyebrow">Who we are</span>
+        <h2 class="h-sec">A landscape practice built around the <em>ground it works on.</em></h2>
+      </div>
+      <figure class="about-fig" data-reveal data-plx="-0.06" style="--d:.15s">
+        <picture><source srcset="assets/svc-planting-640.webp 640w, assets/svc-planting-960.webp 960w, assets/svc-planting.webp 1408w" sizes="(max-width:640px) 92vw, 560px" type="image/webp"><img src="assets/svc-planting.webp" alt="Hands planting a young shrub into prepared garden soil" width="1408" height="768" decoding="async" loading="lazy"></picture>
+        <figcaption>Planting-first craft</figcaption>
+      </figure>
+    </div>
+    <div class="about-copy">
+      <p class="lede" data-reveal>Based at Hafeezpet on Gachibowli–Miyapur Road, Green Garden Landscape Consultancy is a full-service landscape studio. We take outdoor spaces from bare ground to living, usable landscapes — and keep them that way.</p>
+      <p class="mut" data-reveal style="--d:.1s">Our approach is simple: listen to the people, read the site, then design for how the space will actually be lived in. Sun, soil, drainage and daily use decide the plan — not decoration for its own sake. Design is followed by careful implementation: hardscape built to last, planting chosen for Hyderabad's climate, irrigation and lighting installed to work quietly in the background.</p>
+      <p class="mut" data-reveal style="--d:.18s">Because one team carries a project from concept through planting to ongoing care, nothing is lost between stages — and the garden you're handed is the garden we designed.</p>
+      <ul class="caps" data-reveal style="--d:.25s" aria-label="Capabilities">
+        <li>Design</li><li>Build</li><li>Plant</li><li>Irrigate</li><li>Light</li><li>Maintain</li>
+      </ul>
+      <div class="stats-qual" data-reveal style="--d:.3s">
+        <div><b>Design-led</b><small>Every project starts with a plan shaped by your site, climate and routine.</small></div>
+        <div><b>One roof, end to end</b><small>Design, implementation and maintenance with a single accountable team.</small></div>
+        <div><b>Climate-honest planting</b><small>Species and lawns chosen to thrive in Hyderabad's heat and monsoon.</small></div>
+        <div><b>Care after handover</b><small>Maintenance plans that keep the landscape at its best, season after season.</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= TRANSFORM (BEFORE / AFTER) ======================= -->
+<section class="pine sec-pad" id="transform">
+  <div class="orb orb-b" data-plx="0.12" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="ba-head">
+      <div class="sec-head" style="margin-bottom:0" data-reveal>
+        <span class="eyebrow">The transformation</span>
+        <h2 class="h-sec">From bare ground to <em>living space.</em></h2>
+      </div>
+      <p class="lede mut" style="max-width:38ch" data-reveal>Every landscape we take on starts the same way — an underused, unfinished or forgotten outdoor space. Drag the handle to see how far considered design and patient craft can move a place.</p>
+    </div>
+    <div class="ba-stage" id="baStage" data-reveal="zoom" style="--d:.2s">
+      <picture><source srcset="assets/after-640.webp 640w, assets/after-960.webp 960w, assets/after.webp 1408w" sizes="92vw" type="image/webp"><img src="assets/after.webp" alt="Completed landscaped garden with lawn, sandstone walkway, flower beds and pergola" width="1408" height="768" decoding="async" fetchpriority="high"></picture>
+      <picture><source srcset="assets/before-640.webp 640w, assets/before-960.webp 960w, assets/before.webp 1408w" sizes="92vw" type="image/webp"><img class="ba-before" src="assets/before.webp" alt="The same plot before landscaping — bare soil and debris" width="1408" height="768" decoding="async" loading="lazy"></picture>
+      <span class="ba-tag before">Before</span>
+      <span class="ba-tag after">After</span>
+      <div class="ba-handle" id="baHandle" role="slider" tabindex="0" aria-label="Compare before and after landscape" aria-valuemin="0" aria-valuemax="100" aria-valuenow="52"></div>
+    </div>
+    <p class="ba-note" data-reveal>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6"/></svg>
+      Drag, or use arrow keys when the handle is focused. Representative of how we transform spaces — swap in your own project photography any time.
+    </p>
+  </div>
+</section>
+
+<!-- ======================= SERVICES ======================= -->
+<section class="light sec-pad on-light" id="services">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="eyebrow">What we do</span>
+      <h2 class="h-sec">Every layer of the landscape, <em>under one roof.</em></h2>
+      <p class="lede mut">Ten service families — from master planning to the Tuesday-morning prune. Select what your space needs; we'll shape the rest.</p>
+    </div>
+    <div class="svc-list" id="svcList"><!-- rows injected by JS --></div>
+    <div style="margin-top:2.2rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center" data-reveal>
+      <a class="btn btn-wa wa-link" href="https://wa.me/917093143507?text=Hello%2C%20I%20found%20Green%20Garden%20Landscape%20Consultancy%20online%20and%20would%20like%20to%20discuss%20a%20landscaping%20project." target="_blank" rel="noopener">Chat about your space on WhatsApp</a>
+      <a class="btn btn-ghost" href="tel:+917093143507">Call +91 70931 43507</a>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= PROJECTS ======================= -->
+<section id="projects">
+  <div class="proj-sticky sec-pad">
+    <div class="proj-head">
+      <div class="sec-head" style="margin-bottom:0" data-reveal>
+        <span class="eyebrow">Selected work</span>
+        <h2 class="h-sec">Spaces we shape, <em>from ground up.</em></h2>
+      </div>
+      <p class="mut" data-reveal style="--d:.15s">A curated look at the kinds of landscapes we design and build — villas, rooftops, courtyards and commercial grounds.</p>
+    </div>
+    <div class="proj-track" id="projTrack"><!-- cards injected by JS --></div>
+    <p class="proj-note">Showcase directions — full project case studies and photography are added as they're ready.</p>
+    <div style="margin-top:1.8rem;display:flex;flex-wrap:wrap;gap:1rem" data-reveal>
+      <a class="btn btn-wa wa-link" data-wa-msg="Hello, I saw your project showcase and would like to discuss a similar landscape project." href="https://wa.me/917093143507?text=Hello%2C%20I%20saw%20your%20project%20showcase%20and%20would%20like%20to%20discuss%20a%20similar%20landscape%20project." target="_blank" rel="noopener">Discuss a similar project</a>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= PROCESS ======================= -->
+<section class="light sec-pad on-light" id="process">
+  <div class="wrap proc-grid">
+    <div class="proc-sticky">
+      <div class="sec-head" data-reveal>
+        <span class="eyebrow">How we work</span>
+        <h2 class="h-sec">Idea to bloom, <em>in eight clear steps.</em></h2>
+        <p class="lede mut">Our standard project flow — we'll walk you through every stage at the first consultation, so you always know what happens next.</p>
+      </div>
+      <a class="btn btn-solid" href="#contact" data-reveal style="--d:.2s">Start at Step One
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+    <div class="steps" id="steps"><!-- steps injected by JS --><div class="steps-fill" id="stepsFill"></div></div>
+  </div>
+</section>
+
+<!-- ======================= WHY US ======================= -->
+<section class="dark sec-pad" id="why">
+  <div class="orb orb-a" data-plx="0.14" aria-hidden="true"></div>
+  <div class="orb orb-b" data-plx="-0.1" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="eyebrow">Why Green Garden</span>
+      <h2 class="h-sec">Built on the things that <em>make landscapes last.</em></h2>
+    </div>
+    <div class="commit-grid">
+      <div class="commit" data-reveal><i>01</i><h3>Design before decoration</h3><p>Layouts come first. Plants, stone and light are chosen for Hyderabad's climate and for how you'll actually use the space.</p></div>
+      <div class="commit" data-reveal style="--d:.1s"><i>02</i><h3>One team, end to end</h3><p>Design, build and care under one roof — no hand-offs, no excuses, one accountable point of contact throughout.</p></div>
+      <div class="commit" data-reveal style="--d:.2s"><i>03</i><h3>Transparent scope</h3><p>A clear, line-itemed proposal is agreed before work begins — so the plan, timeline and budget stay honest.</p></div>
+      <div class="commit" data-reveal style="--d:.3s"><i>04</i><h3>Built to be lived in</h3><p>We plan for daily life — seating that gets used, lawns that survive summers, lighting for the hours you're actually outside.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= AUDIENCE SPLIT ======================= -->
+<section class="pine sec-pad" id="audience">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="eyebrow">Who we work with</span>
+      <h2 class="h-sec">Homes and businesses, <em>treated with equal care.</em></h2>
+    </div>
+    <div class="aud-grid">
+      <article class="aud-card tilt" data-reveal>
+        <picture><source srcset="assets/proj-courtyard-640.webp 640w, assets/proj-courtyard-960.webp 960w, assets/proj-courtyard.webp 1408w" sizes="(max-width:640px) 92vw, 560px" type="image/webp"><img src="assets/proj-courtyard.webp" alt="Residential courtyard garden with fire pit and warm evening lighting" width="1408" height="768" decoding="async" loading="lazy"></picture>
+        <div class="aud-in">
+          <span class="eyebrow">For homes</span>
+          <h3>Residential landscapes</h3>
+          <p>Private gardens designed around your family's rhythm — morning coffee corners, evening lawns, gardens that grow with you.</p>
+          <div class="aud-list"><span>Villa gardens</span><span>Terraces</span><span>Balconies</span><span>Courtyards</span><span>Poolside</span></div>
+          <a class="btn btn-ghost wa-project" data-msg="a home landscape project" href="#" target="_blank" rel="noopener">Discuss a home project</a>
+        </div>
+      </article>
+      <article class="aud-card tilt" data-reveal style="--d:.15s">
+        <picture><source srcset="assets/proj-commercial-640.webp 640w, assets/proj-commercial-960.webp 960w, assets/proj-commercial.webp 1408w" sizes="(max-width:640px) 92vw, 560px" type="image/webp"><img src="assets/proj-commercial.webp" alt="Modern corporate courtyard landscape with pavers and ornamental grasses" width="1408" height="768" decoding="async" loading="lazy"></picture>
+        <div class="aud-in">
+          <span class="eyebrow">For businesses</span>
+          <h3>Commercial landscapes</h3>
+          <p>Grounds that work as hard as you do — durable planting, clean lines and maintenance regimes that keep properties presentation-ready.</p>
+          <div class="aud-list"><span>Offices</span><span>Apartments &amp; communities</span><span>Retail</span><span>Hospitality</span></div>
+          <a class="btn btn-ghost wa-project" data-msg="a commercial landscape project" href="#" target="_blank" rel="noopener">Discuss a commercial project</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= CARE PLANS ======================= -->
+<section class="cream sec-pad" id="plans">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="eyebrow">Care plans</span>
+      <h2 class="h-sec">The landscape keeps its promise — <em>with the right care.</em></h2>
+      <p class="lede mut">Ongoing maintenance tailored to your garden's size and planting. We look at the space, then price the plan that fits it.</p>
+    </div>
+    <div class="plans-grid">
+      <article class="plan" data-reveal>
+        <span class="tag">Essential Care</span>
+        <h3>Keep it tidy</h3>
+        <p class="price">Monthly visits · priced after a quick site look</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Lawn mowing &amp; edging</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Pruning &amp; weeding</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Irrigation health check</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>General bed cleanup</li>
+        </ul>
+        <a class="btn btn-ghost wa-plan" data-plan="Essential Care" href="#" target="_blank" rel="noopener">Get plan pricing</a>
+      </article>
+      <article class="plan featured" data-reveal style="--d:.12s">
+        <span class="tag">Signature Care</span>
+        <h3>Keep it thriving</h3>
+        <p class="price">Fortnightly visits · most chosen for home gardens</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Everything in Essential</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Seasonal feeding &amp; soil care</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Plant health monitoring</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Minor plant replacements</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Irrigation tuning</li>
+        </ul>
+        <a class="btn btn-solid wa-plan" data-plan="Signature Care" href="#" target="_blank" rel="noopener">Get plan pricing</a>
+      </article>
+      <article class="plan" data-reveal style="--d:.24s">
+        <span class="tag">Estate Care</span>
+        <h3>Keep it flawless</h3>
+        <p class="price">Weekly / dedicated visits · villas &amp; commercial</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Everything in Signature</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Seasonal colour rotation</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Full irrigation management</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Priority response</li>
+        </ul>
+        <a class="btn btn-ghost wa-plan" data-plan="Estate Care" href="#" target="_blank" rel="noopener">Get plan pricing</a>
+      </article>
+    </div>
+    <p class="plans-note" data-reveal>Every garden is different — plans are scoped and priced after we've seen yours.</p>
+  </div>
+</section>
+
+<!-- ======================= GALLERY ======================= -->
+<section class="dark sec-pad" id="gallery">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="eyebrow">Gallery</span>
+      <h2 class="h-sec">The work, <em>up close.</em></h2>
+    </div>
+    <div class="gal" id="gal"><!-- figures injected by JS --></div>
+    <div style="margin-top:2.2rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center" data-reveal>
+      <a class="btn btn-wa wa-link" data-wa-msg="Hello, I saw your gallery and would like to discuss a landscaping project." href="https://wa.me/917093143507?text=Hello%2C%20I%20saw%20your%20gallery%20and%20would%20like%20to%20discuss%20a%20landscaping%20project." target="_blank" rel="noopener">Ask about a photo on WhatsApp</a>
+      <span class="mut" style="font-size:.9rem">Tap any photo to view it full-screen.</span>
+    </div>
+  </div>
+</section>
+
+<dialog id="lightbox" aria-label="Image viewer">
+  <button class="lb-close" id="lbClose" aria-label="Close viewer">✕</button>
+  <div class="lb-wrap">
+    <img id="lbImg" src="" alt="" decoding="async">
+    <p class="lb-cap" id="lbCap"></p>
+    <div class="lb-ctrl">
+      <button id="lbPrev" aria-label="Previous image">←</button>
+      <a class="btn btn-wa" id="lbWa" href="#" target="_blank" rel="noopener" style="padding:.7rem 1.4rem;font-size:.85rem">Ask on WhatsApp</a>
+      <button id="lbNext" aria-label="Next image">→</button>
+    </div>
+  </div>
+</dialog>
+
+
+<!-- ======================= REVIEWS ======================= -->
+<section class="cream sec-pad" id="reviews">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="eyebrow">Reviews</span>
+      <h2 class="h-sec">What clients tell us <em>on WhatsApp.</em></h2>
+      <p class="lede mut">Most enquiries start with a photo and a few lines on WhatsApp. Share your space and we'll suggest next steps — including a site visit.</p>
+    </div>
+    <div class="ins-grid">
+      <article class="ins-card" data-reveal>
+        <span class="k">Home gardens</span>
+        <h3>Start with a photo</h3>
+        <p>Send a photo of your garden, terrace or balcony on WhatsApp. We'll reply with first thoughts and a site-visit plan.</p>
+        <div style="margin-top:auto;padding-top:.6rem"><a class="btn btn-wa wa-link" data-wa-msg="Hello, I would like to share my home garden for a landscaping discussion." href="https://wa.me/917093143507?text=Hello%2C%20I%20would%20like%20to%20share%20my%20home%20garden%20for%20a%20landscaping%20discussion." target="_blank" rel="noopener" style="padding:.7rem 1.4rem;font-size:.85rem">Share on WhatsApp</a></div>
+      </article>
+      <article class="ins-card" data-reveal style="--d:.12s">
+        <span class="k">Commercial grounds</span>
+        <h3>Tell us your locality</h3>
+        <p>Offices, apartments, retail and hospitality — share your locality and we'll confirm coverage for a site visit.</p>
+        <div style="margin-top:auto;padding-top:.6rem"><a class="btn btn-wa wa-link" data-wa-msg="Hello, I would like to discuss a commercial landscape project." href="https://wa.me/917093143507?text=Hello%2C%20I%20would%20like%20to%20discuss%20a%20commercial%20landscape%20project." target="_blank" rel="noopener" style="padding:.7rem 1.4rem;font-size:.85rem">Discuss on WhatsApp</a></div>
+      </article>
+      <article class="ins-card" data-reveal style="--d:.24s">
+        <span class="k">Care plans</span>
+        <h3>Ask for plan pricing</h3>
+        <p>Monthly, fortnightly or weekly care — message us and we'll scope a plan after a quick look at your space.</p>
+        <div style="margin-top:auto;padding-top:.6rem"><a class="btn btn-wa wa-link" data-wa-msg="Hello! I'd like pricing for a garden maintenance plan." href="https://wa.me/917093143507?text=Hello!%20I%27d%20like%20pricing%20for%20a%20garden%20maintenance%20plan." target="_blank" rel="noopener" style="padding:.7rem 1.4rem;font-size:.85rem">Get pricing</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= INSIGHTS ======================= -->
+<section class="light sec-pad on-light" id="insights">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="eyebrow">Field notes</span>
+      <h2 class="h-sec">What we've learned <em>on the ground.</em></h2>
+    </div>
+    <div class="ins-grid">
+      <article class="ins-card" data-reveal>
+        <span class="k">Planting</span>
+        <h3>Planting for Hyderabad summers</h3>
+        <p>Heat-tolerant natives, deep-rooted grasses and generous mulch do more for a garden than any amount of rescue-watering in May.</p>
+      </article>
+      <article class="ins-card" data-reveal style="--d:.12s">
+        <span class="k">Monsoon</span>
+        <h3>Monsoon-ready gardens</h3>
+        <p>Grading, drainage and the right soil prep decide whether heavy rain feeds your beds or floods them. Plan for July in January.</p>
+      </article>
+      <article class="ins-card" data-reveal style="--d:.24s">
+        <span class="k">Lighting</span>
+        <h3>Light the garden you actually use</h3>
+        <p>Path lights for safety, uplights for drama — but start with the seating area. A garden lit where you sit gets used twice as long.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= SERVICE AREA ======================= -->
+<section class="pine sec-pad" id="areas">
+  <div class="wrap areas-in">
+    <div>
+      <div class="sec-head" data-reveal style="margin-bottom:1.2rem">
+        <span class="eyebrow">Where we work</span>
+        <h2 class="h-sec">Based in Hafeezpet. <em>Working across the city.</em></h2>
+      </div>
+      <p class="lede mut" data-reveal style="--d:.1s">Our studio sits on Gachibowli–Miyapur Road at Hafeezpet — well placed for projects across Hyderabad and Secunderabad. Tell us your locality and we'll confirm coverage for site visits.</p>
+      <div class="areas-list" data-reveal style="--d:.2s" aria-label="Service area highlights">
+        <span>Hyderabad</span><span>Secunderabad</span><span>Old City</span><span>West Hyderabad</span><span>North Hyderabad</span><span>IT corridor</span><span>Surrounding localities — ask us</span>
+      </div>
+    </div>
+    <div class="areas-card" data-reveal style="--d:.15s">
+      <h3>Visit the studio</h3>
+      <p>Walk-ins welcome during business hours — or we can come to your site.</p>
+      <address class="addr">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>Gachibowli - Miyapur Road, Allwyn X Road,<br>Indra Reddy Allwyn Colony, Hafeezpet,<br>Hyderabad, Telangana 500049, India</span>
+      </address>
+      <a class="btn btn-solid" id="dirBtn" href="#" target="_blank" rel="noopener">Get Directions
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= FAQ ======================= -->
+<section class="light sec-pad on-light" id="faq">
+  <div class="wrap">
+    <div class="sec-head" style="text-align:center;margin-inline:auto" data-reveal>
+      <span class="eyebrow" style="justify-content:center">Good to know</span>
+      <h2 class="h-sec">Questions we hear <em>at every first meeting.</em></h2>
+    </div>
+    <div class="faq" id="faqList"><!-- items injected by JS --></div>
+  </div>
+</section>
+
+<!-- ======================= CONTACT ======================= -->
+<section class="dark sec-pad" id="contact">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="eyebrow">Start your project</span>
+      <h2 class="h-sec">Tell us about your space. <em>We'll take it from there.</em></h2>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <p class="lede mut" data-reveal>The fastest way to begin is a short message on WhatsApp — share a photo of your space if you can, and we'll suggest next steps, including a site visit.</p>
+        <div class="c-rows" data-reveal style="--d:.12s">
+          <div class="c-row">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.5A9.9 9.9 0 1 0 12.04 2zm5.8 14.1c-.25.7-1.45 1.35-2 1.4-.55.1-1.05.25-3.55-.75-3-1.2-4.9-4.25-5.05-4.45-.15-.2-1.2-1.6-1.2-3.05 0-1.45.75-2.15 1-2.45.25-.3.55-.35.75-.35h.55c.2 0 .45-.05.7.5.25.6.85 2.05.9 2.2.05.15.1.3 0 .5-.1.2-.15.3-.3.5-.15.2-.3.4-.45.55-.15.15-.3.3-.15.6.15.3.75 1.25 1.6 2 1.1.95 2.05 1.25 2.35 1.4.3.15.45.1.6-.05.2-.2.75-.85.95-1.15.2-.3.4-.25.65-.15.25.1 1.7.8 2 .95.3.15.5.2.55.3.1.15.1.75-.15 1.45z"/></svg></span>
+            <div><b>WhatsApp — preferred</b><small><a class="wa-link" href="https://wa.me/917093143507?text=Hello%2C%20I%20found%20Green%20Garden%20Landscape%20Consultancy%20online%20and%20would%20like%20to%20discuss%20a%20landscaping%20project." target="_blank" rel="noopener">Message us instantly</a> · Open 24 hours</small></div>
+          </div>
+          <div class="c-row">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></span>
+            <div><b><a href="tel:+917093143507">+91 70931 43507</a></b><small>Call us — Open 24 hours</small></div>
+          </div>
+          <div class="c-row">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <div><b>Studio</b><small>Gachibowli - Miyapur Road, Allwyn X Road, Indra Reddy Allwyn Colony, Hafeezpet, Hyderabad, Telangana 500049, India</small></div>
+          </div>
+          <div class="c-row">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
+            <div>
+              <b>Business hours</b>
+              <span class="open-badge" id="openBadge"><i></i><span id="openText">Open 24 hours</span></span>
+            </div>
+          </div>
+        </div>
+        <table class="hours-t" data-reveal style="--d:.2s" aria-label="Business hours">
+          <tr data-day="1"><td>Monday</td><td>Open 24 hours</td></tr>
+          <tr data-day="2"><td>Tuesday</td><td>Open 24 hours</td></tr>
+          <tr data-day="3"><td>Wednesday</td><td>Open 24 hours</td></tr>
+          <tr data-day="4"><td>Thursday</td><td>Open 24 hours</td></tr>
+          <tr data-day="5"><td>Friday</td><td>Open 24 hours</td></tr>
+          <tr data-day="6"><td>Saturday</td><td>Open 24 hours</td></tr>
+          <tr data-day="0"><td>Sunday</td><td>Open 24 hours</td></tr>
+        </table>
+      </div>
+
+      <div class="book-col">
+      <div class="form-card" data-reveal style="--d:.15s">
+        <h3>Book your site visit</h3>
+        <p>Reserve your visit in under a minute — your booking lands directly in our WhatsApp with a reference, and we confirm it with you there.</p>
+        <form id="enqForm" novalidate>
+          <div class="f-grid">
+            <div class="f-field"><label for="f-name">Name <b>*</b></label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
+            <div class="f-field"><label for="f-phone">Phone <b>*</b></label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
+            <div class="f-field"><label for="f-type">Project type <b>*</b></label>
+              <select id="f-type" required>
+                <option value="" disabled selected>Select…</option>
+                <option>New landscape design &amp; build</option>
+                <option>Garden renovation / redesign</option>
+                <option>Lawn installation or renovation</option>
+                <option>Terrace / rooftop / balcony garden</option>
+                <option>Water feature or irrigation</option>
+                <option>Outdoor living (pergola, seating, fire pit)</option>
+                <option>Landscape lighting</option>
+                <option>Maintenance / care plan</option>
+                <option>Commercial / community project</option>
+                <option>Something else</option>
+              </select>
+            </div>
+            <div class="f-field"><label for="f-prop">Property type</label>
+              <select id="f-prop">
+                <option value="" disabled selected>Select…</option>
+                <option>Independent house / villa</option>
+                <option>Apartment / flat</option>
+                <option>Commercial property</option>
+                <option>Community / institution</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="f-field"><label for="f-loc">Locality</label><input id="f-loc" type="text" placeholder="e.g., Hafeezpet, Gachibowli, Miyapur…"></div>
+            <div class="f-field"><label for="f-size">Approx. area</label><input id="f-size" type="text" placeholder="e.g., 1,200 sq ft"></div>
+            <div class="f-field"><label for="f-date">Preferred visit date</label><input id="f-date" type="date"></div>
+            <div class="f-field"><label for="f-time">Preferred time</label>
+              <select id="f-time">
+                <option value="" disabled selected>Select…</option>
+                <option>Morning (9 am – 12 pm)</option>
+                <option>Afternoon (12 pm – 3 pm)</option>
+                <option>Evening (3 pm – 6 pm)</option>
+                <option>Flexible / any time</option>
+              </select>
+            </div>
+            <div class="f-field full"><label for="f-msg">Tell us about the space <b>*</b></label>
+              <textarea id="f-msg" required placeholder="What's there now, what you dream about, any timeline…"></textarea>
+            </div>
+          </div>
+          <button class="btn btn-wa" type="submit" style="margin-top:1.3rem;width:100%;justify-content:center">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.5A9.9 9.9 0 1 0 12.04 2zm5.8 14.1c-.25.7-1.45 1.35-2 1.4-.55.1-1.05.25-3.55-.75-3-1.2-4.9-4.25-5.05-4.45-.15-.2-1.2-1.6-1.2-3.05 0-1.45.75-2.15 1-2.45.25-.3.55-.35.75-.35h.55c.2 0 .45-.05.7.5.25.6.85 2.05.9 2.2.05.15.1.3 0 .5-.1.2-.15.3-.3.5-.15.2-.3.4-.45.55-.15.15-.3.3-.15.6.15.3.75 1.25 1.6 2 1.1.95 2.05 1.25 2.35 1.4.3.15.45.1.6-.05.2-.2.75-.85.95-1.15.2-.3.4-.25.65-.15.25.1 1.7.8 2 .95.3.15.5.2.55.3.1.15.1.75-.15 1.45z"/></svg>
+            Book via WhatsApp
+          </button>
+          <p class="form-note">Required: name, phone, project type, message. Your booking reference is included so we can confirm fast — photos can follow on WhatsApp.</p>
+          <p class="form-ok" id="formOk" role="status"></p>
+        </form>
+      </div>
+      <div class="booking-addr" data-reveal style="--d:.2s">
+        <h3>Our studio</h3>
+        <p class="ba-addr">Gachibowli - Miyapur Road, Allwyn X Road,<br>Indra Reddy Allwyn Colony, Hafeezpet,<br>Hyderabad, Telangana 500049, India</p>
+        <div class="ba-actions">
+          <a class="btn btn-ghost" href="tel:+917093143507">Call +91 70931 43507</a>
+          <a class="btn btn-wa wa-link" href="https://wa.me/917093143507?text=Hello%2C%20I%20found%20Green%20Garden%20Landscape%20Consultancy%20online%20and%20would%20like%20to%20discuss%20a%20landscaping%20project." target="_blank" rel="noopener">WhatsApp us</a>
+          <a class="btn btn-solid" href="https://www.google.com/maps/dir/?api=1&destination=Gachibowli+-+Miyapur+Road,+Allwyn+X+Road,+Indra+Reddy+Allwyn+Colony,+Hafeezpet,+Hyderabad,+Telangana+500049,+India" target="_blank" rel="noopener">Get Directions</a>
+        </div>
+      </div>
+      </div>
+    </div>
+
+    <!-- real map integration: live Google Maps + guaranteed offline base map -->
+    <div class="map-band" data-reveal>
+      <div class="map-frame" data-reveal="zoom">
+        <div id="map" role="application" aria-label="Interactive map showing Green Garden Landscape Consultancy at Hafeezpet, Hyderabad, Hyderabad"></div>
+        <noscript>
+          <div style="position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:rgba(11,21,14,.88);text-align:center;padding:1.5rem">
+            <div>
+              <p style="margin-bottom:1.2rem;color:#eef2e8">Enable JavaScript for the interactive map — or go straight to navigation:</p>
+              <a class="btn btn-solid" href="https://www.google.com/maps/dir/?api=1&amp;destination=17.4919919,78.3520977" target="_blank" rel="noopener">Get Directions</a>
+            </div>
+          </div>
+        </noscript>
+        <button class="livemap-btn" id="liveMapBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          Live Google Map
+        </button>
+        <div class="map-fallback" id="mapFallback" hidden>
+          <div>
+            <h3>See us on a live map</h3>
+            <p>The interactive map can't load in this view. Open us in Google Maps for the full map, or start navigation directly.</p>
+            <a class="btn btn-solid" href="https://www.google.com/maps/dir/?api=1&amp;destination=17.4919919,78.3520977" target="_blank" rel="noopener">Get Directions</a>
+            <a class="btn btn-ghost" href="https://www.google.com/maps/search/Green+Garden+Landscape+Consultancy+Hafeezpet+Hyderabad" target="_blank" rel="noopener">Open in Google Maps</a>
+          </div>
+        </div>
+      </div>
+      <div class="map-card">
+        <h3>Find us at Hafeezpet</h3>
+        <p>Gachibowli - Miyapur Road, Allwyn X Road, Indra Reddy Allwyn Colony, Hafeezpet, Hyderabad, Telangana 500049, India.</p>
+        <p style="font-size:.82rem;opacity:.8;margin-bottom:1.3rem">On Gachibowli–Miyapur Road at Allwyn X Road — easy to reach from Gachibowli, Miyapur, Kukatpally and the Financial District.</p>
+        <a class="btn btn-solid" id="dirBtn2" href="#" target="_blank" rel="noopener">Get Directions
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="https://www.google.com/maps/search/Green+Garden+Landscape+Consultancy+Hafeezpet+Hyderabad" target="_blank" rel="noopener">Open in Google Maps</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ======================= FOOTER ======================= -->
+<footer>
+  <div class="orb orb-a" data-plx="0.08" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot foot-brand">
+        <a class="logo" href="#top" aria-label="Green Garden Landscape Consultancy — home"><b>GREEN GARDEN</b><span>Landscape Consultancy</span></a>
+        <p><strong style="color:var(--tx-light)">Green Garden Landscape Consultancy</strong><br>Landscaping and gardening enquiries in Hyderabad.</p>
+        <p style="margin-top:.6rem">Landscape design, implementation and care for homes and businesses across Hyderabad. Ground, transformed.</p>
+      </div>
+      <div class="foot">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#top">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#projects">Our Work</a></li>
+          <li><a href="#transform">Before &amp; After</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="foot">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+917093143507">+91 70931 43507</a></li>
+          <li><a class="wa-link" href="https://wa.me/917093143507?text=Hello%2C%20I%20found%20Green%20Garden%20Landscape%20Consultancy%20online%20and%20would%20like%20to%20discuss%20a%20landscaping%20project." target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="#contact">Book a site visit</a></li>
+          <li><span style="color:var(--tx-light-mut)">Gachibowli - Miyapur Road, Allwyn X Road, Indra Reddy Allwyn Colony, Hafeezpet, Hyderabad, Telangana 500049, India</span></li>
+        </ul>
+      </div>
+      <div class="foot">
+        <h4>Business Hours</h4>
+        <ul>
+          <li><span style="color:var(--tx-light)">Open 24 hours</span></li>
+          <li><span style="color:var(--tx-light-mut)">Monday – Sunday</span></li>
+          <li><a href="#contact">Book a site visit</a></li>
+        </ul>
+      </div>
+      <div class="foot">
+        <h4>Location</h4>
+        <ul>
+          <li><a href="https://www.google.com/maps/dir/?api=1&destination=Gachibowli+-+Miyapur+Road,+Allwyn+X+Road,+Indra+Reddy+Allwyn+Colony,+Hafeezpet,+Hyderabad,+Telangana+500049,+India" target="_blank" rel="noopener">Get Directions</a></li>
+          <li><a href="https://www.google.com/maps/search/Green+Garden+Landscape+Consultancy+Hafeezpet+Hyderabad" target="_blank" rel="noopener">Google Maps</a></li>
+          <li><a href="#areas">Service areas</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="yr"></span> Green Garden Landscape Consultancy. All rights reserved.</span>
+      <span>Landscape design · Build · Care — Hyderabad, Telangana</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float wa-link" href="https://wa.me/917093143507?text=Hello%2C%20I%20found%20Green%20Garden%20Landscape%20Consultancy%20online%20and%20would%20like%20to%20discuss%20a%20landscaping%20project." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.5A9.9 9.9 0 1 0 12.04 2zm5.8 14.1c-.25.7-1.45 1.35-2 1.4-.55.1-1.05.25-3.55-.75-3-1.2-4.9-4.25-5.05-4.45-.15-.2-1.2-1.6-1.2-3.05 0-1.45.75-2.15 1-2.45.25-.3.55-.35.75-.35h.55c.2 0 .45-.05.7.5.25.6.85 2.05.9 2.2.05.15.1.3 0 .5-.1.2-.15.3-.3.5-.15.2-.3.4-.45.55-.15.15-.3.3-.15.6.15.3.75 1.25 1.6 2 1.1.95 2.05 1.25 2.35 1.4.3.15.45.1.6-.05.2-.2.75-.85.95-1.15.2-.3.4-.25.65-.15.25.1 1.7.8 2 .95.3.15.5.2.55.3.1.15.1.75-.15 1.45z"/></svg>
+</a>
+
+<img id="svc-preview" src="" alt="" aria-hidden="true">
+
+<div id="intro" aria-hidden="true">
+  <div class="intro-mark">
+    <span class="intro-eyebrow">Landscape · Design · Build · Care</span>
+    <div class="intro-word" aria-label="Green Garden"><span style="--i:0">G</span><span style="--i:1">R</span><span style="--i:2">E</span><span style="--i:3">E</span><span style="--i:4">N</span><span style="--i:5">&nbsp;</span><span style="--i:6">G</span><span style="--i:7">A</span><span style="--i:8">R</span><span style="--i:9">D</span><span style="--i:10">E</span><span style="--i:11">N</span></div>
+    <span class="intro-sub">Landscape Consultancy</span>
+  </div>
+</div>
+<div class="cur-dot" id="curDot" aria-hidden="true"></div>
+<div class="cur-ring" id="curRing" aria-hidden="true"><i></i></div>
+<noscript><style>#intro,.cur-dot,.cur-ring{display:none!important}</style></noscript>
+
+<script src="assets/vendor/leaflet/leaflet.js"></script>
+<script>
+/* ============================================================
+   BUSINESS CONFIG — edit these values when details are confirmed.
+   Anything marked TBD is intentionally absent from the page.
+   ============================================================ */
+const BUSINESS = {
+  name: "Green Garden Landscape Consultancy",
+  phoneDisplay: "+91 70931 43507",
+  phoneE164: "+917093143507",
+  whatsapp: "917093143507", // owner's WhatsApp: 07093143507 (local) = +91 70931 43507
+  waDefault: "Hello, I found Green Garden Landscape Consultancy online and would like to discuss a landscaping project.",
+  email: "",           // TBD — not shown until provided
+  socials: {},         // TBD — not shown until provided
+  lat: 17.4919919, lng: 78.3520977,
+  directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=Gachibowli+-+Miyapur+Road,+Allwyn+X+Road,+Indra+Reddy+Allwyn+Colony,+Hafeezpet,+Hyderabad,+Telangana+500049,+India",
+  // day 0 = Sunday … 6 = Saturday; [openHour, closeHour] 24h
+  hours: {0:[0,24], 1:[0,24], 2:[0,24], 3:[0,24], 4:[0,24], 5:[0,24], 6:[0,24]},
+  year: ""             // TBD — established year, unused until confirmed
+};
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const FINE = matchMedia("(pointer: fine)").matches;
+const wa = (msg) => `https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent(msg || BUSINESS.waDefault)}`;
+const respImg = (src) => (innerWidth < 640 && src.endsWith(".webp") && !src.includes("-640")) ? src.replace(".webp", "-640.webp") : src;
+
+/* ---------- intro sequence ---------- */
+(function intro(){
+  const el = document.getElementById("intro");
+  if(!el){ document.body.classList.add("loaded"); return; }
+  if(REDUCED){ el.remove(); document.body.classList.add("loaded"); return; }
+  requestAnimationFrame(() => el.classList.add("intro-go"));
+  setTimeout(() => el.classList.add("intro-exit"), 1300);
+  setTimeout(() => { el.remove(); document.body.classList.add("loaded"); }, 2150);
+  setTimeout(() => { if(!document.body.classList.contains("loaded")) document.body.classList.add("loaded"); }, 3600);
+})();
+
+/* ---------- hero: real-photo 3D depth parallax ---------- */
+(function heroDepth(){
+  if(REDUCED) return;
+  const hero = document.querySelector(".hero");
+  const heroBg = document.getElementById("heroBg");
+  const layers = [
+    {el:document.getElementById("hlSky"),  sp:.30, mxk:8,  myk:3},
+    {el:document.getElementById("hlFar"),  sp:.65, mxk:16, myk:6},
+    {el:document.getElementById("hlMid"),  sp:1.1, mxk:28, myk:9},
+    {el:document.getElementById("hlNear"), sp:1.85,mxk:44, myk:13},
+  ].filter(l => l.el);
+  if(!hero || !heroBg || !layers.length) return;
+  let mx = 0, my = 0, tmx = 0, tmy = 0, p = 0;
+  if(FINE) addEventListener("pointermove", e => {
+    tmx = (e.clientX / innerWidth - .5) * 2;
+    tmy = (e.clientY / innerHeight - .5) * 2;
+  }, {passive:true});
+  function read(){ p = Math.min(1, Math.max(0, scrollY / (innerHeight * 1.1))); }
+  addEventListener("scroll", read, {passive:true}); read();
+  (function tick(){
+    requestAnimationFrame(tick);
+    if(scrollY > innerHeight * 1.6 || document.hidden) return;
+    mx += (tmx - mx) * .05; my += (tmy - my) * .05;
+    // camera-style 3D tilt of the whole photographic scene
+    heroBg.style.transform = `rotateX(${(-my * 1.3).toFixed(2)}deg) rotateY(${(mx * 1.7).toFixed(2)}deg)`;
+    // each depth plane travels at its own speed as you scroll
+    layers.forEach(l => {
+      const ty = -p * l.sp * 70 + my * l.myk;
+      const tx = mx * l.mxk;
+      const s = 1.16 + p * .05 * l.sp;
+      l.el.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0) scale(${s.toFixed(3)})`;
+    });
+  })();
+})();
+
+/* ---------- layered parallax ---------- */
+const plxEls = [...document.querySelectorAll("[data-plx]")].map(el => ({el, sp:parseFloat(el.dataset.plx) || .1}));
+if(!REDUCED && plxEls.length){
+  let plxTick = false;
+  const plx = () => {
+    const vh = innerHeight;
+    plxEls.forEach(({el, sp}) => {
+      const r = el.getBoundingClientRect();
+      if(r.bottom < -220 || r.top > vh + 220) return;
+      const c = r.top + r.height / 2 - vh / 2;
+      el.style.transform = `translate3d(0, ${(-c * sp).toFixed(1)}px, 0)`;
+    });
+    plxTick = false;
+  };
+  addEventListener("scroll", () => { if(!plxTick){ plxTick = true; requestAnimationFrame(plx); } }, {passive:true});
+  addEventListener("resize", plx); plx();
+}
+
+/* ---------- 3D tilt ---------- */
+if(FINE && !REDUCED){
+  document.querySelectorAll(".tilt").forEach(card => {
+    card.addEventListener("pointermove", e => {
+      const r = card.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
+      card.style.transform = `perspective(950px) rotateX(${(py * -5).toFixed(2)}deg) rotateY(${(px * 7).toFixed(2)}deg)`;
+      card.style.setProperty("--gx", (px * 100 + 50).toFixed(1) + "%");
+      card.style.setProperty("--gy", (py * 100 + 50).toFixed(1) + "%");
+    });
+    card.addEventListener("pointerleave", () => { card.style.transform = ""; });
+  });
+}
+
+/* ---------- nav: hide on scroll down, show on scroll up ---------- */
+let lastNavY = scrollY;
+addEventListener("scroll", () => {
+  const y = scrollY;
+  if(!document.body.classList.contains("menu-open")){
+    if(y > 420 && y - lastNavY > 7) nav.classList.add("hide");
+    else if(y < lastNavY - 7 || y < 420) nav.classList.remove("hide");
+  }
+  lastNavY = y;
+}, {passive:true});
+
+/* ---------- boutique amber cursor (mouse + touch lighting) ---------- */
+(function cursor(){
+  if(REDUCED) return;
+  const dot = document.getElementById("curDot"), ring = document.getElementById("curRing");
+  if(!dot || !ring) return;
+  let x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y, on = false, hideT;
+  const show = (nx, ny) => {
+    x = nx; y = ny;
+    if(!on){ on = true; document.body.classList.add("cur-on"); }
+    clearTimeout(hideT);
+  };
+  const burst = (bx, by) => {
+    const b = document.createElement("div");
+    b.className = "cur-burst";
+    b.style.left = bx + "px"; b.style.top = by + "px";
+    document.body.appendChild(b);
+    setTimeout(() => b.remove(), 720);
+  };
+  addEventListener("pointermove", e => {
+    if(e.pointerType === "touch") return;
+    show(e.clientX, e.clientY);
+  }, {passive:true});
+  document.addEventListener("pointerover", e => {
+    document.body.classList.toggle("cur-big",
+      !!e.target.closest("a,button,select,input,textarea,label,.gal figure,.ba-stage,.svc-row-head,.faq-q"));
+  });
+  document.addEventListener("mouseleave", () => {
+    on = false; document.body.classList.remove("cur-on", "cur-big");
+  });
+  // touch: the amber cursor + chromatic lighting appear wherever the finger lands
+  addEventListener("touchstart", e => {
+    const t = e.touches[0]; if(!t) return;
+    show(t.clientX, t.clientY);
+    document.body.classList.add("cur-big");
+    burst(t.clientX, t.clientY);
+    clearTimeout(hideT);
+    hideT = setTimeout(() => {
+      document.body.classList.remove("cur-on", "cur-big"); on = false;
+    }, 1400);
+  }, {passive:true});
+  addEventListener("touchmove", e => {
+    const t = e.touches[0]; if(t) show(t.clientX, t.clientY);
+  }, {passive:true});
+  addEventListener("pointerdown", e => {
+    document.body.classList.add("cur-down");
+    if(e.pointerType !== "touch") burst(e.clientX, e.clientY);
+  }, {passive:true});
+  addEventListener("pointerup", () => document.body.classList.remove("cur-down"), {passive:true});
+  (function loop(){
+    requestAnimationFrame(loop);
+    rx += (x - rx) * .18; ry += (y - ry) * .18;
+    dot.style.transform = `translate(${x}px, ${y}px) translate(-50%,-50%)`;
+    ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%,-50%)`;
+  })();
+})();
+
+/* ---------- chromatic radiance engine ---------- */
+(function radiance(){
+  const SEL = "main > section, footer, .commit,.plan,.ins-card,.proj-card,.aud-card,.stats-qual div,.areas-card,.svc-row,.faq-item,.gal figure,.form-card,.nav-links a,.m-menu a,.foot a,.btn,.caps li,.areas-list span,.svc-chips span";
+  const els = [...document.querySelectorAll(SEL)];
+  if(!els.length) return;
+  const BASE = [145, 95, 46, 26, 172, 122, 68, 190]; // natural hue cycle: greens, lime, gold, bronze, teal
+  els.forEach((el, i) => {
+    el.classList.add("rad");
+    const base = BASE[i % BASE.length];
+    el.style.setProperty("--hue", base);
+    let fade;
+    const paint = (x, y) => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--gx", (x - r.left).toFixed(1) + "px");
+      el.style.setProperty("--gy", (y - r.top).toFixed(1) + "px");
+      const ratio = Math.min(1, Math.max(0, (x - r.left) / Math.max(r.width, 1)));
+      const drift = (performance.now() * .012) % 40 - 20; // slow chromatic drift while touching
+      el.style.setProperty("--hue", (base + (ratio - .5) * 70 + drift).toFixed(1));
+    };
+    el.addEventListener("pointerenter", () => { clearTimeout(fade); el.classList.add("lit"); });
+    el.addEventListener("pointermove", e => paint(e.clientX, e.clientY), {passive:true});
+    el.addEventListener("pointerleave", () => { fade = setTimeout(() => el.classList.remove("lit"), 280); });
+    el.addEventListener("touchstart", e => {
+      const t = e.touches[0]; if(!t) return;
+      paint(t.clientX, t.clientY);
+      clearTimeout(fade); el.classList.add("lit");
+      fade = setTimeout(() => el.classList.remove("lit"), 1500);
+    }, {passive:true});
+  });
+})();
+
+/* ---------- before/after idle invitation ---------- */
+(function baNudge(){
+  const stage = document.getElementById("baStage");
+  if(!stage || REDUCED) return;
+  stage.classList.add("auto");
+  stage.addEventListener("pointerdown", () => stage.classList.remove("auto"), {once:true});
+  document.getElementById("baHandle").addEventListener("keydown", () => stage.classList.remove("auto"), {once:true});
+})();
+
+/* ---------- WhatsApp links everywhere ---------- */
+document.querySelectorAll(".wa-link").forEach(a => a.href = wa(a.dataset.waMsg || undefined));
+document.querySelectorAll(".wa-project").forEach(a =>
+  a.href = wa(`Hello Green Garden Landscape Consultancy — I'd like to discuss ${a.dataset.msg}.`));
+document.querySelectorAll(".wa-plan").forEach(a =>
+  a.href = wa(`Hello! I'd like pricing for the ${a.dataset.plan} maintenance plan.`));
+document.getElementById("dirBtn").href = BUSINESS.directionsUrl;
+document.getElementById("dirBtn2").href = BUSINESS.directionsUrl;
+
+/* ---------- nav / progress ---------- */
+const nav = document.getElementById("nav"), prog = document.getElementById("progress");
+addEventListener("scroll", () => {
+  nav.classList.toggle("scrolled", scrollY > 30);
+  const h = document.documentElement;
+  prog.style.width = (scrollY / (h.scrollHeight - h.clientHeight) * 100) + "%";
+}, {passive:true});
+
+/* ---------- mobile menu ---------- */
+const burger = document.getElementById("burger"), mMenu = document.getElementById("m-menu");
+function setMenu(open){
+  document.body.classList.toggle("menu-open", open);
+  burger.setAttribute("aria-expanded", open);
+  burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  mMenu.setAttribute("aria-hidden", !open);
+}
+burger.addEventListener("click", () => setMenu(!document.body.classList.contains("menu-open")));
+mMenu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+
+/* ---------- active nav link ---------- */
+const secIds = ["about","services","projects","process","plans","gallery","faq","contact"];
+const linkMap = {};
+document.querySelectorAll(".nav-links a").forEach(a => linkMap[a.getAttribute("href").slice(1)] = a);
+secIds.forEach(id => {
+  const el = document.getElementById(id);
+  if(el) new IntersectionObserver(es => es.forEach(e => {
+    if(e.isIntersecting){ Object.values(linkMap).forEach(a => a.classList.remove("active")); linkMap[id]?.classList.add("active"); }
+  }), {rootMargin:"-38% 0px -55% 0px"}).observe(el);
+});
+
+/* ---------- hero title word split ---------- */
+function splitWords(el){
+  const frag = document.createDocumentFragment();
+  [...el.childNodes].forEach(node => {
+    if(node.nodeType === 3){
+      node.textContent.split(/\s+/).filter(Boolean).forEach((word,i,arr) => {
+        const w = document.createElement("span"); w.className = "w";
+        const inner = document.createElement("i"); inner.textContent = word;
+        inner.style.transitionDelay = (i * 0.07) + "s";
+        w.appendChild(inner); frag.appendChild(w);
+        frag.appendChild(document.createTextNode(" "));
+      });
+    } else if(node.nodeType === 1){
+      const w = document.createElement("span"); w.className = "w";
+      const inner = document.createElement("i");
+      inner.style.transitionDelay = "0.22s";
+      inner.appendChild(node.cloneNode(true));
+      w.appendChild(inner); frag.appendChild(w);
+      frag.appendChild(document.createTextNode(" "));
+    }
+  });
+  el.innerHTML = ""; el.appendChild(frag);
+}
+splitWords(document.getElementById("heroTitle"));
+(function waitLoaded(){
+  if(document.body.classList.contains("loaded")) document.getElementById("heroTitle").classList.add("in");
+  else setTimeout(waitLoaded, 60);
+})();
+
+/* ---------- reveal system ---------- */
+const revObs = new IntersectionObserver(es => es.forEach(e => {
+  if(e.isIntersecting){ e.target.classList.add("in"); revObs.unobserve(e.target); }
+}), {threshold:.12});
+document.querySelectorAll("[data-reveal],.sec-head,.split").forEach(el => revObs.observe(el));
+
+/* ---------- hero parallax ---------- */
+const heroInEl = document.querySelector(".hero-in");
+if(!REDUCED){
+  addEventListener("scroll", () => {
+    if(scrollY < innerHeight * 1.2){
+      heroInEl.style.opacity = Math.max(0, 1 - scrollY / (innerHeight * .7));
+      heroInEl.style.transform = `translateY(${scrollY * .14}px)`;
+    }
+  }, {passive:true});
+}
+
+/* ---------- fireflies canvas ---------- */
+(function(){
+  const c = document.getElementById("fireflies");
+  if(REDUCED || !c) return;
+  const ctx = c.getContext("2d");
+  let W, H, parts = [];
+  function size(){
+    const dpr = Math.min(devicePixelRatio || 1, 1.6);
+    W = c.clientWidth; H = c.clientHeight;
+    c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    const n = Math.min(64, Math.round(W / 24));
+    parts = Array.from({length:n}, () => ({
+      x: Math.random()*W, y: Math.random()*H,
+      r: .8 + Math.random()*2.1, a: Math.random()*Math.PI*2,
+      s: .12 + Math.random()*.3, ph: Math.random()*Math.PI*2
+    }));
+  }
+  size(); addEventListener("resize", size);
+  let t = 0, visible = true;
+  new IntersectionObserver(e => visible = e[0].isIntersecting).observe(c);
+  (function tick(){
+    requestAnimationFrame(tick);
+    if(!visible || document.hidden) return;
+    t += .016;
+    ctx.clearRect(0,0,W,H);
+    parts.forEach(p => {
+      p.y -= p.s; p.x += Math.sin(t*.7 + p.ph)*.22;
+      if(p.y < -8){ p.y = H + 8; p.x = Math.random()*W; }
+      const glow = .35 + .5 * Math.abs(Math.sin(t*1.3 + p.ph));
+      ctx.beginPath();
+      ctx.fillStyle = `rgba(214,230,168,${glow*.55})`;
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI*2); ctx.fill();
+    });
+  })();
+})();
+
+/* ---------- marquee: duplicate for loop ---------- */
+(function(){
+  const tr = document.getElementById("mqTrack");
+  tr.innerHTML += tr.innerHTML;
+})();
+
+/* ---------- services ---------- */
+const SERVICES = [
+  {n:"Landscape Design", img:"assets/proj-villa.webp",
+   d:"Master planning and garden design for residences, villas, commercial and hospitality spaces — the drawing board where every project begins.",
+   chips:["Landscape planning","Garden design","Villa & residence design","Commercial design","Master planning","Outdoor space planning"]},
+  {n:"Garden Development", img:"assets/after.webp",
+   d:"New gardens built from scratch and tired ones brought back — development, renovation, redesign and restoration.",
+   chips:["New gardens","Renovation","Redesign","Garden installation","Restoration"]},
+  {n:"Hardscape", img:"assets/proj-courtyard.webp",
+   d:"The bones of the landscape — paving, paths and structures built to last through sun, monsoon and daily use.",
+   chips:["Paving","Walkways & pathways","Driveways","Patios & decks","Stonework","Retaining walls","Boundary landscaping"]},
+  {n:"Softscape & Planting", img:"assets/svc-planting.webp",
+   d:"Planting design tuned to Hyderabad's climate — trees, shrubs and beds composed for colour, texture and shade across the year.",
+   chips:["Planting design","Trees & shrubs","Flower beds","Hedges","Ground covers","Seasonal planting"]},
+  {n:"Lawns & Turf", img:"assets/hero.webp",
+   d:"Lawns that survive the summer — natural turf installation, lawn development, renovation and replacement done properly.",
+   chips:["Natural grass installation","Turf laying","Lawn development","Lawn renovation","Lawn replacement"]},
+  {n:"Irrigation & Water", img:"assets/svc-water.webp",
+   d:"Water handled intelligently — efficient irrigation systems and water features that bring movement and calm to the garden.",
+   chips:["Drip irrigation","Sprinkler systems","Automatic irrigation","Fountains","Ponds","Landscape drainage"]},
+  {n:"Outdoor Living", img:"assets/proj-rooftop.webp",
+   d:"Spaces for being outside — seating, shade structures and fire-pit corners designed for the hours you actually spend there.",
+   chips:["Seating areas","Pergolas & gazebos","Outdoor kitchens","Fire-pit areas","Poolside landscaping"]},
+  {n:"Landscape Lighting", img:"assets/svc-lighting.webp",
+   d:"Light that extends the day — path lighting for safety, feature lighting for drama, all planned around how the space is used.",
+   chips:["Garden lighting","Path lighting","Feature lighting","Architectural lighting"]},
+  {n:"Maintenance & Care", img:"assets/svc-planting.webp",
+   d:"The work that keeps a landscape at its best — scheduled upkeep for gardens, lawns, plants and irrigation systems.",
+   chips:["Garden & lawn upkeep","Pruning","Tree care","Seasonal maintenance","Irrigation servicing","Landscape restoration"]},
+  {n:"Speciality Gardens", img:"assets/proj-rooftop.webp",
+   d:"Green where it's hardest to find — rooftops, terraces, balconies and vertical surfaces turned into living space.",
+   chips:["Rooftop gardens","Terrace gardens","Balcony gardens","Vertical gardens & green walls","Sustainable landscaping"]}
+];
+const svcList = document.getElementById("svcList");
+SERVICES.forEach((s,i) => {
+  const row = document.createElement("div");
+  row.className = "svc-row";
+  row.innerHTML = `
+    <button class="svc-row-head" aria-expanded="false" data-img="${s.img}">
+      <span class="svc-num">${String(i+1).padStart(2,"0")}</span>
+      <span class="svc-name">${s.n}</span>
+      <span class="svc-toggle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+    </button>
+    <div class="svc-body"><div class="svc-body-in">
+      <p>${s.d}</p>
+      <div class="svc-chips">${s.chips.map(c=>`<span>${c}</span>`).join("")}</div>
+      <div><a class="btn btn-wa wa-service" data-service="${s.n}" href="#" target="_blank" rel="noopener" style="padding:.7rem 1.4rem;font-size:.85rem">Enquire on WhatsApp</a></div>
+    </div></div>`;
+  svcList.appendChild(row);
+  const head = row.querySelector(".svc-row-head"), body = row.querySelector(".svc-body");
+  head.addEventListener("click", () => {
+    const open = row.classList.toggle("open");
+    head.setAttribute("aria-expanded", open);
+    body.style.maxHeight = open ? body.scrollHeight + "px" : 0;
+  });
+});
+
+/* service WhatsApp enquiries — page-specific pre-filled messages */
+document.querySelectorAll(".wa-service").forEach(a =>
+  a.href = wa(`Hello Green Garden Landscape Consultancy — I'd like to enquire about ${a.dataset.service}.`));
+
+/* service hover preview */
+(function(){
+  if(!FINE || innerWidth < 1025 || REDUCED) return;
+  const pv = document.getElementById("svc-preview");
+  let tx=0, ty=0, cx=0, cy=0, raf=null;
+  function loop(){
+    cx += (tx-cx)*.12; cy += (ty-cy)*.12;
+    pv.style.transform = `translate(${cx+26}px, ${cy-105}px)`;
+    raf = requestAnimationFrame(loop);
+  }
+  svcList.addEventListener("mouseover", e => {
+    const head = e.target.closest(".svc-row-head");
+    if(head){ pv.src = respImg(head.dataset.img); pv.classList.add("on"); if(!raf) loop(); }
+  });
+  svcList.addEventListener("mousemove", e => { tx = e.clientX; ty = e.clientY; });
+  svcList.addEventListener("mouseleave", () => { pv.classList.remove("on"); });
+})();
+
+/* ---------- projects ---------- */
+const PROJECTS = [
+  {img:"assets/proj-villa.webp", cat:"Residence · Poolside", t:"Stillwater Villa",
+   d:"A poolside landscape composed around evening use — warm stone, layered palms and lighting that carries the garden past sunset.",
+   meta:["Design + Build","Hardscape","Planting","Lighting"]},
+  {img:"assets/proj-rooftop.webp", cat:"Apartment · Rooftop", t:"Skyline Terrace",
+   d:"A rooftop turned into a second living room — decked lounge, wind-hardy planters and drip irrigation on a timer.",
+   meta:["Terrace garden","Decking","Planters","Auto irrigation"]},
+  {img:"assets/proj-commercial.webp", cat:"Commercial · Courtyard", t:"Meridian Courtyard",
+   d:"A corporate courtyard that stays sharp with minimal fuss — geometric pavers, tough grasses and shade trees placed for the noon sun.",
+   meta:["Master plan","Hardscape","Mass planting"]},
+  {img:"assets/proj-courtyard.webp", cat:"Residence · Courtyard", t:"Ember Court",
+   d:"A small courtyard made generous — fire-pit seating under a planted pergola, lit softly for long evenings.",
+   meta:["Outdoor living","Fire pit","Pergola","Feature lighting"]}
+];
+const track = document.getElementById("projTrack");
+PROJECTS.forEach(p => {
+  const c = document.createElement("article");
+  c.className = "proj-card tilt";
+  c.innerHTML = `
+    <div class="proj-media"><img src="${respImg(p.img)}" alt="${p.t} — ${p.cat}" width="1408" height="768" decoding="async" loading="lazy"><span class="proj-cat">${p.cat}</span></div>
+    <div class="proj-info"><h3>${p.t}</h3><p>${p.d}</p>
+    <div class="proj-meta">${p.meta.map(m=>`<span>${m}</span>`).join("")}</div></div>`;
+  track.appendChild(c);
+});
+
+/* pinned horizontal scroll (desktop) */
+const projSec = document.getElementById("projects");
+function layoutProjects(){
+  if(innerWidth <= 1024){ projSec.style.height = ""; return; }
+  const dist = track.scrollWidth - projSec.clientWidth + innerWidth * .08;
+  projSec.style.height = (innerHeight + Math.max(dist, 0)) + "px";
+}
+function scrollProjects(){
+  if(innerWidth <= 1024){ track.style.transform = ""; return; }
+  const r = projSec.getBoundingClientRect();
+  const total = projSec.offsetHeight - innerHeight;
+  const p = Math.min(1, Math.max(0, -r.top / total));
+  const dist = track.scrollWidth - projSec.clientWidth + innerWidth * .08;
+  track.style.transform = `translateX(${-p * dist}px)`;
+}
+layoutProjects(); scrollProjects();
+addEventListener("resize", () => { layoutProjects(); scrollProjects(); });
+addEventListener("scroll", () => { if(innerWidth > 1024) scrollProjects(); }, {passive:true});
+
+/* ---------- process ---------- */
+const STEPS = [
+  ["Consultation","Your brief, tastes and budget — and how you want to live outdoors."],
+  ["Site visit & assessment","Measurements, soil, sun, drainage and access — the site tells us what it needs."],
+  ["Concept & design","Layout, planting direction and materials, presented for your feedback."],
+  ["Proposal & approval","A line-itemed scope and estimate, with a timeline we both agree on."],
+  ["Build & hardscape","Ground prep, paving, structures and irrigation lines go in first."],
+  ["Planting & lawns","Soil preparation, planting and turf — the garden takes its shape."],
+  ["Lighting & finishing","Fixtures, styling and a thorough cleanup, then a final walkthrough together."],
+  ["Care & maintenance","Handover — and care plans that keep everything thriving after that."]
+];
+const stepsEl = document.getElementById("steps");
+STEPS.forEach(([t,d],i) => {
+  const s = document.createElement("div");
+  s.className = "step";
+  s.innerHTML = `<span class="step-dot" aria-hidden="true"></span><div><b>Step ${String(i+1).padStart(2,"0")}</b><h3>${t}</h3><p>${d}</p></div>`;
+  stepsEl.appendChild(s);
+});
+const stepsFill = document.getElementById("stepsFill");
+const stepObs = new IntersectionObserver(es => es.forEach(e => {
+  if(e.isIntersecting) e.target.classList.add("in");
+}), {threshold:.4});
+document.querySelectorAll(".step").forEach(s => stepObs.observe(s));
+addEventListener("scroll", () => {
+  const r = stepsEl.getBoundingClientRect();
+  const mid = innerHeight * .55;
+  const p = Math.min(1, Math.max(0, (mid - r.top) / r.height));
+  stepsFill.style.height = (p * (r.height - 16)) + "px";
+}, {passive:true});
+
+/* ---------- gallery ---------- */
+const GALLERY = [
+  ["assets/hero.webp","Signature garden at dusk"],
+  ["assets/proj-villa.webp","Poolside landscape"],
+  ["assets/svc-water.webp","Stone water feature"],
+  ["assets/proj-courtyard.webp","Courtyard & fire pit"],
+  ["assets/svc-lighting.webp","Night lighting scheme"],
+  ["assets/proj-rooftop.webp","Rooftop terrace garden"],
+  ["assets/svc-planting.webp","Planting craft"],
+  ["assets/proj-commercial.webp","Corporate courtyard"],
+  ["assets/after.webp","Completed transformation"],
+  ["assets/before.webp","Where every project starts"]
+];
+const gal = document.getElementById("gal");
+GALLERY.forEach(([src,cap],i) => {
+  const f = document.createElement("figure");
+  f.setAttribute("data-reveal","");
+  f.style.setProperty("--d", (i%3)*0.08 + "s");
+  f.innerHTML = `<img src="${respImg(src)}" alt="${cap}" width="1408" height="768" decoding="async" loading="lazy"><figcaption>${cap}</figcaption>`;
+  f.addEventListener("click", () => openLB(i));
+  gal.appendChild(f);
+  revObs.observe(f);
+});
+const lb = document.getElementById("lightbox"), lbImg = document.getElementById("lbImg"), lbCap = document.getElementById("lbCap");
+let lbIdx = 0;
+function openLB(i){
+  lbIdx = i;
+  lbImg.src = GALLERY[i][0]; lbImg.alt = GALLERY[i][1]; lbCap.textContent = GALLERY[i][1];
+  document.getElementById("lbWa").href = wa(`Hello Green Garden Landscape Consultancy — I saw "${GALLERY[i][1]}" in your gallery and would like to discuss a similar project.`);
+  lb.showModal();
+}
+document.getElementById("lbClose").addEventListener("click", () => lb.close());
+document.getElementById("lbPrev").addEventListener("click", () => openLB((lbIdx-1+GALLERY.length)%GALLERY.length));
+document.getElementById("lbNext").addEventListener("click", () => openLB((lbIdx+1)%GALLERY.length));
+lb.addEventListener("click", e => { if(e.target === lb) lb.close(); });
+addEventListener("keydown", e => {
+  if(!lb.open) return;
+  if(e.key === "ArrowLeft") openLB((lbIdx-1+GALLERY.length)%GALLERY.length);
+  if(e.key === "ArrowRight") openLB((lbIdx+1)%GALLERY.length);
+});
+
+/* ---------- FAQ ---------- */
+const FAQS = [
+  ["How do we start working together?","The simplest path: message or call us, tell us about your space, and we'll arrange a site visit. After that you receive a concept direction and a proposal — you approve before anything begins."],
+  ["What does a landscape project cost?","Every project is quoted individually — cost depends on area, materials, planting and features. After a site visit you get a line-itemed proposal, so you can see exactly what you're paying for."],
+  ["Do you handle both design and execution?","Yes. We're a full-service studio: design, hardscape, planting, irrigation, lighting and ongoing maintenance all happen under one roof."],
+  ["Can you maintain a garden you didn't build?","Absolutely. We assess the existing planting, lawn and irrigation, then propose a care plan that brings it up — and keeps it there."],
+  ["How long does a landscape project take?","It depends on scope — a balcony garden and a full villa landscape are very different timelines. A realistic schedule is included with your proposal, and we track against it."],
+  ["Do you work with apartments and commercial properties?","Yes — offices, apartment communities, retail and hospitality spaces. We plan for durability and low-fuss maintenance where footfall is high."]
+];
+const faqList = document.getElementById("faqList");
+FAQS.forEach(([q,a]) => {
+  const it = document.createElement("div");
+  it.className = "faq-item";
+  it.innerHTML = `
+    <button class="faq-q" aria-expanded="false">${q}
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+    <div class="faq-a"><p>${a}</p></div>`;
+  faqList.appendChild(it);
+  const qBtn = it.querySelector(".faq-q"), aEl = it.querySelector(".faq-a");
+  qBtn.addEventListener("click", () => {
+    const open = it.classList.toggle("open");
+    qBtn.setAttribute("aria-expanded", open);
+    aEl.style.maxHeight = open ? aEl.scrollHeight + "px" : 0;
+  });
+});
+
+/* ---------- before/after slider ---------- */
+(function(){
+  const stage = document.getElementById("baStage"), handle = document.getElementById("baHandle");
+  let pos = 52, dragging = false;
+  function set(p){
+    pos = Math.min(97, Math.max(3, p));
+    stage.style.setProperty("--ba", pos + "%");
+    handle.setAttribute("aria-valuenow", Math.round(pos));
+  }
+  set(pos);
+  function fromEvent(e){
+    const r = stage.getBoundingClientRect();
+    const x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+    set(x / r.width * 100);
+  }
+  stage.addEventListener("pointerdown", e => { dragging = true; fromEvent(e); });
+  addEventListener("pointermove", e => { if(dragging) fromEvent(e); });
+  addEventListener("pointerup", () => dragging = false);
+  handle.addEventListener("keydown", e => {
+    if(e.key === "ArrowLeft"){ set(pos - 4); e.preventDefault(); }
+    if(e.key === "ArrowRight"){ set(pos + 4); e.preventDefault(); }
+  });
+})();
+
+/* ---------- open / closed status (Asia/Kolkata) ---------- */
+(function(){
+  try{
+    const fmt = new Intl.DateTimeFormat("en-US", {timeZone:"Asia/Kolkata", weekday:"short", hour:"numeric", hour12:false});
+    const parts = fmt.formatToParts(new Date());
+    const dayName = parts.find(p => p.type === "weekday").value;
+    const hour = parseInt(parts.find(p => p.type === "hour").value, 10) % 24;
+    const days = {Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
+    const today = days[dayName];
+    const names = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+    const fmtH = h => { const hh = ((h + 11) % 12) + 1; return hh + (h < 12 ? " am" : " pm"); };
+    const badge = document.getElementById("openBadge"), text = document.getElementById("openText");
+    text.textContent = "Open 24 hours";
+    document.querySelector(`.hours-t tr[data-day="${today}"]`)?.classList.add("today");
+  }catch(e){}
+})();
+
+/* ---------- booking form → real registration sent via WhatsApp ---------- */
+(function booking(){
+  const dateEl = document.getElementById("f-date");
+  if(dateEl){
+    const t = new Date();
+    dateEl.min = `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`;
+  }
+})();
+document.getElementById("enqForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target;
+  const name = f.querySelector("#f-name"), phone = f.querySelector("#f-phone"),
+        type = f.querySelector("#f-type"), msg = f.querySelector("#f-msg");
+  let ok = true;
+  [name, phone, type, msg].forEach(el => {
+    el.style.borderColor = "";
+    if(!el.value.trim()){ el.style.borderColor = "#c0563f"; ok = false; }
+  });
+  if(!/^[+\d][\d\s-]{7,14}$/.test(phone.value.trim())){ phone.style.borderColor = "#c0563f"; ok = false; }
+  const okEl = document.getElementById("formOk");
+  if(!ok){
+    okEl.textContent = "Please fill in your name, a valid phone number, project type and a short message to complete your booking.";
+    okEl.classList.add("show");
+    return;
+  }
+  // booking reference — makes every registration real and traceable
+  const ref = "GG-" + Math.random().toString(36).slice(2,6).toUpperCase() + "-" + String(Date.now()).slice(-4);
+  const dateV = f.querySelector("#f-date").value;
+  const timeV = f.querySelector("#f-time").value;
+  const dateNice = dateV ? new Date(dateV + "T00:00:00").toLocaleDateString("en-IN", {day:"numeric", month:"short", year:"numeric"}) : "";
+  const visit = [dateNice, timeV].filter(Boolean).join(" · ");
+  const lines = [
+    `🌿 SITE VISIT BOOKING — Ref: ${ref}`,
+    `Hello Green Garden Landscape Consultancy! I'd like to book a site visit.`,
+    ``,
+    `Name: ${name.value.trim()}`,
+    `Phone: ${phone.value.trim()}`,
+    `Project type: ${type.value}`,
+    f.querySelector("#f-prop").value && `Property: ${f.querySelector("#f-prop").value}`,
+    f.querySelector("#f-loc").value.trim() && `Locality: ${f.querySelector("#f-loc").value.trim()}`,
+    f.querySelector("#f-size").value.trim() && `Approx. area: ${f.querySelector("#f-size").value.trim()}`,
+    visit && `Preferred visit: ${visit}`,
+    ``,
+    `About the space: ${msg.value.trim()}`,
+    ``,
+    `(Booking ref: ${ref})`
+  ].filter(Boolean);
+  okEl.textContent = `Booking ${ref} ready — redirecting you to our WhatsApp now…`;
+  okEl.classList.add("show");
+  const url = wa(lines.join("\n"));
+  // direct redirect into the owner's WhatsApp (07093143507) with the full booking text pre-filled
+  setTimeout(() => { window.location.href = url; }, 750);
+});
+
+/* ---------- interactive map (Leaflet + real OSM tiles, self-hosted) ---------- */
+(function initMap(){
+  const el = document.getElementById("map");
+  const fallback = document.getElementById("mapFallback");
+  if(!el) return;
+  const showFallback = () => { fallback.hidden = false; };
+  if(typeof L === "undefined"){ showFallback(); return; }
+  try{
+    const map = L.map("map",{
+      center:[BUSINESS.lat, BUSINESS.lng], zoom:16, minZoom:12, maxZoom:19,
+      zoomControl:false, scrollWheelZoom:false, keyboard:true
+    });
+    L.control.zoom({position:"bottomright"}).addTo(map);
+    map.once("click", () => map.scrollWheelZoom.enable()); // click map first, then scroll-zoom
+    const tiles = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
+      minZoom:12, maxZoom:19,
+      attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
+    }).addTo(map);
+    let loaded = false, errors = 0;
+    tiles.on("tileload", () => { loaded = true; });
+    tiles.on("tileerror", () => { if(++errors > 4 && !loaded) showFallback(); });
+    setTimeout(() => { if(!loaded) showFallback(); }, 6000);
+    const pin = L.divIcon({
+      className:"sl-pin-wrap",
+      html:'<div class="sl-pin"><svg width="44" height="54" viewBox="0 0 44 54" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M22 1C10.4 1 1 10.4 1 22c0 14.6 18.2 28.9 19 29.5a3.2 3.2 0 0 0 4 0C24.8 50.9 43 36.6 43 22 43 10.4 33.6 1 22 1z" fill="#c08e55" stroke="#0b150e" stroke-width="2"/><path d="M22 32.5c0-6.3 1.8-10.8 7.2-13.5-.9 6.3-2.7 10.8-7.2 13.5zm0 0c0-4.5-1.35-8.1-5.4-10.35.45 4.5 1.8 8.1 5.4 10.35z" fill="#0b150e"/></svg></div>',
+      iconSize:[44,54], iconAnchor:[22,51], popupAnchor:[0,-46]
+    });
+    const popup = `<b>${BUSINESS.name}</b><span>Gachibowli - Miyapur Road, Allwyn X Road, Indra Reddy Allwyn Colony, Hafeezpet, Hyderabad, Telangana 500049, India</span><a href="${BUSINESS.directionsUrl}" target="_blank" rel="noopener">Get Directions →</a>`;
+    L.marker([BUSINESS.lat, BUSINESS.lng],{
+      icon:pin, alt:"Green Garden Landscape Consultancy — Hafeezpet, Hyderabad", keyboard:true
+    }).addTo(map).bindPopup(popup).openPopup();
+  }catch(err){ showFallback(); }
+})();
+
+/* ---------- live Google Map: appears automatically in the booking area ---------- */
+(function liveMap(){
+  const frame = document.querySelector(".map-frame");
+  const btn = document.getElementById("liveMapBtn");
+  if(!frame || !btn) return;
+  let g = null, started = false;
+  function loadLiveMap(){
+    const fb = document.getElementById("mapFallback"); if(fb) fb.hidden = true;
+    if(g){ if(g.classList.contains("on")) btn.classList.add("done"); return; }
+    g = document.createElement("iframe");
+    g.id = "gmap";
+    g.title = "Google Maps — live map and directions to Green Garden Landscape Consultancy, Hafeezpet, Hyderabad";
+    g.setAttribute("referrerPolicy", "no-referrer-when-downgrade");
+    g.setAttribute("allowFullscreen", "");
+    g.addEventListener("load", () => {
+      g.classList.add("on");                 // the real Google Map takes over the section
+      btn.classList.add("done");
+      btn.lastChild.textContent = " Live map active";
+    });
+    g.src = `https://maps.google.com/maps?q=${BUSINESS.lat},${BUSINESS.lng}&z=17&output=embed`;
+    frame.insertBefore(g, frame.querySelector(".map-fallback"));
+    btn.lastChild.textContent = " Loading live map…";
+  }
+  btn.addEventListener("click", loadLiveMap);
+  // auto-reveal the live map as soon as the booking section is in view
+  const band = document.querySelector(".map-band");
+  if("IntersectionObserver" in window && band){
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if(e.isIntersecting && !started){ started = true; loadLiveMap(); io.disconnect(); } });
+    }, { rootMargin: "200px 0px" });
+    io.observe(band);
+  } else {
+    setTimeout(loadLiveMap, 1200);
+  }
+})();
+
+document.getElementById("yr").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
