@@ -725,7 +725,7 @@ body:not(.loaded) .hero .split .w i{transform:translateY(112%)!important}
 .nav.hide{transform:translateY(-110%)}
 
 /* before/after idle invitation */
-@property --ba{syntax:'<percentage>';inherits:false;initial-value:52%}
+@property --ba{syntax:'<percentage>';inherits:true;initial-value:52%}
 .ba-stage.auto{animation:baNudge 4.5s ease-in-out infinite}
 @keyframes baNudge{0%,100%{--ba:46%}50%{--ba:58%}}
 
@@ -2025,9 +2025,23 @@ FAQS.forEach(([q,a]) => {
     const x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
     set(x / r.width * 100);
   }
-  stage.addEventListener("pointerdown", e => { dragging = true; fromEvent(e); });
-  addEventListener("pointermove", e => { if(dragging) fromEvent(e); });
-  addEventListener("pointerup", () => dragging = false);
+  function start(e){
+    dragging = true;
+    try{ stage.setPointerCapture(e.pointerId); }catch(_){}
+    fromEvent(e);
+    e.preventDefault();
+  }
+  function move(e){ if(dragging) fromEvent(e); }
+  function end(e){
+    if(!dragging) return;
+    dragging = false;
+    try{ stage.releasePointerCapture(e.pointerId); }catch(_){}
+  }
+  stage.addEventListener("pointerdown", start);
+  stage.addEventListener("pointermove", move);
+  stage.addEventListener("pointerup", end);
+  stage.addEventListener("pointercancel", end);
+  stage.addEventListener("pointerleave", end);
   handle.addEventListener("keydown", e => {
     if(e.key === "ArrowLeft"){ set(pos - 4); e.preventDefault(); }
     if(e.key === "ArrowRight"){ set(pos + 4); e.preventDefault(); }
