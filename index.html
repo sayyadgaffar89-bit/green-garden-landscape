@@ -2422,62 +2422,138 @@ document.getElementById("yr").textContent = new Date().getFullYear();
     "Lawn care", "Planting & border design", "Lighting & water features", "Site cleanup"
   ];
 
+  // normalize user text: lowercase, strip punctuation, collapse whitespace
+  function norm(t){ return (t||"").toLowerCase().replace(/[^a-z0-9\s]/g," ").replace(/\s+/g," ").trim(); }
+
+  // detect project type from the message (word-boundary safe)
+  function detectProject(text){
+    const t = norm(text);
+    const types = [
+      {key:"terrace / balcony", re:/\b(terrace|balcony|rooftop|patio|vertical)\b/},
+      {key:"farmhouse", re:/\b(farmhouse|farm|agri|plot)\b/},
+      {key:"commercial", re:/\b(commercial|office|retail|hospitality|business|corporate)\b/},
+      {key:"fruit & vegetable garden", re:/\b(vegetable|veggie|veg|fruit|kitchen garden|herb)\b/},
+      {key:"villa / home garden", re:/\b(villa|bungalow|house|home|residential)\b/},
+      {key:"apartment", re:/\b(apartment|flat|building|complex)\b/},
+      {key:"lawn", re:/\b(lawn|grass|turf)\b/},
+    ];
+    for(const pt of types){ if(pt.re.test(t)) return pt.key; }
+    return null;
+  }
+
+  // weighted keyword intents: each [regex, weight]; score = sum of matched weights
   const INTENTS = [
-    { test: /(price|pricing|cost|rate|charge|fee|budget|how much|expensive)/i,
-      reply: () => `Here's how pricing works at **${BUSINESS.name}**:<br><br>Every project is quoted after we see your space, so there's no flat rate — but here's the guide:<br>• <b>Design & concept</b> — a one-time design fee based on scope.<br>• <b>Implementation & build</b> — quoted line-by-line (earthwork, planting, paving, lighting) so you always know what you're paying for.<br>• <b>Maintenance plans</b> — monthly, fortnightly or weekly, priced after a quick site look.<br><br>For an accurate quote, share your plot size, what you want, and a few photos on ${link(waUrl("Hi, can we know more about you?"), "WhatsApp")} and we'll scope it for you.` },
-    { test: /(service|services|what do you do|offer|provide|help with|can you)/i,
-      reply: () => `At **${BUSINESS.name}** we handle the full landscape, under one roof:<br><br>${SERVICES.map(s => `• ${s}`).join("<br>")}<br><br>Tell me what you're looking to do and I'll point you in the right direction — or ${link(waUrl("Hi, can we know more about you?"), "message us on WhatsApp")} for a tailored scope.` },
-    { test: /(hour|time|open|close|available|working hour)/i,
-      reply: () => `We're **open 24 hours**, all week — Monday through Sunday.<br><br>That means you can reach us anytime on ${link(waUrl("Hi, can we know more about you?"), "WhatsApp")} or call ${link("tel:+917095175587", "+91 7095175587")}. Site visits are typically scheduled during the day, but enquiries can come in anytime.` },
-    { test: /(location|where|address|reach|located|direction|map|how to get)/i,
-      reply: () => `We're based in **Hafeezpet, Hyderabad**:<br>Gachibowli – Miyapur Road, Allwyn X Road, Indra Reddy Allwyn Colony, Hafeezpet, Hyderabad, Telangana 500049.<br><br>${link(BUSINESS.directionsUrl, "Get directions on Google Maps")}<br>${link("https://www.google.com/maps/search/Go+Green+Landscape+%26+Horticulture+Hafeezpet+Hyderabad", "Open in Google Maps")}` },
-    { test: /(contact|call|phone|number|email|reach us|get in touch)/i,
-      reply: () => `You can reach **${BUSINESS.name}** anytime:<br><br>• <b>WhatsApp</b> — ${link(waUrl("Hi, can we know more about you?"), "chat with us")}<br>• <b>Phone</b> — ${link("tel:+917095175587", "+91 7095175587")}<br>• <b>In person</b> — Hafeezpet, Hyderabad (open 24h)<br><br>WhatsApp is our preferred channel — we reply fastest there.` },
-    { test: /(book|visit|site visit|appointment|consult|meet|schedule|booking)/i,
-      reply: () => `Booking a site visit is simple:<br><br>1. Share your location, plot size and a few photos on ${link(waUrl("Hi, I'd like to book a site visit."), "WhatsApp")}.<br>2. We confirm a convenient day and time for a site visit.<br>3. After the visit you get a concept direction and a clear proposal — you approve before any work starts.<br><br>${qbtn("Book a site visit")}${qbtn("Talk on WhatsApp")}` },
-    { test: /(review|rating|feedback|testimonial|client|past work|experience)/i,
-      reply: () => `We're rated **${BUSINESS.rating} across ${BUSINESS.reviewCount} reviews** on Google — a reflection of the gardens we've built and the care we keep delivering.<br><br>Clients have loved our <b>terrace garden</b> work, <b>budget-friendly</b> setups, <b>farmhouse gardens</b> and <b>balcony makeovers</b>. ${link("#reviews", "See the reviews section below")} to read what they said.` },
-    { test: /(about|who|company|studio|establish|background|story)/i,
-      reply: () => `**${BUSINESS.name}** is a full-service landscape studio in Hafeezpet, Hyderabad. We take outdoor spaces from bare ground to living, usable landscapes — and we keep them that way.<br><br>Design comes first: every project starts with a plan shaped by your site, Hyderabad's climate, and how you'll actually use the space. We handle design, implementation and ongoing care under one roof.` },
-    { test: /(area|cover|location|service area|nearby|locality|villa|farmhouse|apartment)/i,
-      reply: () => `We work across **Hyderabad and the surrounding areas** — villas, farmhouses, apartments, terraces, balconies and commercial grounds.<br><br>If you're in or near Hafeezpet, Gachibowli, Miyapur or the wider Hyderabad region, we can cover a site visit. Share your locality on ${link(waUrl("Hi, can we know more about you?"), "WhatsApp")} and we'll confirm coverage.` },
-    { test: /(plant|planting|garden|vegetable|fruit|lawn|tree|flower)/i,
-      reply: () => `Planting is at the heart of what we do. We design for **Hyderabad's climate** — heat-tolerant natives, deep-rooted grasses, fruit & vegetable gardens, and borders that thrive through summer and monsoon.<br><br>Whether it's a villa lawn, a terrace veggie setup or a farmhouse garden, tell me what you want to grow and I'll guide you — or ${link(waUrl("Hi, I'd like to discuss my garden."), "message us on WhatsApp")}.` },
-    { test: /(maintenance|care|service plan|monthly|visit|watering|trim|prune)/i,
-      reply: () => `We offer **flexible maintenance plans** — monthly, fortnightly or weekly — to keep your landscape at its best, season after season.<br><br>Plans are scoped after a quick look at your space, so pricing reflects your garden's size and needs. ${link(waUrl("Hello! I'd like pricing for a garden maintenance plan."), "Ask for plan pricing on WhatsApp")}` },
-    { test: /(terrace|balcony|rooftop|vertical)/i,
-      reply: () => `**Terrace and balcony makeovers** are a specialty. We turn underused outdoor space into living gardens — lightweight layouts, the right soil, and plants that thrive in containers and high-rise conditions.<br><br>We've done terrace gardens with fruit & vegetable setups that work beautifully through monsoon. ${link(waUrl("Hi, I'd like to discuss my terrace garden."), "Discuss your terrace on WhatsApp")}` },
-    { test: /(farmhouse|farm|agri|plot)/i,
-      reply: () => `For **farmhouse setups**, we build complete outdoor landscapes — lawns, border plantations, fruit & vegetable gardens, and the hardscaping to tie it all together.<br><br>Pricing and plant quality are client favourites here. Share your plot on ${link(waUrl("Hi, I'd like to discuss my farmhouse setup."), "WhatsApp")} and we'll scope it.` },
-    { test: /(commercial|office|apartment|retail|hospitality|business)/i,
-      reply: () => `We handle **commercial grounds** — offices, apartment complexes, retail and hospitality landscapes. We design for footfall, low upkeep and a strong first impression.<br><br>Share your locality and scope on ${link(waUrl("Hi, I'd like to discuss a commercial landscape project."), "WhatsApp")} and we'll confirm coverage and a site visit.` },
-    { test: /(hi|hello|hey|namaste|greetings|good (morning|evening|afternoon)|howdy)/i,
-      reply: () => `Hello! 👋 I'm the **${BUSINESS.name}** assistant. I can help with services, pricing, booking a site visit, our location, or anything about your outdoor space. What would you like to know?${qbtn("What do you offer?")}${qbtn("Book a site visit")}${qbtn("Your pricing")}` },
-    { test: /(thank|thanks|thx|appreciate|great|nice|awesome)/i,
-      reply: () => `You're welcome! 😊 Happy to help. If you'd like to take this further, I can hand you off to ${link(waUrl("Hi, can we know more about you?"), "WhatsApp")} where the team replies fastest. Anything else I can help with?` },
-    { test: /(whatsapp|chat|message|wa|text)/i,
-      reply: () => `WhatsApp is our preferred channel — we reply fastest there. ${link(waUrl("Hi, can we know more about you?"), "Open WhatsApp and start a chat")}<br><br>Prefer to call? ${link("tel:+917095175587", "+91 7095175587")} (open 24h).` },
+    { id:"pricing", keywords:[[/price|pricing|cost|rate|charge|fee|budget|expensive|afford|quote|how much|payment|pay|invest|estimate/i,3]],
+      reply:(c)=>`Here's how pricing works at **${BUSINESS.name}**:<br><br>Every project is quoted after we see your space, so there's no flat rate — but here's the guide:<br>• <b>Design &amp; concept</b> — a one-time design fee based on scope.<br>• <b>Implementation &amp; build</b> — quoted line-by-line (earthwork, planting, paving, lighting) so you always know what you're paying for.<br>• <b>Maintenance plans</b> — monthly, fortnightly or weekly, priced after a quick site look.<br><br>For an accurate quote${c.project?` for your **${c.project}**`:""}, share your plot size, what you want and a few photos on ${link(waUrl("Hi, can we know more about you?"),"WhatsApp")} and we'll scope it for you.` },
+    { id:"services", keywords:[[/service|services|what do you do|offer|provide|help|can you|do you|build|make|create|design|\bplan\b|work/i,3]],
+      reply:()=>`At **${BUSINESS.name}** we handle the full landscape, under one roof:<br><br>${SERVICES.map(s=>`• ${s}`).join("<br>")}<br><br>Tell me what you're looking to do and I'll point you in the right direction — or ${link(waUrl("Hi, can we know more about you?"),"message us on WhatsApp")} for a tailored scope.` },
+    { id:"hours", keywords:[[/hour|hours|time|open|close|available|timing|when|working/i,3]],
+      reply:()=>`We're **open 24 hours**, all week — Monday through Sunday.<br><br>That means you can reach us anytime on ${link(waUrl("Hi, can we know more about you?"),"WhatsApp")} or call ${link("tel:+917095175587","+91 7095175587")}. Site visits are typically scheduled during the day, but enquiries can come in anytime.` },
+    { id:"location", keywords:[[/location|where|address|located|reach|direction|map|how to get|find|navigate/i,3]],
+      reply:()=>`We're based in **Hafeezpet, Hyderabad**:<br>Gachibowli – Miyapur Road, Allwyn X Road, Indra Reddy Allwyn Colony, Hafeezpet, Hyderabad, Telangana 500049.<br><br>${link(BUSINESS.directionsUrl,"Get directions on Google Maps")}<br>${link("https://www.google.com/maps/search/Go+Green+Landscape+%26+Horticulture+Hafeezpet+Hyderabad","Open in Google Maps")}` },
+    { id:"contact", keywords:[[/contact|call|phone|number|email|reach us|get in touch|contact number/i,3]],
+      reply:()=>`You can reach **${BUSINESS.name}** anytime:<br><br>• <b>WhatsApp</b> — ${link(waUrl("Hi, can we know more about you?"),"chat with us")}<br>• <b>Phone</b> — ${link("tel:+917095175587","+91 7095175587")}<br>• <b>In person</b> — Hafeezpet, Hyderabad (open 24h)<br><br>WhatsApp is our preferred channel — we reply fastest there.` },
+    { id:"booking", keywords:[[/book|visit|site visit|appointment|consult|meet|schedule|booking|appoint|come over|see my place|check my place/i,3]],
+      reply:()=>`Booking a site visit is simple:<br><br>1. Share your location, plot size and a few photos on ${link(waUrl("Hi, I'd like to book a site visit."),"WhatsApp")}.<br>2. We confirm a convenient day and time for a site visit.<br>3. After the visit you get a concept direction and a clear proposal — you approve before any work starts.<br><br>${qbtn("Book a site visit")}${qbtn("Talk on WhatsApp")}` },
+    { id:"reviews", keywords:[[/review|rating|feedback|testimonial|client|customer|past work|experience|google|stars/i,3]],
+      reply:()=>`We're rated **${BUSINESS.rating} across ${BUSINESS.reviewCount} reviews** on Google — a reflection of the gardens we've built and the care we keep delivering.<br><br>Clients have loved our <b>terrace garden</b> work, <b>budget-friendly</b> setups, <b>farmhouse gardens</b> and <b>balcony makeovers</b>. ${link("#reviews","See the reviews section below")} to read what they said.` },
+    { id:"about", keywords:[[/about|who|company|studio|establish|background|story|intro|introduction|who are you|introduce/i,3]],
+      reply:()=>`**${BUSINESS.name}** is a full-service landscape studio in Hafeezpet, Hyderabad. We take outdoor spaces from bare ground to living, usable landscapes — and we keep them that way.<br><br>Design comes first: every project starts with a plan shaped by your site, Hyderabad's climate, and how you'll actually use the space. We handle design, implementation and ongoing care under one roof.` },
+    { id:"areas", keywords:[[/area|cover|nearby|locality|region|vill|apartment|hyderabad/i,3]],
+      reply:()=>`We work across **Hyderabad and the surrounding areas** — villas, farmhouses, apartments, terraces, balconies and commercial grounds.<br><br>If you're in or near Hafeezpet, Gachibowli, Miyapur or the wider Hyderabad region, we can cover a site visit. Share your locality on ${link(waUrl("Hi, can we know more about you?"),"WhatsApp")} and we'll confirm coverage.` },
+    { id:"planting", keywords:[[/plant|planting|garden|vegetable|fruit|lawn|tree|flower|grow|blossom|seasonal|soil/i,3]],
+      reply:(c)=>{ const p = c.project?`For a **${c.project}**, `:"Whether it's a villa lawn, a terrace veggie setup or a farmhouse garden, "; return `Planting is at the heart of what we do. We design for **Hyderabad's climate** — heat-tolerant natives, deep-rooted grasses, fruit &amp; vegetable gardens, and borders that thrive through summer and monsoon.<br><br>${p}tell me what you want to grow and I'll guide you — or ${link(waUrl("Hi, I'd like to discuss my garden."),"message us on WhatsApp")}.`; } },
+    { id:"maintenance", keywords:[[/maintenance|care|service plan|monthly|watering|trim|prune|upkeep|keep|fertil|mow/i,3]],
+      reply:()=>`We offer **flexible maintenance plans** — monthly, fortnightly or weekly — to keep your landscape at its best, season after season.<br><br>Plans are scoped after a quick look at your space, so pricing reflects your garden's size and needs. ${link(waUrl("Hello! I'd like pricing for a garden maintenance plan."),"Ask for plan pricing on WhatsApp")}` },
+    { id:"terrace", keywords:[[/\b(terrace|balcony|rooftop|vertical|patio)\b/i,3]],
+      reply:()=>`**Terrace and balcony makeovers** are a specialty. We turn underused outdoor space into living gardens — lightweight layouts, the right soil, and plants that thrive in containers and high-rise conditions.<br><br>We've done terrace gardens with fruit &amp; vegetable setups that work beautifully through monsoon. ${link(waUrl("Hi, I'd like to discuss my terrace garden."),"Discuss your terrace on WhatsApp")}` },
+    { id:"farmhouse", keywords:[[/\b(farmhouse|farm|agri|plot)\b/i,3]],
+      reply:()=>`For **farmhouse setups**, we build complete outdoor landscapes — lawns, border plantations, fruit &amp; vegetable gardens, and the hardscaping to tie it all together.<br><br>Pricing and plant quality are client favourites here. Share your plot on ${link(waUrl("Hi, I'd like to discuss my farmhouse setup."),"WhatsApp")} and we'll scope it.` },
+    { id:"commercial", keywords:[[/\b(commercial|office|retail|hospitality|business|corporate)\b/i,3]],
+      reply:()=>`We handle **commercial grounds** — offices, apartment complexes, retail and hospitality landscapes. We design for footfall, low upkeep and a strong first impression.<br><br>Share your locality and scope on ${link(waUrl("Hi, I'd like to discuss a commercial landscape project."),"WhatsApp")} and we'll confirm coverage and a site visit.` },
+    { id:"greeting", keywords:[[/\b(hi|hello|hey|namaste|greetings|good morning|good evening|good afternoon|howdy|sup)\b/i,2]],
+      reply:()=>`Hello! 👋 I'm the **${BUSINESS.name}** assistant. I can help with services, pricing, booking a site visit, our location, or anything about your outdoor space. What would you like to know?${qbtn("What do you offer?")}${qbtn("Book a site visit")}${qbtn("Your pricing")}` },
+    { id:"thanks", keywords:[[/thank|thanks|thx|appreciate|great|nice|awesome|wonderful|love it/i,3]],
+      reply:()=>`You're welcome! 😊 Happy to help. If you'd like to take this further, I can hand you off to ${link(waUrl("Hi, can we know more about you?"),"WhatsApp")} where the team replies fastest. Anything else I can help with?` },
+    { id:"whatsapp", keywords:[[/whatsapp|wa\.me|chat|message|text|msg/i,3]],
+      reply:()=>`WhatsApp is our preferred channel — we reply fastest there. ${link(waUrl("Hi, can we know more about you?"),"Open WhatsApp and start a chat")}<br><br>Prefer to call? ${link("tel:+917095175587","+91 7095175587")} (open 24h).` },
   ];
 
-  function matchIntent(text){
-    for(const it of INTENTS){ if(it.test.test(text)) return it.reply(); }
+  // conversation state
+  let lastTopic = null;          // last matched intent id
+  let awaitingConfirm = false;   // waiting for a yes/no in the booking flow
+
+  const YES = /^(yes|yeah|yep|yup|sure|ok|okay|definitely|absolutely|please|go ahead|confirm|yes please|of course)\b/i;
+  const NO  = /^(no|nope|nah|not really|don't|do not|no thanks|not now)\b/i;
+
+  // score every intent against the text (weighted)
+  function scoreIntents(text){
+    const t = norm(text);
+    const scored = INTENTS.map(it => {
+      let s = 0;
+      for(const [re,w] of it.keywords){ if(re.test(t)) s += w; }
+      return { it, s };
+    }).filter(x => x.s > 0).sort((a,b) => b.s - a.s);
+    return scored;
+  }
+
+  // resolve intent, using conversation context for short follow-ups & confirmations
+  function resolve(text){
+    let t = norm(text);
+    let scored = scoreIntents(text);
+
+    // confirmation flow (booking)
+    if(awaitingConfirm){
+      if(YES.test(text)){
+        awaitingConfirm = false; lastTopic = "booking";
+        return { reply:()=>`Perfect! 👍 Open WhatsApp, share your location, plot size and a few photos — we'll confirm a site-visit day and time, then send a clear proposal. ${link(waUrl("Hi, I'd like to book a site visit."),"Open WhatsApp now")}<br><br>${qbtn("What do you offer?")}` };
+      }
+      if(NO.test(text)){
+        awaitingConfirm = false;
+        return { reply:()=>`No problem at all. 😊 Whenever you're ready, just ask — or reach the team on ${link(waUrl("Hi, can we know more about you?"),"WhatsApp")}. ${qbtn("What do you offer?")}` };
+      }
+    }
+
+    // empty / very short message with a prior topic → treat as follow-up
+    if(!scored.length && (t.length < 6) && lastTopic){
+      const fwd = INTENTS.find(it => it.id === lastTopic);
+      if(fwd) scored = [{ it:fwd, s:1 }];
+    }
+
+    // boost the previous topic on follow-up cues ("and the cost?", "what about terraces?")
+    if(scored.length && /^(and|also|what about|whats|what's|how about|that|it|more|details|cost|price|tell me more|what else)\b/.test(t) && lastTopic){
+      const prev = INTENTS.find(it => it.id === lastTopic);
+      if(prev){ scored.unshift({ it:prev, s: scored[0].s + 2 }); }
+    }
+
+    if(scored.length){
+      return { reply: scored[0].it.reply, id: scored[0].it.id };
+    }
     return null;
   }
 
   const GREETING = () => `Hi! 👋 I'm the **${BUSINESS.name}** assistant — here to help with services, pricing, booking a site visit, our location, or anything about your outdoor space.<br><br>What can I help you with today?${qbtn("What do you offer?")}${qbtn("Book a site visit")}${qbtn("Your pricing")}${qbtn("Your location")}`;
 
   function handleQuick(label){
+    const byId = id => INTENTS.find(it => it.id === id);
+    if(label === "Book a site visit"){
+      awaitingConfirm = true; lastTopic = "booking";
+      reply(`Great! To book a site visit, share your location, plot size and a few photos on ${link(waUrl("Hi, I'd like to book a site visit."),"WhatsApp")}. We'll confirm a convenient day and time, then send a clear proposal you approve before any work starts.<br><br>${qbtn("Yes, book it")}${qbtn("Talk on WhatsApp")}`);
+      return;
+    }
+    if(label === "Yes, book it"){
+      awaitingConfirm = false; lastTopic = "booking";
+      reply(`Perfect! 👍 Open WhatsApp, share your location, plot size and a few photos — we'll confirm a site-visit day and time, then send a clear proposal. ${link(waUrl("Hi, I'd like to book a site visit."),"Open WhatsApp now")}<br><br>${qbtn("What do you offer?")}`);
+      return;
+    }
     const map = {
-      "What do you offer?": () => INTENTS[1].reply(),
-      "Book a site visit": () => {
-        reply(`Great! To book a site visit, share your location, plot size and a few photos on ${link(waUrl("Hi, I'd like to book a site visit."), "WhatsApp")}. We'll confirm a convenient day and time, then send a clear proposal you approve before any work starts.`);
-        setTimeout(() => { const f = document.getElementById("enqForm"); if(f){ f.scrollIntoView({behavior:"smooth", block:"center"}); } }, 1400);
-      },
-      "Your pricing": () => INTENTS[0].reply(),
-      "Your location": () => INTENTS[3].reply(),
-      "Talk on WhatsApp": () => INTENTS[15].reply(),
+      "What do you offer?": byId("services"),
+      "Your pricing": byId("pricing"),
+      "Your location": byId("location"),
+      "Talk on WhatsApp": byId("whatsapp"),
     };
-    if(map[label]) map[label]();
+    const target = map[label];
+    if(target){ lastTopic = target.id; reply(target.reply({project:null})); }
     else reply(GREETING());
   }
 
@@ -2487,9 +2563,23 @@ document.getElementById("yr").textContent = new Date().getFullYear();
     addMsg(text.replace(/</g,"&lt;"), "user");
     input.value = "";
     autoGrow();
-    const answer = matchIntent(text);
-    if(answer) reply(answer);
-    else reply(`I'd love to help with that. I'm best at questions about our **services, pricing, site visits, hours, location, reviews and planting** — or I can hand you straight to the team on ${link(waUrl("Hi, can we know more about you?"), "WhatsApp")} where they reply fastest. ${qbtn("What do you offer?")}${qbtn("Book a site visit")}`);
+    const project = detectProject(text);
+    const ctx = { project };
+    const resolved = resolve(text);
+    if(resolved){
+      lastTopic = resolved.id || lastTopic;
+      reply(resolved.reply(ctx));
+    } else {
+      // smart fallback: surface the most relevant quick actions
+      const partial = scoreIntents(text);
+      if(partial.length){
+        const top = partial[0].it.id;
+        lastTopic = top;
+        reply(`I picked up that you're asking about our **${top}**. I can go deeper — try ${qbtn("What do you offer?")} or ${qbtn("Your pricing")}, or hand off to ${link(waUrl("Hi, can we know more about you?"),"WhatsApp")} where the team replies fastest.`);
+      } else {
+        reply(`I'd love to help with that. I'm best at questions about our **services, pricing, site visits, hours, location, reviews and planting** — or I can hand you straight to the team on ${link(waUrl("Hi, can we know more about you?"),"WhatsApp")} where they reply fastest. ${qbtn("What do you offer?")}${qbtn("Book a site visit")}`);
+      }
+    }
   }
 
   function autoGrow(){
