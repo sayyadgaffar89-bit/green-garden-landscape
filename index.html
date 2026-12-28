@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Go Green Landscape Consultancy | Landscaping in Hyderabad</title>
-<meta name="description" content="Explore Go Green Landscape Consultancy for landscaping and gardening enquiries in Hafeezpet, Hyderabad. Contact us to discuss your outdoor space.">
+<title>Go Green Landscape & Horticulture | Landscaping in Hyderabad</title>
+<meta name="description" content="Explore Go Green Landscape & Horticulture for landscaping and gardening enquiries in Hafeezpet, Hyderabad. Contact us to discuss your outdoor space.">
 <meta name="theme-color" content="#0c160f">
-<meta property="og:title" content="Go Green Landscape Consultancy | Landscaping in Hyderabad">
-<meta property="og:description" content="Explore Go Green Landscape Consultancy for landscaping and gardening enquiries in Hafeezpet, Hyderabad. Contact us to discuss your outdoor space.">
+<meta property="og:title" content="Go Green Landscape & Horticulture | Landscaping in Hyderabad">
+<meta property="og:description" content="Explore Go Green Landscape & Horticulture for landscaping and gardening enquiries in Hafeezpet, Hyderabad. Contact us to discuss your outdoor space.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/hero.webp">
 <meta property="og:locale" content="en_IN">
@@ -21,10 +21,10 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "name": "Go Green Landscape Consultancy",
+  "@type": "Landscaper",
+  "name": "Go Green Landscape & Horticulture",
   "description": "Landscaping and gardening enquiries in Hafeezpet, Hyderabad. Contact us to discuss your outdoor space.",
-  "telephone": "+917093143507",
+  "telephone": "+917095175587",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "Gachibowli - Miyapur Road, Allwyn X Road, Indra Reddy Allwyn Colony, Hafeezpet",
@@ -34,6 +34,11 @@
     "addressCountry": "IN"
   },
   "geo": { "@type": "GeoCoordinates", "latitude": 17.4919919, "longitude": 78.3520977 },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.9",
+    "reviewCount": "74"
+  },
   "openingHoursSpecification": [
     { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "00:00", "closes": "23:59" }
   ]
@@ -41,7 +46,7 @@
 </script>
 <style>
 /* ============================================================
-   GO GREEN LANDSCAPE CONSULTANCY — design system
+   GO GREEN LANDSCAPE & HORTICULTURE — design system
    Palette: deep pine greens, warm limestone, bronze accents
    Type: Fraunces (display) + Manrope (body)
    ============================================================ */
@@ -440,6 +445,37 @@ dialog#lightbox::backdrop{background:rgba(11,21,14,.94)}
 .ins-card h3{font-family:var(--ff-display);font-weight:520;font-size:1.35rem;line-height:1.25}
 .ins-card p{font-size:.92rem;color:var(--tx-mut)}
 
+/* ---------- reviews ---------- */
+.rev-summary{
+  display:flex;flex-wrap:wrap;gap:clamp(2rem,5vw,4rem);align-items:center;justify-content:center;
+  background:var(--limestone);border:1px solid var(--line-l);border-radius:calc(var(--rad) + 4px);
+  padding:clamp(1.6rem,4vw,2.6rem);margin-bottom:clamp(2rem,4vw,3rem);
+}
+.rev-score{display:flex;flex-direction:column;align-items:center;gap:.4rem;text-align:center}
+.rev-num{font-family:var(--ff-display);font-weight:520;font-size:clamp(3rem,7vw,4.6rem);line-height:1;color:var(--ink)}
+.rev-stars{color:#d9a521;font-size:1.1rem;letter-spacing:.15em}
+.rev-count{font-size:.85rem;color:var(--tx-mut);font-weight:600}
+.rev-bars{display:flex;flex-direction:column;gap:.45rem;min-width:min(280px,80%)}
+.rev-bar{display:flex;align-items:center;gap:.7rem;font-size:.8rem;color:var(--tx-mut);font-weight:600}
+.rev-bar span{width:18px;text-align:right;flex:none}
+.rb-track{flex:1;height:8px;background:rgba(138,106,63,.18);border-radius:999px;overflow:hidden}
+.rb-track i{display:block;height:100%;background:linear-gradient(90deg,#d9a521,#e8c14a);border-radius:999px}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.rev-card{
+  border:1px solid var(--line-l);border-radius:var(--rad);padding:1.8rem;background:var(--limestone);
+  display:flex;flex-direction:column;gap:.9rem;transition:transform .5s var(--ease),box-shadow .5s;
+}
+.rev-card:hover{transform:translateY(-6px);box-shadow:0 26px 50px -30px rgba(26,33,25,.3)}
+.rev-stars-sm{color:#d9a521;font-size:.9rem;letter-spacing:.12em}
+.rev-text{font-size:.95rem;line-height:1.6;color:var(--tx-dark);font-style:italic}
+.rev-author{display:flex;align-items:center;gap:.7rem;margin-top:auto}
+.rev-avatar{
+  width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:var(--moss);color:var(--lime);font-weight:700;font-size:.95rem;
+}
+.rev-author b{display:block;font-size:.92rem;color:var(--ink)}
+.rev-author small{font-size:.78rem;color:var(--tx-mut)}
+
 /* ---------- areas ---------- */
 .areas-in{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
 .areas-list{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.6rem}
@@ -617,7 +653,7 @@ footer{background:var(--ink);border-top:1px solid var(--line-d);padding:clamp(3.
   .burger{display:block}
   .about-grid,.proc-grid,.contact-grid,.areas-in{grid-template-columns:1fr}
   .about-sticky,.proc-sticky{position:static}
-  .commit-grid,.plans-grid,.ins-grid{grid-template-columns:1fr 1fr}
+  .commit-grid,.plans-grid,.ins-grid,.rev-grid{grid-template-columns:1fr 1fr}
   #projects{height:auto!important}
   .proj-sticky{position:static!important;height:auto!important}
   .proj-track{transform:none!important;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:1.4rem;-webkit-overflow-scrolling:touch}
@@ -626,7 +662,7 @@ footer{background:var(--ink);border-top:1px solid var(--line-d);padding:clamp(3.
   .map-band{display:grid;gap:0}
 }
 @media (max-width:640px){
-  .commit-grid,.plans-grid,.ins-grid,.f-grid,.aud-grid,.stats-qual{grid-template-columns:1fr}
+  .commit-grid,.plans-grid,.ins-grid,.rev-grid,.f-grid,.aud-grid,.stats-qual{grid-template-columns:1fr}
   .svc-row-head{grid-template-columns:44px 1fr auto;gap:.9rem}
   .svc-body-in{padding-left:0}
   .hero-ctas .btn{width:100%;justify-content:center}
@@ -817,6 +853,126 @@ html{scroll-padding-top:calc(var(--nav-h) + 12px)}
   .btn,.svc-row-head,.faq-q,.ins-card,.plan,.commit,.aud-card{transition-property:transform,background,color,border-color,box-shadow,padding-left}
 }
 
+/* ============================================================
+   CHATBOT — premium assistant
+   ============================================================ */
+#cb-launcher{
+  position:fixed;right:1.1rem;bottom:1.1rem;z-index:200;
+  width:60px;height:60px;border-radius:50%;border:none;cursor:pointer;
+  background:linear-gradient(140deg,var(--moss),var(--leaf));
+  box-shadow:0 14px 34px -10px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06) inset;
+  display:grid;place-items:center;color:var(--lime);
+  transition:transform .4s var(--ease),box-shadow .4s;
+}
+#cb-launcher:hover{transform:translateY(-4px) scale(1.06);box-shadow:0 20px 44px -10px rgba(0,0,0,.6)}
+#cb-launcher svg{width:28px;height:28px;position:relative;z-index:2}
+#cb-launcher::before{
+  content:"";position:absolute;inset:-5px;border-radius:50%;
+  border:1px solid rgba(207,227,178,.4);animation:cb-pulse 2.8s ease-out infinite;
+}
+@keyframes cb-pulse{0%{transform:scale(.92);opacity:.7}70%{transform:scale(1.25);opacity:0}100%{opacity:0}}
+#cb-launcher .cb-badge{
+  position:absolute;top:-2px;right:-2px;width:18px;height:18px;border-radius:50%;
+  background:var(--bronze);color:#fff;font-size:.62rem;font-weight:700;
+  display:grid;place-items:center;border:2px solid var(--pine);
+}
+#cb-launcher[aria-expanded="true"]{transform:rotate(90deg) scale(.9)}
+@media (max-width:640px){#cb-launcher{width:54px;height:54px;right:.9rem;bottom:.9rem}}
+
+#cb-panel{
+  position:fixed;right:1.1rem;bottom:1.1rem;z-index:201;
+  width:min(390px,calc(100vw - 1.6rem));height:min(620px,calc(100vh - 2rem));
+  background:var(--limestone);border-radius:calc(var(--rad) + 8px);
+  box-shadow:0 40px 90px -30px rgba(0,0,0,.65);
+  display:flex;flex-direction:column;overflow:hidden;
+  transform:translateY(24px) scale(.96);opacity:0;pointer-events:none;
+  transform-origin:bottom right;
+  transition:transform .45s var(--ease),opacity .35s;
+  border:1px solid var(--line-l);
+}
+#cb-panel.open{transform:none;opacity:1;pointer-events:auto}
+
+.cb-head{
+  background:linear-gradient(140deg,var(--pine),var(--moss));
+  color:var(--tx-light);padding:1.1rem 1.2rem;display:flex;align-items:center;gap:.8rem;
+  position:relative;flex:none;
+}
+.cb-head::after{content:"";position:absolute;inset:0;background:radial-gradient(120px 60px at 85% -20%,rgba(207,227,178,.18),transparent 70%);pointer-events:none}
+.cb-avatar{
+  width:42px;height:42px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:rgba(207,227,178,.16);border:1px solid rgba(207,227,178,.25);
+  position:relative;z-index:1;
+}
+.cb-avatar svg{width:24px;height:24px;color:var(--lime)}
+.cb-head-txt{position:relative;z-index:1;flex:1;min-width:0}
+.cb-head-txt b{display:block;font-size:1rem;font-weight:600}
+.cb-head-txt small{font-size:.74rem;color:var(--lime);opacity:.85;display:flex;align-items:center;gap:.4rem}
+.cb-dot{width:8px;height:8px;border-radius:50%;background:#5fd17a;box-shadow:0 0 0 0 rgba(95,209,122,.6);animation:cb-dot 2s infinite}
+@keyframes cb-dot{0%{box-shadow:0 0 0 0 rgba(95,209,122,.5)}70%{box-shadow:0 0 0 7px rgba(95,209,122,0)}100%{box-shadow:0 0 0 0 rgba(95,209,122,0)}}
+.cb-close{
+  position:relative;z-index:1;background:rgba(255,255,255,.1);border:none;color:var(--tx-light);
+  width:34px;height:34px;border-radius:50%;cursor:pointer;display:grid;place-items:center;flex:none;
+  transition:background .25s;
+}
+.cb-close:hover{background:rgba(255,255,255,.22)}
+.cb-close svg{width:18px;height:18px}
+
+.cb-body{
+  flex:1;overflow-y:auto;padding:1.1rem 1.1rem 1.4rem;
+  display:flex;flex-direction:column;gap:.7rem;
+  scroll-behavior:smooth;background:
+    linear-gradient(var(--limestone),var(--limestone));
+}
+.cb-body::-webkit-scrollbar{width:6px}
+.cb-body::-webkit-scrollbar-thumb{background:rgba(138,106,63,.3);border-radius:999px}
+.cb-msg{max-width:85%;padding:.7rem 1rem;border-radius:1.1rem;font-size:.9rem;line-height:1.55;animation:cb-pop .35s var(--ease)}
+@keyframes cb-pop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+.cb-msg.bot{
+  align-self:flex-start;background:var(--limestone);border:1px solid var(--line-l);
+  color:var(--tx-dark);border-bottom-left-radius:.3rem;
+}
+.cb-msg.user{
+  align-self:flex-end;background:linear-gradient(140deg,var(--moss),var(--leaf));color:var(--lime);
+  border-bottom-right-radius:.3rem;
+}
+.cb-msg b{color:var(--ink)}
+.cb-msg.bot b{color:var(--ink)}
+.cb-msg a{color:var(--moss);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.cb-msg .cb-quick{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}
+.cb-msg .cb-quick button{
+  background:var(--limestone);border:1px solid var(--line-l);color:var(--moss);
+  padding:.45rem .85rem;border-radius:999px;font-size:.78rem;font-weight:600;cursor:pointer;
+  transition:background .25s,border-color .25s;
+}
+.cb-msg .cb-quick button:hover{background:var(--moss);color:var(--lime);border-color:var(--moss)}
+.cb-typing{display:flex;gap:4px;padding:.8rem 1rem;align-self:flex-start;background:var(--limestone);border:1px solid var(--line-l);border-radius:1.1rem;border-bottom-left-radius:.3rem}
+.cb-typing span{width:7px;height:7px;border-radius:50%;background:var(--sage);animation:cb-bounce 1.2s infinite}
+.cb-typing span:nth-child(2){animation-delay:.15s}
+.cb-typing span:nth-child(3){animation-delay:.3s}
+@keyframes cb-bounce{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-6px);opacity:1}}
+
+.cb-foot{flex:none;padding:.8rem 1rem;background:var(--limestone);border-top:1px solid var(--line-l)}
+.cb-input-row{display:flex;gap:.5rem;align-items:flex-end}
+.cb-input{
+  flex:1;border:1px solid var(--line-l);border-radius:1.1rem;padding:.7rem 1rem;
+  font:inherit;font-size:.9rem;background:#fff;color:var(--ink);outline:none;
+  transition:border-color .25s;resize:none;max-height:90px;line-height:1.4;
+}
+.cb-input:focus{border-color:var(--leaf)}
+.cb-send{
+  flex:none;width:42px;height:42px;border-radius:50%;border:none;cursor:pointer;
+  background:linear-gradient(140deg,var(--moss),var(--leaf));color:var(--lime);
+  display:grid;place-items:center;transition:transform .25s,opacity .25s;
+}
+.cb-send:hover{transform:scale(1.08)}
+.cb-send:disabled{opacity:.4;cursor:not-allowed}
+.cb-send svg{width:20px;height:20px}
+.cb-foot-note{font-size:.68rem;color:var(--tx-mut);text-align:center;margin-top:.5rem}
+
+@media (max-width:640px){
+  #cb-panel{right:0;bottom:0;width:100vw;height:100vh;border-radius:0}
+}
+
 </style>
 </head>
 <body>
@@ -826,8 +982,8 @@ html{scroll-padding-top:calc(var(--nav-h) + 12px)}
 <!-- ======================= NAV ======================= -->
 <header class="nav" id="nav">
   <div class="nav-in">
-    <a class="logo" href="#top" aria-label="Go Green Landscape Consultancy — home">
-      <b>GO GREEN</b><span>Landscape Consultancy</span>
+    <a class="logo" href="#top" aria-label="Go Green Landscape & Horticulture — home">
+      <b>GO GREEN</b><span>Landscape & Horticulture</span>
     </a>
     <nav aria-label="Primary">
       <ul class="nav-links">
@@ -841,7 +997,7 @@ html{scroll-padding-top:calc(var(--nav-h) + 12px)}
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
-    <a class="btn btn-wa nav-cta nav-wa wa-link" href="https://wa.me/917093143507?text=Hello%2C%20I%20found%20Green%20Garden%20Landscape%20Consultancy%20online%20and%20would%20like%20to%20discuss%20a%20landscaping%20project." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a>
+    <a class="btn btn-wa nav-cta nav-wa wa-link" href="https://wa.me/917095175587?text=Hello%2C%20I%20found%20Go%20Green%20Landscape%20%26%20Horticulture%20online%20and%20would%20like%20to%20discuss%20a%20landscaping%20project." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a>
     <a class="btn btn-solid nav-cta" href="#contact">Book a Site Visit</a>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="m-menu"><i></i></button>
   </div>
@@ -856,7 +1012,7 @@ html{scroll-padding-top:calc(var(--nav-h) + 12px)}
   <a href="#gallery">Gallery <span>06</span></a>
   <a href="#faq">FAQ <span>07</span></a>
   <a href="#contact">Contact <span>08</span></a>
-  <a class="btn btn-wa wa-link" id="m-wa" href="https://wa.me/917093143507?text=Hello%2C%20I%20found%20Green%20Garden%20Landscape%20Consultancy%20online%20and%20would%20like%20to%20discuss%20a%20landscaping%20project." target="_blank" rel="noopener">WhatsApp Us</a>
+  <a class="btn btn-wa wa-link" id="m-wa" href="https://wa.me/917095175587?text=Hello%2C%20I%20found%20Go%20Green%20Landscape%20%26%20Horticulture%20online%20and%20would%20like%20to%20discuss%20a%20landscaping%20project." target="_blank" rel="noopener">WhatsApp Us</a>
 </div>
 
 <main id="main">
@@ -876,12 +1032,12 @@ html{scroll-padding-top:calc(var(--nav-h) + 12px)}
   <div class="wrap hero-in">
     <span class="eyebrow" data-reveal>Landscape · Design · Build · Care — Hyderabad</span>
     <h1 class="split" id="heroTitle">Ground, <em>transformed.</em></h1>
-    <p class="lede" data-reveal style="--d:.35s">Go Green Landscape Consultancy designs, builds and cares for gardens and outdoor spaces across Hyderabad — from the first sketch to full bloom.</p>
+    <p class="lede" data-reveal style="--d:.35s">Go Green Landscape & Horticulture designs, builds and cares for gardens and outdoor spaces across Hyderabad — from the first sketch to full bloom.</p>
     <div class="hero-ctas" data-reveal style="--d:.5s">
       <a class="btn btn-solid" href="#contact">Book a Site Visit
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </a>
-      <a class="btn btn-wa wa-link" href="https://wa.me/917093143507?text=Hello%2C%20I%20found%20Green%20Garden%20Landscape%20Consultancy%20online%20and%20would%20like%20to%20discuss%20a%20landscaping%20project." target="_blank" rel="noopener">
+      <a class="btn btn-wa wa-link" href="https://wa.me/917095175587?text=Hello%2C%20I%20found%20Go%20Green%20Landscape%20%26%20Horticulture%20online%20and%20would%20like%20to%20discuss%20a%20landscaping%20project." target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.5A9.9 9.9 0 1 0 12.04 2zm5.8 14.1c-.25.7-1.45 1.35-2 1.4-.55.1-1.05.25-3.55-.75-3-1.2-4.9-4.25-5.05-4.45-.15-.2-1.2-1.6-1.2-3.05 0-1.45.75-2.15 1-2.45.25-.3.55-.35.75-.35h.55c.2 0 .45-.05.7.5.25.6.85 2.05.9 2.2.05.15.1.3 0 .5-.1.2-.15.3-.3.5-.15.2-.3.4-.45.55-.15.15-.3.3-.15.6.15.3.75 1.25 1.6 2 1.1.95 2.05 1.25 2.35 1.4.3.15.45.1.6-.05.2-.2.75-.85.95-1.15.2-.3.4-.25.65-.15.25.1 1.7.8 2 .95.3.15.5.2.55.3.1.15.1.75-.15 1.45z"/></svg>
         WhatsApp Us
       </a>
@@ -911,7 +1067,7 @@ html{scroll-padding-top:calc(var(--nav-h) + 12px)}
       </figure>
     </div>
     <div class="about-copy">
-      <p class="lede" data-reveal>Based at Hafeezpet on Gachibowli–Miyapur Road, Go Green Landscape Consultancy is a full-service landscape studio. We take outdoor spaces from bare ground to living, usable landscapes — and keep them that way.</p>
+      <p class="lede" data-reveal>Based at Hafeezpet on Gachibowli–Miyapur Road, Go Green Landscape & Horticulture is a full-service landscape studio. We take outdoor spaces from bare ground to living, usable landscapes — and keep them that way.</p>
       <p class="mut" data-reveal style="--d:.1s">Our approach is simple: listen to the people, read the site, then design for how the space will actually be lived in. Sun, soil, drainage and daily use decide the plan — not decoration for its own sake. Design is followed by careful implementation: hardscape built to last, planting chosen for Hyderabad's climate, irrigation and lighting installed to work quietly in the background.</p>
       <p class="mut" data-reveal style="--d:.18s">Because one team carries a project from concept through planting to ongoing care, nothing is lost between stages — and the garden you're handed is the garden we designed.</p>
       <ul class="caps" data-reveal style="--d:.25s" aria-label="Capabilities">
@@ -962,8 +1118,8 @@ html{scroll-padding-top:calc(var(--nav-h) + 12px)}
     </div>
     <div class="svc-list" id="svcList"><!-- rows injected by JS --></div>
     <div style="margin-top:2.2rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center" data-reveal>
-      <a class="btn btn-wa wa-link" href="https://wa.me/917093143507?text=Hello%2C%20I%20found%20Green%20Garden%20Landscape%20Consultancy%20online%20and%20would%20like%20to%20discuss%20a%20landscaping%20project." target="_blank" rel="noopener">Chat about your space on WhatsApp</a>
-      <a class="btn btn-ghost" href="tel:+917093143507">Call +91 70931 43507</a>
+      <a class="btn btn-wa wa-link" href="https://wa.me/917095175587?text=Hello%2C%20I%20found%20Go%20Green%20Landscape%20%26%20Horticulture%20online%20and%20would%20like%20to%20discuss%20a%20landscaping%20project." target="_blank" rel="noopener">Chat about your space on WhatsApp</a>
+      <a class="btn btn-ghost" href="tel:+917095175587">Call +91 7095175587</a>
     </div>
   </div>
 </section>
@@ -981,7 +1137,7 @@ html{scroll-padding-top:calc(var(--nav-h) + 12px)}
     <div class="proj-track" id="projTrack"><!-- cards injected by JS --></div>
     <p class="proj-note">Showcase directions — full project case studies and photography are added as they're ready.</p>
     <div style="margin-top:1.8rem;display:flex;flex-wrap:wrap;gap:1rem" data-reveal>
-      <a class="btn btn-wa wa-link" data-wa-msg="Hello, I saw your project showcase and would like to discuss a similar landscape project." href="https://wa.me/917093143507?text=Hello%2C%20I%20saw%20your%20project%20showcase%20and%20would%20like%20to%20discuss%20a%20similar%20landscape%20project." target="_blank" rel="noopener">Discuss a similar project</a>
+      <a class="btn btn-wa wa-link" data-wa-msg="Hello, I saw your project showcase and would like to discuss a similar landscape project." href="https://wa.me/917095175587?text=Hello%2C%20I%20saw%20your%20project%20showcase%20and%20would%20like%20to%20discuss%20a%20similar%20landscape%20project." target="_blank" rel="noopener">Discuss a similar project</a>
     </div>
   </div>
 </section>
@@ -1113,7 +1269,7 @@ html{scroll-padding-top:calc(var(--nav-h) + 12px)}
     </div>
     <div class="gal" id="gal"><!-- figures injected by JS --></div>
     <div style="margin-top:2.2rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center" data-reveal>
-      <a class="btn btn-wa wa-link" data-wa-msg="Hello, I saw your gallery and would like to discuss a landscaping project." href="https://wa.me/917093143507?text=Hello%2C%20I%20saw%20your%20gallery%20and%20would%20like%20to%20discuss%20a%20landscaping%20project." target="_blank" rel="noopener">Ask about a photo on WhatsApp</a>
+      <a class="btn btn-wa wa-link" data-wa-msg="Hello, I saw your gallery and would like to discuss a landscaping project." href="https://wa.me/917095175587?text=Hello%2C%20I%20saw%20your%20gallery%20and%20would%20like%20to%20discuss%20a%20landscaping%20project." target="_blank" rel="noopener">Ask about a photo on WhatsApp</a>
       <span class="mut" style="font-size:.9rem">Tap any photo to view it full-screen.</span>
     </div>
   </div>
@@ -1138,28 +1294,42 @@ html{scroll-padding-top:calc(var(--nav-h) + 12px)}
   <div class="wrap">
     <div class="sec-head" data-reveal>
       <span class="eyebrow">Reviews</span>
-      <h2 class="h-sec">What clients tell us <em>on WhatsApp.</em></h2>
-      <p class="lede mut">Most enquiries start with a photo and a few lines on WhatsApp. Share your space and we'll suggest next steps — including a site visit.</p>
+      <h2 class="h-sec">What clients tell us <em>on Google.</em></h2>
+      <p class="lede mut">Rated <strong>4.9</strong> across <strong>74 reviews</strong> — a reflection of the gardens we've built and the care we keep delivering. Here's what a few clients shared.</p>
     </div>
-    <div class="ins-grid">
-      <article class="ins-card" data-reveal>
-        <span class="k">Home gardens</span>
-        <h3>Start with a photo</h3>
-        <p>Send a photo of your garden, terrace or balcony on WhatsApp. We'll reply with first thoughts and a site-visit plan.</p>
-        <div style="margin-top:auto;padding-top:.6rem"><a class="btn btn-wa wa-link" data-wa-msg="Hello, I would like to share my home garden for a landscaping discussion." href="https://wa.me/917093143507?text=Hello%2C%20I%20would%20like%20to%20share%20my%20home%20garden%20for%20a%20landscaping%20discussion." target="_blank" rel="noopener" style="padding:.7rem 1.4rem;font-size:.85rem">Share on WhatsApp</a></div>
+    <div class="rev-summary" data-reveal>
+      <div class="rev-score">
+        <span class="rev-num">4.9</span>
+        <span class="rev-stars" aria-label="4.9 out of 5">★★★★★</span>
+        <span class="rev-count">74 reviews</span>
+      </div>
+      <div class="rev-bars">
+        <div class="rev-bar"><span>5</span><div class="rb-track"><i style="width:96%"></i></div></div>
+        <div class="rev-bar"><span>4</span><div class="rb-track"><i style="width:3%"></i></div></div>
+        <div class="rev-bar"><span>3</span><div class="rb-track"><i style="width:1%"></i></div></div>
+        <div class="rev-bar"><span>2</span><div class="rb-track"><i style="width:0%"></i></div></div>
+        <div class="rev-bar"><span>1</span><div class="rb-track"><i style="width:0%"></i></div></div>
+      </div>
+    </div>
+    <div class="rev-grid">
+      <article class="rev-card" data-reveal>
+        <div class="rev-stars-sm">★★★★★</div>
+        <p class="rev-text">I was looking for landscaping help for my villa and I have approached go green. I had a wait for sometime only because their scope of work has increased at other site and Swathi garu was transparent about the delay and I didn't mind.</p>
+        <div class="rev-author"><span class="rev-avatar">N</span><div><b>Neeru Mullapudi</b><small>Local Guide · 27 reviews</small></div></div>
       </article>
-      <article class="ins-card" data-reveal style="--d:.12s">
-        <span class="k">Commercial grounds</span>
-        <h3>Tell us your locality</h3>
-        <p>Offices, apartments, retail and hospitality — share your locality and we'll confirm coverage for a site visit.</p>
-        <div style="margin-top:auto;padding-top:.6rem"><a class="btn btn-wa wa-link" data-wa-msg="Hello, I would like to discuss a commercial landscape project." href="https://wa.me/917093143507?text=Hello%2C%20I%20would%20like%20to%20discuss%20a%20commercial%20landscape%20project." target="_blank" rel="noopener" style="padding:.7rem 1.4rem;font-size:.85rem">Discuss on WhatsApp</a></div>
+      <article class="rev-card" data-reveal style="--d:.1s">
+        <div class="rev-stars-sm">★★★★★</div>
+        <p class="rev-text">We have opted go green for our terrace Make over with limited fruit and vegetable garden setup for this monsoon season. The quality of plants are really good. The vegetable saplings are doing well in our veggies garden.</p>
+        <div class="rev-author"><span class="rev-avatar">V</span><div><b>Vega Venkatesh</b><small>3 reviews</small></div></div>
       </article>
-      <article class="ins-card" data-reveal style="--d:.24s">
-        <span class="k">Care plans</span>
-        <h3>Ask for plan pricing</h3>
-        <p>Monthly, fortnightly or weekly care — message us and we'll scope a plan after a quick look at your space.</p>
-        <div style="margin-top:auto;padding-top:.6rem"><a class="btn btn-wa wa-link" data-wa-msg="Hello! I'd like pricing for a garden maintenance plan." href="https://wa.me/917093143507?text=Hello!%20I%27d%20like%20pricing%20for%20a%20garden%20maintenance%20plan." target="_blank" rel="noopener" style="padding:.7rem 1.4rem;font-size:.85rem">Get pricing</a></div>
+      <article class="rev-card" data-reveal style="--d:.2s">
+        <div class="rev-stars-sm">★★★★★</div>
+        <p class="rev-text">We have got our farmhouse set up with fruit and vegetable garden set up with lawn and few border plantation. The pricing and quality of plants are extremely satisfied. We have given civil work to go green, bit delay but extremely satisfied.</p>
+        <div class="rev-author"><span class="rev-avatar">L</span><div><b>Leo</b><small>1 review</small></div></div>
       </article>
+    </div>
+    <div style="text-align:center;margin-top:2.4rem" data-reveal>
+      <a class="btn btn-solid wa-link" data-wa-msg="Hi, can we know more about you?" href="https://wa.me/917095175587?text=Hi%2C%20can%20we%20know%20more%20about%20you%3F" target="_blank" rel="noopener">Share your experience on WhatsApp</a>
     </div>
   </div>
 </section>
@@ -1242,11 +1412,11 @@ html{scroll-padding-top:calc(var(--nav-h) + 12px)}
         <div class="c-rows" data-reveal style="--d:.12s">
           <div class="c-row">
             <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.5A9.9 9.9 0 1 0 12.04 2zm5.8 14.1c-.25.7-1.45 1.35-2 1.4-.55.1-1.05.25-3.55-.75-3-1.2-4.9-4.25-5.05-4.45-.15-.2-1.2-1.6-1.2-3.05 0-1.45.75-2.15 1-2.45.25-.3.55-.35.75-.35h.55c.2 0 .45-.05.7.5.25.6.85 2.05.9 2.2.05.15.1.3 0 .5-.1.2-.15.3-.3.5-.15.2-.3.4-.45.55-.15.15-.3.3-.15.6.15.3.75 1.25 1.6 2 1.1.95 2.05 1.25 2.35 1.4.3.15.45.1.6-.05.2-.2.75-.85.95-1.15.2-.3.4-.25.65-.15.25.1 1.7.8 2 .95.3.15.5.2.55.3.1.15.1.75-.15 1.45z"/></svg></span>
-            <div><b>WhatsApp — preferred</b><small><a class="wa-link" href="https://wa.me/917093143507?text=Hello%2C%20I%20found%20Green%20Garden%20Landscape%20Consultancy%20online%20and%20would%20like%20to%20discuss%20a%20landscaping%20project." target="_blank" rel="noopener">Message us instantly</a> · Open 24 hours</small></div>
+            <div><b>WhatsApp — preferred</b><small><a class="wa-link" href="https://wa.me/917095175587?text=Hello%2C%20I%20found%20Go%20Green%20Landscape%20%26%20Horticulture%20online%20and%20would%20like%20to%20discuss%20a%20landscaping%20project." target="_blank" rel="noopener">Message us instantly</a> · Open 24 hours</small></div>
           </div>
           <div class="c-row">
             <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/></svg></span>
-            <div><b><a href="tel:+917093143507">+91 70931 43507</a></b><small>Call us — Open 24 hours</small></div>
+            <div><b><a href="tel:+917095175587">+91 7095175587</a></b><small>Call us — Open 24 hours</small></div>
           </div>
           <div class="c-row">
             <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
@@ -1332,8 +1502,8 @@ html{scroll-padding-top:calc(var(--nav-h) + 12px)}
         <h3>Our studio</h3>
         <p class="ba-addr">Gachibowli - Miyapur Road, Allwyn X Road,<br>Indra Reddy Allwyn Colony, Hafeezpet,<br>Hyderabad, Telangana 500049, India</p>
         <div class="ba-actions">
-          <a class="btn btn-ghost" href="tel:+917093143507">Call +91 70931 43507</a>
-          <a class="btn btn-wa wa-link" href="https://wa.me/917093143507?text=Hello%2C%20I%20found%20Green%20Garden%20Landscape%20Consultancy%20online%20and%20would%20like%20to%20discuss%20a%20landscaping%20project." target="_blank" rel="noopener">WhatsApp us</a>
+          <a class="btn btn-ghost" href="tel:+917095175587">Call +91 7095175587</a>
+          <a class="btn btn-wa wa-link" href="https://wa.me/917095175587?text=Hello%2C%20I%20found%20Go%20Green%20Landscape%20%26%20Horticulture%20online%20and%20would%20like%20to%20discuss%20a%20landscaping%20project." target="_blank" rel="noopener">WhatsApp us</a>
           <a class="btn btn-solid" href="https://www.google.com/maps/dir/?api=1&destination=Gachibowli+-+Miyapur+Road,+Allwyn+X+Road,+Indra+Reddy+Allwyn+Colony,+Hafeezpet,+Hyderabad,+Telangana+500049,+India" target="_blank" rel="noopener">Get Directions</a>
         </div>
       </div>
@@ -1343,7 +1513,7 @@ html{scroll-padding-top:calc(var(--nav-h) + 12px)}
     <!-- real map integration: live Google Maps + guaranteed offline base map -->
     <div class="map-band" data-reveal>
       <div class="map-frame" data-reveal="zoom">
-        <div id="map" role="application" aria-label="Interactive map showing Go Green Landscape Consultancy at Hafeezpet, Hyderabad, Hyderabad"></div>
+        <div id="map" role="application" aria-label="Interactive map showing Go Green Landscape & Horticulture at Hafeezpet, Hyderabad, Hyderabad"></div>
         <noscript>
           <div style="position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;background:rgba(11,21,14,.88);text-align:center;padding:1.5rem">
             <div>
@@ -1361,7 +1531,7 @@ html{scroll-padding-top:calc(var(--nav-h) + 12px)}
             <h3>See us on a live map</h3>
             <p>The interactive map can't load in this view. Open us in Google Maps for the full map, or start navigation directly.</p>
             <a class="btn btn-solid" href="https://www.google.com/maps/dir/?api=1&amp;destination=17.4919919,78.3520977" target="_blank" rel="noopener">Get Directions</a>
-            <a class="btn btn-ghost" href="https://www.google.com/maps/search/Green+Garden+Landscape+Consultancy+Hafeezpet+Hyderabad" target="_blank" rel="noopener">Open in Google Maps</a>
+            <a class="btn btn-ghost" href="https://www.google.com/maps/search/Go+Green+Landscape+%26+Horticulture+Hafeezpet+Hyderabad" target="_blank" rel="noopener">Open in Google Maps</a>
           </div>
         </div>
       </div>
@@ -1372,7 +1542,7 @@ html{scroll-padding-top:calc(var(--nav-h) + 12px)}
         <a class="btn btn-solid" id="dirBtn2" href="#" target="_blank" rel="noopener">Get Directions
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
-        <a class="btn btn-ghost" href="https://www.google.com/maps/search/Green+Garden+Landscape+Consultancy+Hafeezpet+Hyderabad" target="_blank" rel="noopener">Open in Google Maps</a>
+        <a class="btn btn-ghost" href="https://www.google.com/maps/search/Go+Green+Landscape+%26+Horticulture+Hafeezpet+Hyderabad" target="_blank" rel="noopener">Open in Google Maps</a>
       </div>
     </div>
   </div>
@@ -1385,8 +1555,8 @@ html{scroll-padding-top:calc(var(--nav-h) + 12px)}
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot foot-brand">
-        <a class="logo" href="#top" aria-label="Go Green Landscape Consultancy — home"><b>GO GREEN</b><span>Landscape Consultancy</span></a>
-        <p><strong style="color:var(--tx-light)">Go Green Landscape Consultancy</strong><br>Landscaping and gardening enquiries in Hyderabad.</p>
+        <a class="logo" href="#top" aria-label="Go Green Landscape & Horticulture — home"><b>GO GREEN</b><span>Landscape & Horticulture</span></a>
+        <p><strong style="color:var(--tx-light)">Go Green Landscape & Horticulture</strong><br>Landscaping and gardening enquiries in Hyderabad.</p>
         <p style="margin-top:.6rem">Landscape design, implementation and care for homes and businesses across Hyderabad. Ground, transformed.</p>
       </div>
       <div class="foot">
@@ -1404,8 +1574,8 @@ html{scroll-padding-top:calc(var(--nav-h) + 12px)}
       <div class="foot">
         <h4>Contact</h4>
         <ul>
-          <li><a href="tel:+917093143507">+91 70931 43507</a></li>
-          <li><a class="wa-link" href="https://wa.me/917093143507?text=Hello%2C%20I%20found%20Green%20Garden%20Landscape%20Consultancy%20online%20and%20would%20like%20to%20discuss%20a%20landscaping%20project." target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="tel:+917095175587">+91 7095175587</a></li>
+          <li><a class="wa-link" href="https://wa.me/917095175587?text=Hello%2C%20I%20found%20Go%20Green%20Landscape%20%26%20Horticulture%20online%20and%20would%20like%20to%20discuss%20a%20landscaping%20project." target="_blank" rel="noopener">WhatsApp</a></li>
           <li><a href="#contact">Book a site visit</a></li>
           <li><span style="color:var(--tx-light-mut)">Gachibowli - Miyapur Road, Allwyn X Road, Indra Reddy Allwyn Colony, Hafeezpet, Hyderabad, Telangana 500049, India</span></li>
         </ul>
@@ -1422,19 +1592,19 @@ html{scroll-padding-top:calc(var(--nav-h) + 12px)}
         <h4>Location</h4>
         <ul>
           <li><a href="https://www.google.com/maps/dir/?api=1&destination=Gachibowli+-+Miyapur+Road,+Allwyn+X+Road,+Indra+Reddy+Allwyn+Colony,+Hafeezpet,+Hyderabad,+Telangana+500049,+India" target="_blank" rel="noopener">Get Directions</a></li>
-          <li><a href="https://www.google.com/maps/search/Green+Garden+Landscape+Consultancy+Hafeezpet+Hyderabad" target="_blank" rel="noopener">Google Maps</a></li>
+          <li><a href="https://www.google.com/maps/search/Go+Green+Landscape+%26+Horticulture+Hafeezpet+Hyderabad" target="_blank" rel="noopener">Google Maps</a></li>
           <li><a href="#areas">Service areas</a></li>
         </ul>
       </div>
     </div>
     <div class="foot-bottom">
-      <span>© <span id="yr"></span> Go Green Landscape Consultancy. All rights reserved.</span>
+      <span>© <span id="yr"></span> Go Green Landscape & Horticulture. All rights reserved.</span>
       <span>Landscape design · Build · Care — Hyderabad, Telangana</span>
     </div>
   </div>
 </footer>
 
-<a class="wa-float wa-link" href="https://wa.me/917093143507?text=Hello%2C%20I%20found%20Green%20Garden%20Landscape%20Consultancy%20online%20and%20would%20like%20to%20discuss%20a%20landscaping%20project." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+<a class="wa-float wa-link" href="https://wa.me/917095175587?text=Hello%2C%20I%20found%20Go%20Green%20Landscape%20%26%20Horticulture%20online%20and%20would%20like%20to%20discuss%20a%20landscaping%20project." target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.5A9.9 9.9 0 1 0 12.04 2zm5.8 14.1c-.25.7-1.45 1.35-2 1.4-.55.1-1.05.25-3.55-.75-3-1.2-4.9-4.25-5.05-4.45-.15-.2-1.2-1.6-1.2-3.05 0-1.45.75-2.15 1-2.45.25-.3.55-.35.75-.35h.55c.2 0 .45-.05.7.5.25.6.85 2.05.9 2.2.05.15.1.3 0 .5-.1.2-.15.3-.3.5-.15.2-.3.4-.45.55-.15.15-.3.3-.15.6.15.3.75 1.25 1.6 2 1.1.95 2.05 1.25 2.35 1.4.3.15.45.1.6-.05.2-.2.75-.85.95-1.15.2-.3.4-.25.65-.15.25.1 1.7.8 2 .95.3.15.5.2.55.3.1.15.1.75-.15 1.45z"/></svg>
 </a>
 
@@ -1444,7 +1614,7 @@ html{scroll-padding-top:calc(var(--nav-h) + 12px)}
   <div class="intro-mark">
     <span class="intro-eyebrow">Landscape · Design · Build · Care</span>
     <div class="intro-word" aria-label="Go Green"><span style="--i:0">G</span><span style="--i:1">O</span><span style="--i:2">&nbsp;</span><span style="--i:3">G</span><span style="--i:4">R</span><span style="--i:5">E</span><span style="--i:6">E</span><span style="--i:7">N</span></div>
-    <span class="intro-sub">Landscape Consultancy</span>
+    <span class="intro-sub">Landscape & Horticulture</span>
   </div>
 </div>
 <div class="cur-dot" id="curDot" aria-hidden="true"></div>
@@ -1458,11 +1628,14 @@ html{scroll-padding-top:calc(var(--nav-h) + 12px)}
    Anything marked TBD is intentionally absent from the page.
    ============================================================ */
 const BUSINESS = {
-  name: "Go Green Landscape Consultancy",
-  phoneDisplay: "+91 70931 43507",
-  phoneE164: "+917093143507",
-  whatsapp: "917093143507", // owner's WhatsApp: 07093143507 (local) = +91 70931 43507
-  waDefault: "Hello, I found Go Green Landscape Consultancy online and would like to discuss a landscaping project.",
+  name: "Go Green Landscape & Horticulture",
+  category: "Landscaper",
+  rating: 4.9,
+  reviewCount: 74,
+  phoneDisplay: "+91 7095175587",
+  phoneE164: "+917095175587",
+  whatsapp: "917095175587", // owner's WhatsApp: 07095175587 (local) = +91 7095175587
+  waDefault: "Hi, can we know more about you?",
   email: "",           // TBD — not shown until provided
   socials: {},         // TBD — not shown until provided
   lat: 17.4919919, lng: 78.3520977,
@@ -1664,7 +1837,7 @@ addEventListener("scroll", () => {
 /* ---------- WhatsApp links everywhere ---------- */
 document.querySelectorAll(".wa-link").forEach(a => a.href = wa(a.dataset.waMsg || undefined));
 document.querySelectorAll(".wa-project").forEach(a =>
-  a.href = wa(`Hello Go Green Landscape Consultancy — I'd like to discuss ${a.dataset.msg}.`));
+  a.href = wa(`Hello Go Green Landscape & Horticulture — I'd like to discuss ${a.dataset.msg}.`));
 document.querySelectorAll(".wa-plan").forEach(a =>
   a.href = wa(`Hello! I'd like pricing for the ${a.dataset.plan} maintenance plan.`));
 document.getElementById("dirBtn").href = BUSINESS.directionsUrl;
@@ -1847,7 +2020,7 @@ SERVICES.forEach((s,i) => {
 
 /* service WhatsApp enquiries — page-specific pre-filled messages */
 document.querySelectorAll(".wa-service").forEach(a =>
-  a.href = wa(`Hello Go Green Landscape Consultancy — I'd like to enquire about ${a.dataset.service}.`));
+  a.href = wa(`Hello Go Green Landscape & Horticulture — I'd like to enquire about ${a.dataset.service}.`));
 
 /* service hover preview */
 (function(){
@@ -1970,7 +2143,7 @@ let lbIdx = 0;
 function openLB(i){
   lbIdx = i;
   lbImg.src = GALLERY[i][0]; lbImg.alt = GALLERY[i][1]; lbCap.textContent = GALLERY[i][1];
-  document.getElementById("lbWa").href = wa(`Hello Go Green Landscape Consultancy — I saw "${GALLERY[i][1]}" in your gallery and would like to discuss a similar project.`);
+  document.getElementById("lbWa").href = wa(`Hello Go Green Landscape & Horticulture — I saw "${GALLERY[i][1]}" in your gallery and would like to discuss a similar project.`);
   lb.showModal();
 }
 document.getElementById("lbClose").addEventListener("click", () => lb.close());
@@ -2098,7 +2271,7 @@ document.getElementById("enqForm").addEventListener("submit", e => {
   const visit = [dateNice, timeV].filter(Boolean).join(" · ");
   const lines = [
     `🌿 SITE VISIT BOOKING — Ref: ${ref}`,
-    `Hello Go Green Landscape Consultancy! I'd like to book a site visit.`,
+    `Hello Go Green Landscape & Horticulture! I'd like to book a site visit.`,
     ``,
     `Name: ${name.value.trim()}`,
     `Phone: ${phone.value.trim()}`,
@@ -2115,7 +2288,7 @@ document.getElementById("enqForm").addEventListener("submit", e => {
   okEl.textContent = `Booking ${ref} ready — redirecting you to our WhatsApp now…`;
   okEl.classList.add("show");
   const url = wa(lines.join("\n"));
-  // direct redirect into the owner's WhatsApp (07093143507) with the full booking text pre-filled
+  // direct redirect into the owner's WhatsApp (07095175587) with the full booking text pre-filled
   setTimeout(() => { window.location.href = url; }, 750);
 });
 
@@ -2148,7 +2321,7 @@ document.getElementById("enqForm").addEventListener("submit", e => {
     });
     const popup = `<b>${BUSINESS.name}</b><span>Gachibowli - Miyapur Road, Allwyn X Road, Indra Reddy Allwyn Colony, Hafeezpet, Hyderabad, Telangana 500049, India</span><a href="${BUSINESS.directionsUrl}" target="_blank" rel="noopener">Get Directions →</a>`;
     L.marker([BUSINESS.lat, BUSINESS.lng],{
-      icon:pin, alt:"Go Green Landscape Consultancy — Hafeezpet, Hyderabad", keyboard:true
+      icon:pin, alt:"Go Green Landscape & Horticulture — Hafeezpet, Hyderabad", keyboard:true
     }).addTo(map).bindPopup(popup).openPopup();
   }catch(err){ showFallback(); }
 })();
@@ -2164,7 +2337,7 @@ document.getElementById("enqForm").addEventListener("submit", e => {
     if(g){ if(g.classList.contains("on")) btn.classList.add("done"); return; }
     g = document.createElement("iframe");
     g.id = "gmap";
-    g.title = "Google Maps — live map and directions to Go Green Landscape Consultancy, Hafeezpet, Hyderabad";
+    g.title = "Google Maps — live map and directions to Go Green Landscape & Horticulture, Hafeezpet, Hyderabad";
     g.setAttribute("referrerPolicy", "no-referrer-when-downgrade");
     g.setAttribute("allowFullscreen", "");
     g.addEventListener("load", () => {
@@ -2190,6 +2363,200 @@ document.getElementById("enqForm").addEventListener("submit", e => {
 })();
 
 document.getElementById("yr").textContent = new Date().getFullYear();
+
+/* ============================================================
+   CHATBOT — premium intelligent assistant
+   Answers queries, performs tasks, hands off to WhatsApp.
+   ============================================================ */
+(function chatbot(){
+  const launcher = document.getElementById("cb-launcher");
+  const panel   = document.getElementById("cb-panel");
+  const body    = document.getElementById("cbBody");
+  const input   = document.getElementById("cbInput");
+  const send    = document.getElementById("cbSend");
+  const closeBt = document.getElementById("cbClose");
+  const open = panel.classList.contains("open");
+  const hasOpen = () => panel.classList.contains("open");
+
+  const waUrl = (msg) => `https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent(msg)}`;
+  const link = (href, label) => `<a href="${href}" target="_blank" rel="noopener">${label}</a>`;
+  const qbtn = (label) => `<div class="cb-quick"><button type="button">${label}</button></div>`;
+
+  function addMsg(text, who){
+    const el = document.createElement("div");
+    el.className = "cb-msg " + who;
+    el.innerHTML = text;
+    body.appendChild(el);
+    body.scrollTop = body.scrollHeight;
+    return el;
+  }
+  function showTyping(){
+    const el = document.createElement("div");
+    el.className = "cb-typing";
+    el.id = "cbTyping";
+    el.innerHTML = "<span></span><span></span><span></span>";
+    body.appendChild(el);
+    body.scrollTop = body.scrollHeight;
+  }
+  function removeTyping(){ const t = document.getElementById("cbTyping"); if(t) t.remove(); }
+
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  function reply(text){
+    return (async () => {
+      showTyping();
+      await sleep(650 + Math.random()*450);
+      removeTyping();
+      addMsg(text, "bot");
+    })();
+  }
+
+  function quickBind(container, handler){
+    container.querySelectorAll("button").forEach(b =>
+      b.addEventListener("click", () => handler(b.textContent.trim())));
+  }
+
+  /* ---------- knowledge base & intent engine ---------- */
+  const SERVICES = [
+    "Landscape design", "Landscape implementation & build", "Garden maintenance plans",
+    "Terrace & balcony makeovers", "Fruit & vegetable garden setup", "Commercial grounds",
+    "Lawn care", "Planting & border design", "Lighting & water features", "Site cleanup"
+  ];
+
+  const INTENTS = [
+    { test: /(price|pricing|cost|rate|charge|fee|budget|how much|expensive)/i,
+      reply: () => `Here's how pricing works at **${BUSINESS.name}**:<br><br>Every project is quoted after we see your space, so there's no flat rate — but here's the guide:<br>• <b>Design & concept</b> — a one-time design fee based on scope.<br>• <b>Implementation & build</b> — quoted line-by-line (earthwork, planting, paving, lighting) so you always know what you're paying for.<br>• <b>Maintenance plans</b> — monthly, fortnightly or weekly, priced after a quick site look.<br><br>For an accurate quote, share your plot size, what you want, and a few photos on ${link(waUrl("Hi, can we know more about you?"), "WhatsApp")} and we'll scope it for you.` },
+    { test: /(service|services|what do you do|offer|provide|help with|can you)/i,
+      reply: () => `At **${BUSINESS.name}** we handle the full landscape, under one roof:<br><br>${SERVICES.map(s => `• ${s}`).join("<br>")}<br><br>Tell me what you're looking to do and I'll point you in the right direction — or ${link(waUrl("Hi, can we know more about you?"), "message us on WhatsApp")} for a tailored scope.` },
+    { test: /(hour|time|open|close|available|working hour)/i,
+      reply: () => `We're **open 24 hours**, all week — Monday through Sunday.<br><br>That means you can reach us anytime on ${link(waUrl("Hi, can we know more about you?"), "WhatsApp")} or call ${link("tel:+917095175587", "+91 7095175587")}. Site visits are typically scheduled during the day, but enquiries can come in anytime.` },
+    { test: /(location|where|address|reach|located|direction|map|how to get)/i,
+      reply: () => `We're based in **Hafeezpet, Hyderabad**:<br>Gachibowli – Miyapur Road, Allwyn X Road, Indra Reddy Allwyn Colony, Hafeezpet, Hyderabad, Telangana 500049.<br><br>${link(BUSINESS.directionsUrl, "Get directions on Google Maps")}<br>${link("https://www.google.com/maps/search/Go+Green+Landscape+%26+Horticulture+Hafeezpet+Hyderabad", "Open in Google Maps")}` },
+    { test: /(contact|call|phone|number|email|reach us|get in touch)/i,
+      reply: () => `You can reach **${BUSINESS.name}** anytime:<br><br>• <b>WhatsApp</b> — ${link(waUrl("Hi, can we know more about you?"), "chat with us")}<br>• <b>Phone</b> — ${link("tel:+917095175587", "+91 7095175587")}<br>• <b>In person</b> — Hafeezpet, Hyderabad (open 24h)<br><br>WhatsApp is our preferred channel — we reply fastest there.` },
+    { test: /(book|visit|site visit|appointment|consult|meet|schedule|booking)/i,
+      reply: () => `Booking a site visit is simple:<br><br>1. Share your location, plot size and a few photos on ${link(waUrl("Hi, I'd like to book a site visit."), "WhatsApp")}.<br>2. We confirm a convenient day and time for a site visit.<br>3. After the visit you get a concept direction and a clear proposal — you approve before any work starts.<br><br>${qbtn("Book a site visit")}${qbtn("Talk on WhatsApp")}` },
+    { test: /(review|rating|feedback|testimonial|client|past work|experience)/i,
+      reply: () => `We're rated **${BUSINESS.rating} across ${BUSINESS.reviewCount} reviews** on Google — a reflection of the gardens we've built and the care we keep delivering.<br><br>Clients have loved our <b>terrace garden</b> work, <b>budget-friendly</b> setups, <b>farmhouse gardens</b> and <b>balcony makeovers</b>. ${link("#reviews", "See the reviews section below")} to read what they said.` },
+    { test: /(about|who|company|studio|establish|background|story)/i,
+      reply: () => `**${BUSINESS.name}** is a full-service landscape studio in Hafeezpet, Hyderabad. We take outdoor spaces from bare ground to living, usable landscapes — and we keep them that way.<br><br>Design comes first: every project starts with a plan shaped by your site, Hyderabad's climate, and how you'll actually use the space. We handle design, implementation and ongoing care under one roof.` },
+    { test: /(area|cover|location|service area|nearby|locality|villa|farmhouse|apartment)/i,
+      reply: () => `We work across **Hyderabad and the surrounding areas** — villas, farmhouses, apartments, terraces, balconies and commercial grounds.<br><br>If you're in or near Hafeezpet, Gachibowli, Miyapur or the wider Hyderabad region, we can cover a site visit. Share your locality on ${link(waUrl("Hi, can we know more about you?"), "WhatsApp")} and we'll confirm coverage.` },
+    { test: /(plant|planting|garden|vegetable|fruit|lawn|tree|flower)/i,
+      reply: () => `Planting is at the heart of what we do. We design for **Hyderabad's climate** — heat-tolerant natives, deep-rooted grasses, fruit & vegetable gardens, and borders that thrive through summer and monsoon.<br><br>Whether it's a villa lawn, a terrace veggie setup or a farmhouse garden, tell me what you want to grow and I'll guide you — or ${link(waUrl("Hi, I'd like to discuss my garden."), "message us on WhatsApp")}.` },
+    { test: /(maintenance|care|service plan|monthly|visit|watering|trim|prune)/i,
+      reply: () => `We offer **flexible maintenance plans** — monthly, fortnightly or weekly — to keep your landscape at its best, season after season.<br><br>Plans are scoped after a quick look at your space, so pricing reflects your garden's size and needs. ${link(waUrl("Hello! I'd like pricing for a garden maintenance plan."), "Ask for plan pricing on WhatsApp")}` },
+    { test: /(terrace|balcony|rooftop|vertical)/i,
+      reply: () => `**Terrace and balcony makeovers** are a specialty. We turn underused outdoor space into living gardens — lightweight layouts, the right soil, and plants that thrive in containers and high-rise conditions.<br><br>We've done terrace gardens with fruit & vegetable setups that work beautifully through monsoon. ${link(waUrl("Hi, I'd like to discuss my terrace garden."), "Discuss your terrace on WhatsApp")}` },
+    { test: /(farmhouse|farm|agri|plot)/i,
+      reply: () => `For **farmhouse setups**, we build complete outdoor landscapes — lawns, border plantations, fruit & vegetable gardens, and the hardscaping to tie it all together.<br><br>Pricing and plant quality are client favourites here. Share your plot on ${link(waUrl("Hi, I'd like to discuss my farmhouse setup."), "WhatsApp")} and we'll scope it.` },
+    { test: /(commercial|office|apartment|retail|hospitality|business)/i,
+      reply: () => `We handle **commercial grounds** — offices, apartment complexes, retail and hospitality landscapes. We design for footfall, low upkeep and a strong first impression.<br><br>Share your locality and scope on ${link(waUrl("Hi, I'd like to discuss a commercial landscape project."), "WhatsApp")} and we'll confirm coverage and a site visit.` },
+    { test: /(hi|hello|hey|namaste|greetings|good (morning|evening|afternoon)|howdy)/i,
+      reply: () => `Hello! 👋 I'm the **${BUSINESS.name}** assistant. I can help with services, pricing, booking a site visit, our location, or anything about your outdoor space. What would you like to know?${qbtn("What do you offer?")}${qbtn("Book a site visit")}${qbtn("Your pricing")}` },
+    { test: /(thank|thanks|thx|appreciate|great|nice|awesome)/i,
+      reply: () => `You're welcome! 😊 Happy to help. If you'd like to take this further, I can hand you off to ${link(waUrl("Hi, can we know more about you?"), "WhatsApp")} where the team replies fastest. Anything else I can help with?` },
+    { test: /(whatsapp|chat|message|wa|text)/i,
+      reply: () => `WhatsApp is our preferred channel — we reply fastest there. ${link(waUrl("Hi, can we know more about you?"), "Open WhatsApp and start a chat")}<br><br>Prefer to call? ${link("tel:+917095175587", "+91 7095175587")} (open 24h).` },
+  ];
+
+  function matchIntent(text){
+    for(const it of INTENTS){ if(it.test.test(text)) return it.reply(); }
+    return null;
+  }
+
+  const GREETING = () => `Hi! 👋 I'm the **${BUSINESS.name}** assistant — here to help with services, pricing, booking a site visit, our location, or anything about your outdoor space.<br><br>What can I help you with today?${qbtn("What do you offer?")}${qbtn("Book a site visit")}${qbtn("Your pricing")}${qbtn("Your location")}`;
+
+  function handleQuick(label){
+    const map = {
+      "What do you offer?": () => INTENTS[1].reply(),
+      "Book a site visit": () => {
+        reply(`Great! To book a site visit, share your location, plot size and a few photos on ${link(waUrl("Hi, I'd like to book a site visit."), "WhatsApp")}. We'll confirm a convenient day and time, then send a clear proposal you approve before any work starts.`);
+        setTimeout(() => { const f = document.getElementById("enqForm"); if(f){ f.scrollIntoView({behavior:"smooth", block:"center"}); } }, 1400);
+      },
+      "Your pricing": () => INTENTS[0].reply(),
+      "Your location": () => INTENTS[3].reply(),
+      "Talk on WhatsApp": () => INTENTS[15].reply(),
+    };
+    if(map[label]) map[label]();
+    else reply(GREETING());
+  }
+
+  function sendUser(text){
+    text = (text || "").trim();
+    if(!text) return;
+    addMsg(text.replace(/</g,"&lt;"), "user");
+    input.value = "";
+    autoGrow();
+    const answer = matchIntent(text);
+    if(answer) reply(answer);
+    else reply(`I'd love to help with that. I'm best at questions about our **services, pricing, site visits, hours, location, reviews and planting** — or I can hand you straight to the team on ${link(waUrl("Hi, can we know more about you?"), "WhatsApp")} where they reply fastest. ${qbtn("What do you offer?")}${qbtn("Book a site visit")}`);
+  }
+
+  function autoGrow(){
+    input.style.height = "auto";
+    input.style.height = Math.min(input.scrollHeight, 90) + "px";
+  }
+
+  function toggle(){
+    const o = !hasOpen();
+    panel.classList.toggle("open", o);
+    launcher.setAttribute("aria-expanded", o);
+    if(o){
+      document.querySelector(".cb-badge")?.remove();
+      if(!body.children.length) addMsg(GREETING(), "bot");
+      setTimeout(() => input.focus(), 420);
+    }
+  }
+
+  launcher.addEventListener("click", toggle);
+  closeBt.addEventListener("click", toggle);
+  send.addEventListener("click", () => sendUser(input.value));
+  input.addEventListener("keydown", e => { if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); sendUser(input.value); } });
+  input.addEventListener("input", autoGrow);
+
+  // bind quick-reply buttons that appear in the DOM after each bot message
+  const obs = new MutationObserver(() => {
+    body.querySelectorAll(".cb-msg.bot .cb-quick").forEach(container => {
+      if(container.dataset.bound) return;
+      container.dataset.bound = "1";
+      quickBind(container, handleQuick);
+    });
+  });
+  obs.observe(body, { childList: true, subtree: true });
+
+  // first-time prompt on the launcher badge
+  try{ if(!localStorage.getItem("cbSeen")){ setTimeout(() => { if(!hasOpen()){ /* gentle nudge */ } }, 3000); } }catch(_){}
+})();
 </script>
+<!-- ======================= CHATBOT ======================= -->
+<button id="cb-launcher" aria-label="Open assistant" aria-expanded="false" aria-controls="cb-panel">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+  <span class="cb-badge">1</span>
+</button>
+<div id="cb-panel" role="dialog" aria-label="Go Green Landscape assistant" aria-modal="false">
+  <div class="cb-head">
+    <div class="cb-avatar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a9 9 0 0 0-9 9c0 1.6.4 3.1 1.2 4.5L3 21l5.3-1.2A9 9 0 1 0 12 2z"/><circle cx="8.5" cy="11" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="11" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.5" cy="11" r="1.2" fill="currentColor" stroke="none"/></svg>
+    </div>
+    <div class="cb-head-txt">
+      <b>Go Green Assistant</b>
+      <small><span class="cb-dot"></span> Usually replies instantly · Open 24h</small>
+    </div>
+    <button class="cb-close" id="cbClose" aria-label="Close assistant">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="cb-body" id="cbBody"></div>
+  <div class="cb-foot">
+    <div class="cb-input-row">
+      <textarea class="cb-input" id="cbInput" rows="1" placeholder="Ask about services, pricing, a site visit…" aria-label="Message"></textarea>
+      <button class="cb-send" id="cbSend" aria-label="Send message">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4 20-7z"/></svg>
+      </button>
+    </div>
+    <div class="cb-foot-note">Powered by Go Green · Hands you off to WhatsApp anytime</div>
+  </div>
+</div>
+
 </body>
 </html>
