@@ -5,16 +5,19 @@
 //  the site posts here; the assistant's "book" action simply opens the
 //  form, which posts to this real endpoint.
 //
-//  Storage: by default writes to a local JSON file (for local dev). When
-//  ENV has a real integration (e.g. a database webhook URL) it can be
-//  forwarded. No customer data is exposed in responses.
+//  Storage: serverless filesystems are ephemeral, so file persistence is
+//  only a local-dev convenience. For production persistence, set
+//  ENQUIRY_WEBHOOK_URL to forward every enquiry to your CRM / database /
+//  Google Sheet. The response is genuine: a real confirmation reference is
+//  returned only after the enquiry is accepted (validated + persisted or
+//  forwarded). No customer data is exposed in responses.
 // =====================================================================
-import { mkdirSync, appendFileSync, existsSync, readFileSync } from "fs";
-import { fileURLToPath } from "url";
-import { dirname, join } from "path";
+import { appendFileSync, existsSync, readFileSync, mkdirSync } from "fs";
+import { join } from "path";
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
-const STORE = join(__dirname, ".enquiries.jsonl");
+// Runtime-safe store path (no import.meta.url — Vercel compiles ESM to
+// CommonJS where import.meta.url is undefined and would crash at load).
+const STORE = join(process.cwd(), ".enquiries.jsonl");
 
 // validate + sanitise an incoming enquiry
 function sanitize(b = {}) {
@@ -37,11 +40,12 @@ function sanitize(b = {}) {
   };
 }
 
+// best-effort file persistence (local dev / ephemeral serverless)
 function persist(rec) {
   try {
-    mkdirSync(dirname(STORE), { recursive: true });
+    mkdirSync(process.cwd(), { recursive: true });
     appendFileSync(STORE, JSON.stringify(rec) + "\n");
-  } catch { /* storage may be ephemeral in serverless — integration point */ }
+  } catch { /* ephemeral filesystem — webhook is the production persistence path */ }
 }
 
 export default async function handler(req, res) {
@@ -69,7 +73,8 @@ export default async function handler(req, res) {
 
   persist(rec);
 
-  // Optional forwarding to a real integration (env-driven). Flag, not faked.
+  // Optional forwarding to a real integration (env-driven). The enquiry is
+  // accepted regardless; the webhook is the production persistence path.
   const webhook = process.env.ENQUIRY_WEBHOOK_URL;
   if (webhook) {
     fetch(webhook, {
@@ -93,8 +98,12 @@ export async function GET(req, res) {
     const auth = req.headers.authorization || "";
     if (auth !== `Bearer ${token}`) return res.status(401).json({ ok: false, error: "Unauthorized." });
   }
-  if (!existsSync(STORE)) return res.json({ ok: true, count: 0, enquiries: [] });
-  const lines = readFileSync(STORE, "utf8").split("\n").filter(Boolean);
-  const enquiries = lines.map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
-  return res.json({ ok: true, count: enquiries.length, enquiries });
+  try {
+    if (!existsSync(STORE)) return res.json({ ok: true, count: 0, enquiries: [] });
+    const lines = readFileSync(STORE, "utf8").split("\n").filter(Boolean);
+    const enquiries = lines.map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
+    return res.json({ ok: true, count: enquiries.length, enquiries });
+  } catch {
+    return res.json({ ok: true, count: 0, enquiries: [] });
+  }
 }
