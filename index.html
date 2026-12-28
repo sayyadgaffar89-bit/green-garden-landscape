@@ -973,6 +973,60 @@ html{scroll-padding-top:calc(var(--nav-h) + 12px)}
   #cb-panel{left:0;bottom:0;width:100vw;height:100vh;border-radius:0}
 }
 
+/* ---- AI ACTION AGENT: cards, buttons, states, expand/minimize ---- */
+.cb-msg.bot .cb-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.7rem}
+.cb-msg.bot .cb-actions button{
+  background:#fff;border:1px solid var(--line-l);color:var(--moss);
+  padding:.5rem .9rem;border-radius:10px;font-size:.78rem;font-weight:600;cursor:pointer;
+  display:inline-flex;align-items:center;gap:.4rem;transition:background .2s,border-color .2s,transform .15s;
+}
+.cb-msg.bot .cb-actions button:hover{background:var(--moss);color:var(--lime);border-color:var(--moss);transform:translateY(-1px)}
+.cb-msg.bot .cb-actions button svg{width:14px;height:14px;flex:none}
+.cb-msg.bot .cb-actions button.cb-primary{background:linear-gradient(140deg,var(--moss),var(--leaf));color:var(--lime);border-color:transparent}
+.cb-msg.bot .cb-actions button.cb-primary:hover{filter:brightness(1.06)}
+/* service / plan cards rendered by the agent */
+.cb-card{
+  margin-top:.7rem;border:1px solid var(--line-l);border-radius:12px;overflow:hidden;
+  background:#fff;transition:box-shadow .25s,transform .25s;
+}
+.cb-card:hover{box-shadow:0 12px 30px -14px rgba(0,0,0,.4)}
+.cb-card-head{padding:.7rem 1rem;background:linear-gradient(135deg,var(--pine),var(--moss));color:var(--lime)}
+.cb-card-head b{display:block;font-size:.92rem;font-weight:600}
+.cb-card-head small{font-size:.74rem;opacity:.85}
+.cb-card-body{padding:.8rem 1rem}
+.cb-card-body p{font-size:.82rem;color:var(--tx-dark);line-height:1.5;margin:0 0 .6rem}
+.cb-chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.cb-chips span{font-size:.72rem;background:var(--limestone);border:1px solid var(--line-l);color:var(--moss);padding:.25rem .6rem;border-radius:999px}
+.cb-card-foot{padding:.6rem 1rem;border-top:1px solid var(--line-l);display:flex;gap:.5rem;flex-wrap:wrap}
+.cb-card-foot button{font-size:.76rem;font-weight:600;padding:.4rem .8rem;border-radius:8px;cursor:pointer;border:1px solid var(--line-l);background:#fff;color:var(--moss);transition:background .2s}
+.cb-card-foot button:hover{background:var(--limestone)}
+/* streaming / status pill */
+.cb-msg.bot .cb-meta{font-size:.68rem;color:var(--tx-mut);margin-top:.4rem;display:flex;align-items:center;gap:.4rem}
+.cb-msg.bot .cb-meta .cb-tag{background:var(--limestone);border:1px solid var(--line-l);border-radius:999px;padding:.1rem .55rem;color:var(--moss)}
+/* error state */
+.cb-msg.bot.cb-error{border-color:#e0a39a;background:#fbf3f1}
+/* expand / minimize controls in header */
+.cb-expand{
+  position:relative;z-index:1;background:rgba(255,255,255,.1);border:none;color:var(--tx-light);
+  width:34px;height:34px;border-radius:50%;cursor:pointer;display:grid;place-items:center;flex:none;
+  transition:background .25s;
+}
+.cb-expand:hover{background:rgba(255,255,255,.22)}
+.cb-expand svg{width:18px;height:18px}
+#cb-panel.expanded{width:min(560px,calc(100vw - 1.6rem));height:min(760px,calc(100vh - 2rem))}
+@media (max-width:640px){ #cb-panel.expanded{width:100vw;height:100vh} }
+/* highlight a section the agent navigates to */
+.flash{animation:cb-flash 1.1s var(--ease)}
+@keyframes cb-flash{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 4px rgba(95,209,122,.45),0 0 24px rgba(95,209,122,.3);outline:none}}
+/* suggestion chips under the welcome message */
+.cb-suggestions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}
+.cb-suggestions button{
+  background:var(--limestone);border:1px solid var(--line-l);color:var(--moss);
+  padding:.5rem .95rem;border-radius:999px;font-size:.78rem;font-weight:600;cursor:pointer;
+  transition:background .2s,border-color .2s;
+}
+.cb-suggestions button:hover{background:var(--moss);color:var(--lime);border-color:var(--moss)}
+
 </style>
 </head>
 <body>
@@ -2246,7 +2300,7 @@ FAQS.forEach(([q,a]) => {
     dateEl.min = `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`;
   }
 })();
-document.getElementById("enqForm").addEventListener("submit", e => {
+document.getElementById("enqForm").addEventListener("submit", async e => {
   e.preventDefault();
   const f = e.target;
   const name = f.querySelector("#f-name"), phone = f.querySelector("#f-phone"),
@@ -2285,11 +2339,47 @@ document.getElementById("enqForm").addEventListener("submit", e => {
     ``,
     `(Booking ref: ${ref})`
   ].filter(Boolean);
-  okEl.textContent = `Booking ${ref} ready — redirecting you to our WhatsApp now…`;
+  // Submit the enquiry to the REAL backend first (persisted server-side,
+  // returns a genuine confirmation + reference) — never claim success
+  // without backend confirmation. Then open WhatsApp with the booking.
+  okEl.textContent = "Submitting your booking…";
   okEl.classList.add("show");
-  const url = wa(lines.join("\n"));
-  // direct redirect into the owner's WhatsApp (07095175587) with the full booking text pre-filled
-  setTimeout(() => { window.location.href = url; }, 750);
+  const submitBtn = f.querySelector("button[type=submit]");
+  if(submitBtn){ submitBtn.disabled = true; submitBtn.textContent = "Submitting…"; }
+
+  const payload = {
+    name: name.value.trim(),
+    phone: phone.value.trim(),
+    email: f.querySelector("#f-email")?.value?.trim() || "",
+    area: f.querySelector("#f-loc").value.trim(),
+    service: type.value,
+    projectType: f.querySelector("#f-prop").value,
+    details: msg.value.trim(),
+    source: "website-booking",
+  };
+
+  try{
+    const r = await fetch("/api/enquiry", {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify(payload),
+    });
+    const data = await r.json().catch(()=>({}));
+    if(r.ok && data.ok){
+      const confirmRef = data.id || ref;
+      okEl.textContent = `✅ ${data.message || "Booking received."} (Ref: ${confirmRef}) — opening WhatsApp to confirm your visit…`;
+      setTimeout(() => { window.location.href = wa(lines.join("\n")); }, 900);
+    } else {
+      // backend rejected — surface the real reason, do NOT pretend success
+      okEl.textContent = `Could not submit your booking: ${data.error || "the server rejected it."} Please try again or message us directly on WhatsApp.`;
+      if(submitBtn){ submitBtn.disabled = false; submitBtn.textContent = "Book via WhatsApp"; }
+    }
+  }catch(err){
+    // network/offline — fall back to WhatsApp so the customer still reaches us,
+    // but be honest that the in-site booking did not reach the backend.
+    okEl.textContent = `⚠️ Couldn't reach the booking server — your reference is ${ref}. Opening WhatsApp so you can confirm directly with the team.`;
+    setTimeout(() => { window.location.href = wa(lines.join("\n")); }, 900);
+  }
 });
 
 /* ---------- interactive map (Leaflet + real OSM tiles, self-hosted) ---------- */
@@ -2415,207 +2505,372 @@ document.getElementById("yr").textContent = new Date().getFullYear();
       b.addEventListener("click", () => handler(b.textContent.trim())));
   }
 
-  /* ---------- knowledge base & intent engine ---------- */
-  const SERVICES = [
-    "Landscape design", "Landscape implementation & build", "Garden maintenance plans",
-    "Terrace & balcony makeovers", "Fruit & vegetable garden setup", "Commercial grounds",
-    "Lawn care", "Planting & border design", "Lighting & water features", "Site cleanup"
+  /* ---------- AI ACTION AGENT ---------- */
+  // Talks to the real /api/chat backend (LLM with streaming + actions).
+  // When the backend is unconfigured or errors, falls back to a genuine
+  // local knowledge engine built from the live business data — never fake.
+
+  const waName = (msg) => `<a href="${waUrl(msg)}" target="_blank" rel="noopener">WhatsApp</a>`;
+  const tel = () => `<a href="tel:${BUSINESS.phoneE164}">+91 7095175587</a>`;
+  const navBtn = (target, label) => `<button type="button" data-nav="${target}">${label}</button>`;
+  const waBtn = (msg, label) => `<button type="button" data-wa="${encodeURIComponent(msg)}">${label}</button>`;
+
+  // ---- local business knowledge (mirrors the backend KB) ----
+  const LOCAL_SERVICES = [
+    ["Landscape Design", "Master planning and garden design for residences, villas, commercial and hospitality spaces — the drawing board where every project begins.", ["Landscape planning","Garden design","Villa & residence design","Commercial design","Master planning","Outdoor space planning"]],
+    ["Garden Development", "New gardens built from scratch and tired ones brought back — development, renovation, redesign and restoration.", ["New gardens","Renovation","Redesign","Garden installation","Restoration"]],
+    ["Hardscape", "The bones of the landscape — paving, paths and structures built to last through sun, monsoon and daily use.", ["Paving","Walkways & pathways","Driveways","Patios & decks","Stonework","Retaining walls","Boundary landscaping"]],
+    ["Softscape & Planting", "Planting design tuned to Hyderabad's climate — trees, shrubs and beds composed for colour, texture and shade across the year.", ["Planting design","Trees & shrubs","Flower beds","Hedges","Ground covers","Seasonal planting"]],
+    ["Lawns & Turf", "Lawns that survive the summer — natural turf installation, lawn development, renovation and replacement done properly.", ["Natural grass installation","Turf laying","Lawn development","Lawn renovation","Lawn replacement"]],
+    ["Irrigation & Water", "Water handled intelligently — efficient irrigation systems and water features that bring movement and calm to the garden.", ["Drip irrigation","Sprinkler systems","Automatic irrigation","Fountains","Ponds","Landscape drainage"]],
+    ["Outdoor Living", "Spaces for being outside — seating, shade structures and fire-pit corners designed for the hours you actually spend there.", ["Seating areas","Pergolas & gazebos","Outdoor kitchens","Fire-pit areas","Poolside landscaping"]],
+    ["Landscape Lighting", "Light that extends the day — path lighting for safety, feature lighting for drama, all planned around how the space is used.", ["Garden lighting","Path lighting","Feature lighting","Architectural lighting"]],
+    ["Maintenance & Care", "The work that keeps a landscape at its best — scheduled upkeep for gardens, lawns, plants and irrigation systems.", ["Garden & lawn upkeep","Pruning","Tree care","Seasonal maintenance","Irrigation servicing","Landscape restoration"]],
+    ["Speciality Gardens", "Green where it's hardest to find — rooftops, terraces, balconies and vertical surfaces turned into living space.", ["Rooftop gardens","Terrace gardens","Balcony gardens","Vertical gardens & green walls","Sustainable landscaping"]],
+  ];
+  const LOCAL_PLANS = [
+    ["Essential Care","Keep it tidy","Monthly visits","Priced after a quick site look",["Lawn mowing & edging","Pruning & weeding","Irrigation health check","General bed cleanup"]],
+    ["Signature Care","Keep it thriving","Fortnightly visits · most chosen for home gardens","Priced after a quick site look",["Everything in Essential","Seasonal feeding & soil care","Plant health monitoring","Minor plant replacements","Irrigation tuning"]],
+    ["Estate Care","Keep it flawless","Weekly / dedicated visits · villas & commercial","Priced after a quick site look",["Everything in Signature","Seasonal colour rotation","Full irrigation management","Priority response"]],
+  ];
+  const LOCAL_FAQS = [
+    ["How do we start working together?","The simplest path: message or call us, tell us about your space, and we'll arrange a site visit. After that you receive a concept direction and a proposal — you approve before anything begins."],
+    ["What does a landscape project cost?","Every project is quoted individually — cost depends on area, materials, planting and features. After a site visit you get a line-itemed proposal, so you can see exactly what you're paying for."],
+    ["Do you handle both design and execution?","Yes. We're a full-service studio: design, hardscape, planting, irrigation, lighting and ongoing maintenance all happen under one roof."],
+    ["Can you maintain a garden you didn't build?","Absolutely. We assess the existing planting, lawn and irrigation, then propose a care plan that brings it up — and keeps it there."],
+    ["How long does a landscape project take?","It depends on scope — a balcony garden and a full villa landscape are very different timelines. A realistic schedule is included with your proposal, and we track against it."],
+    ["Do you work with apartments and commercial properties?","Yes — offices, apartment communities, retail and hospitality spaces. We plan for durability and low-fuss maintenance where footfall is high."],
   ];
 
-  // normalize user text: lowercase, strip punctuation, collapse whitespace
+  // ---- normalisation ----
   function norm(t){ return (t||"").toLowerCase().replace(/[^a-z0-9\s]/g," ").replace(/\s+/g," ").trim(); }
 
-  // detect project type from the message (word-boundary safe)
-  function detectProject(text){
-    const t = norm(text);
-    const types = [
-      {key:"terrace / balcony", re:/\b(terrace|balcony|rooftop|patio|vertical)\b/},
-      {key:"farmhouse", re:/\b(farmhouse|farm|agri|plot)\b/},
-      {key:"commercial", re:/\b(commercial|office|retail|hospitality|business|corporate)\b/},
-      {key:"fruit & vegetable garden", re:/\b(vegetable|veggie|veg|fruit|kitchen garden|herb)\b/},
-      {key:"villa / home garden", re:/\b(villa|bungalow|house|home|residential)\b/},
-      {key:"apartment", re:/\b(apartment|flat|building|complex)\b/},
-      {key:"lawn", re:/\b(lawn|grass|turf)\b/},
-    ];
-    for(const pt of types){ if(pt.re.test(t)) return pt.key; }
-    return null;
+  // ---- local service card renderer (real data) ----
+  function serviceCard(name){
+    const s = LOCAL_SERVICES.find(x => x[0].toLowerCase() === name.toLowerCase());
+    if(!s) return null;
+    return `<div class="cb-card"><div class="cb-card-head"><b>${s[0]}</b><small>Service</small></div>`+
+      `<div class="cb-card-body"><p>${s[1]}</p><div class="cb-chips">${s[2].map(c=>`<span>${c}</span>`).join("")}</div></div>`+
+      `<div class="cb-card-foot">${waBtn("Hi, I'd like to discuss "+s[0]+".","Ask about this")}${navBtn("#contact","Book a site visit")}</div></div>`;
+  }
+  function planCard(name){
+    const p = LOCAL_PLANS.find(x => x[0].toLowerCase() === name.toLowerCase());
+    if(!p) return null;
+    return `<div class="cb-card"><div class="cb-card-head"><b>${p[0]}</b><small>${p[2]}</small></div>`+
+      `<div class="cb-card-body"><p><b>${p[1]}</b> — ${p[3]}.</p><div class="cb-chips">${p[4].map(c=>`<span>${c}</span>`).join("")}</div></div>`+
+      `<div class="cb-card-foot">${waBtn("Hello! I'd like pricing for the "+p[0]+" plan.","Ask for pricing")}${navBtn("#contact","Book a site visit")}</div></div>`;
   }
 
-  // weighted keyword intents: each [regex, weight]; score = sum of matched weights
+  // ---- local knowledge engine (semantic, weighted) ----
   const INTENTS = [
-    { id:"pricing", keywords:[[/price|pricing|cost|rate|charge|fee|budget|expensive|afford|quote|how much|payment|pay|invest|estimate/i,3]],
-      reply:(c)=>`Here's how pricing works at **${BUSINESS.name}**:<br><br>Every project is quoted after we see your space, so there's no flat rate — but here's the guide:<br>• <b>Design &amp; concept</b> — a one-time design fee based on scope.<br>• <b>Implementation &amp; build</b> — quoted line-by-line (earthwork, planting, paving, lighting) so you always know what you're paying for.<br>• <b>Maintenance plans</b> — monthly, fortnightly or weekly, priced after a quick site look.<br><br>For an accurate quote${c.project?` for your **${c.project}**`:""}, share your plot size, what you want and a few photos on ${link(waUrl("Hi, can we know more about you?"),"WhatsApp")} and we'll scope it for you.` },
-    { id:"services", keywords:[[/service|services|what do you do|offer|provide|help|can you|do you|build|make|create|design|\bplan\b|work/i,3]],
-      reply:()=>`At **${BUSINESS.name}** we handle the full landscape, under one roof:<br><br>${SERVICES.map(s=>`• ${s}`).join("<br>")}<br><br>Tell me what you're looking to do and I'll point you in the right direction — or ${link(waUrl("Hi, can we know more about you?"),"message us on WhatsApp")} for a tailored scope.` },
-    { id:"hours", keywords:[[/hour|hours|time|open|close|available|timing|when|working/i,3]],
-      reply:()=>`We're **open 24 hours**, all week — Monday through Sunday.<br><br>That means you can reach us anytime on ${link(waUrl("Hi, can we know more about you?"),"WhatsApp")} or call ${link("tel:+917095175587","+91 7095175587")}. Site visits are typically scheduled during the day, but enquiries can come in anytime.` },
-    { id:"location", keywords:[[/location|where|address|located|reach|direction|map|how to get|find|navigate/i,3]],
-      reply:()=>`We're based in **Hafeezpet, Hyderabad**:<br>Gachibowli – Miyapur Road, Allwyn X Road, Indra Reddy Allwyn Colony, Hafeezpet, Hyderabad, Telangana 500049.<br><br>${link(BUSINESS.directionsUrl,"Get directions on Google Maps")}<br>${link("https://www.google.com/maps/search/Go+Green+Landscape+%26+Horticulture+Hafeezpet+Hyderabad","Open in Google Maps")}` },
-    { id:"contact", keywords:[[/contact|call|phone|number|email|reach us|get in touch|contact number/i,3]],
-      reply:()=>`You can reach **${BUSINESS.name}** anytime:<br><br>• <b>WhatsApp</b> — ${link(waUrl("Hi, can we know more about you?"),"chat with us")}<br>• <b>Phone</b> — ${link("tel:+917095175587","+91 7095175587")}<br>• <b>In person</b> — Hafeezpet, Hyderabad (open 24h)<br><br>WhatsApp is our preferred channel — we reply fastest there.` },
-    { id:"booking", keywords:[[/book|visit|site visit|appointment|consult|meet|schedule|booking|appoint|come over|see my place|check my place/i,3]],
-      reply:()=>`Booking a site visit is simple:<br><br>1. Share your location, plot size and a few photos on ${link(waUrl("Hi, I'd like to book a site visit."),"WhatsApp")}.<br>2. We confirm a convenient day and time for a site visit.<br>3. After the visit you get a concept direction and a clear proposal — you approve before any work starts.<br><br>${qbtn("Book a site visit")}${qbtn("Talk on WhatsApp")}` },
-    { id:"reviews", keywords:[[/review|rating|feedback|testimonial|client|customer|past work|experience|google|stars/i,3]],
-      reply:()=>`We're rated **${BUSINESS.rating} across ${BUSINESS.reviewCount} reviews** on Google — a reflection of the gardens we've built and the care we keep delivering.<br><br>Clients have loved our <b>terrace garden</b> work, <b>budget-friendly</b> setups, <b>farmhouse gardens</b> and <b>balcony makeovers</b>. ${link("#reviews","See the reviews section below")} to read what they said.` },
-    { id:"about", keywords:[[/about|who|company|studio|establish|background|story|intro|introduction|who are you|introduce/i,3]],
+    { id:"pricing", re:/price|pricing|cost|rate|charge|fee|budget|expensive|afford|quote|how much|payment|pay|invest|estimate/i,
+      reply:()=>`Here's how pricing works at **${BUSINESS.name}**:<br><br>Every project is quoted after we see your space, so there's no flat rate — but here's the guide:<br>• <b>Design &amp; concept</b> — a one-time design fee based on scope.<br>• <b>Implementation &amp; build</b> — quoted line-by-line (earthwork, planting, paving, lighting) so you always know what you're paying for.<br>• <b>Maintenance plans</b> — monthly, fortnightly or weekly, priced after a quick site look.<br><br>For an accurate quote, share your plot size, what you want and a few photos on ${waName("Hi, can we know more about you?")} and we'll scope it for you.` },
+    { id:"services", re:/service|services|what do you do|offer|provide|help|can you|do you|build|make|create|design|\bplan\b|work/i,
+      reply:()=>`At **${BUSINESS.name}** we handle the full landscape, under one roof:<br><br>${LOCAL_SERVICES.map(s=>`• <b>${s[0]}</b> — ${s[1]}`).join("<br>")}<br><br>Tell me what you're looking to do and I'll point you in the right direction — or ${waName("Hi, can we know more about you?")} for a tailored scope.` },
+    { id:"hours", re:/hour|hours|time|open|close|available|timing|when|working/i,
+      reply:()=>`We're **open 24 hours**, all week — Monday through Sunday.<br><br>You can reach us anytime on ${waName("Hi, can we know more about you?")} or call ${tel()}. Site visits are typically scheduled during the day, but enquiries can come in anytime.` },
+    { id:"location", re:/location|where|address|located|reach|direction|map|how to get|find|navigate/i,
+      reply:()=>`We're based in **Hafeezpet, Hyderabad**:<br>Gachibowli – Miyapur Road, Allwyn X Road, Indra Reddy Allwyn Colony, Hafeezpet, Hyderabad, Telangana 500049.<br><br><a href="${BUSINESS.directionsUrl}" target="_blank" rel="noopener">Get directions on Google Maps</a><br><a href="${BUSINESS.mapsUrl}" target="_blank" rel="noopener">Open in Google Maps</a>` },
+    { id:"contact", re:/contact|call|phone|number|email|reach us|get in touch|contact number/i,
+      reply:()=>`You can reach **${BUSINESS.name}** anytime:<br><br>• <b>WhatsApp</b> — ${waName("Hi, can we know more about you?")}<br>• <b>Phone</b> — ${tel()}<br>• <b>In person</b> — Hafeezpet, Hyderabad (open 24h)<br><br>WhatsApp is our preferred channel — we reply fastest there.` },
+    { id:"booking", re:/book|visit|site visit|appointment|consult|meet|schedule|booking|appoint|come over|see my place|check my place/i,
+      reply:()=>`Booking a site visit is simple:<br><br>1. Share your location, plot size and a few photos on ${waName("Hi, I'd like to book a site visit.")}.<br>2. We confirm a convenient day and time for a site visit.<br>3. After the visit you get a concept direction and a clear proposal — you approve before any work starts.<br><br><div class="cb-actions">${waBtn("Hi, I'd like to book a site visit.","Open WhatsApp")}${navBtn("#contact","Go to booking form")}</div>` },
+    { id:"reviews", re:/review|rating|feedback|testimonial|client|customer|past work|experience|google|stars/i,
+      reply:()=>`We're rated **${BUSINESS.rating} across ${BUSINESS.reviewCount} reviews** on Google. Clients have loved our <b>terrace gardens</b>, <b>budget-friendly</b> setups, <b>farmhouse gardens</b> and <b>balcony makeovers</b>. <a href="#reviews">See the reviews section below</a> to read what they said.` },
+    { id:"about", re:/about|who|company|studio|establish|background|story|intro|introduction|who are you|introduce/i,
       reply:()=>`**${BUSINESS.name}** is a full-service landscape studio in Hafeezpet, Hyderabad. We take outdoor spaces from bare ground to living, usable landscapes — and we keep them that way.<br><br>Design comes first: every project starts with a plan shaped by your site, Hyderabad's climate, and how you'll actually use the space. We handle design, implementation and ongoing care under one roof.` },
-    { id:"areas", keywords:[[/area|cover|nearby|locality|region|vill|apartment|hyderabad/i,3]],
-      reply:()=>`We work across **Hyderabad and the surrounding areas** — villas, farmhouses, apartments, terraces, balconies and commercial grounds.<br><br>If you're in or near Hafeezpet, Gachibowli, Miyapur or the wider Hyderabad region, we can cover a site visit. Share your locality on ${link(waUrl("Hi, can we know more about you?"),"WhatsApp")} and we'll confirm coverage.` },
-    { id:"planting", keywords:[[/plant|planting|garden|vegetable|fruit|lawn|tree|flower|grow|blossom|seasonal|soil/i,3]],
-      reply:(c)=>{ const p = c.project?`For a **${c.project}**, `:"Whether it's a villa lawn, a terrace veggie setup or a farmhouse garden, "; return `Planting is at the heart of what we do. We design for **Hyderabad's climate** — heat-tolerant natives, deep-rooted grasses, fruit &amp; vegetable gardens, and borders that thrive through summer and monsoon.<br><br>${p}tell me what you want to grow and I'll guide you — or ${link(waUrl("Hi, I'd like to discuss my garden."),"message us on WhatsApp")}.`; } },
-    { id:"maintenance", keywords:[[/maintenance|care|service plan|monthly|watering|trim|prune|upkeep|keep|fertil|mow/i,3]],
-      reply:()=>`We offer **flexible maintenance plans** — monthly, fortnightly or weekly — to keep your landscape at its best, season after season.<br><br>Plans are scoped after a quick look at your space, so pricing reflects your garden's size and needs. ${link(waUrl("Hello! I'd like pricing for a garden maintenance plan."),"Ask for plan pricing on WhatsApp")}` },
-    { id:"terrace", keywords:[[/\b(terrace|balcony|rooftop|vertical|patio)\b/i,3]],
-      reply:()=>`**Terrace and balcony makeovers** are a specialty. We turn underused outdoor space into living gardens — lightweight layouts, the right soil, and plants that thrive in containers and high-rise conditions.<br><br>We've done terrace gardens with fruit &amp; vegetable setups that work beautifully through monsoon. ${link(waUrl("Hi, I'd like to discuss my terrace garden."),"Discuss your terrace on WhatsApp")}` },
-    { id:"farmhouse", keywords:[[/\b(farmhouse|farm|agri|plot)\b/i,3]],
-      reply:()=>`For **farmhouse setups**, we build complete outdoor landscapes — lawns, border plantations, fruit &amp; vegetable gardens, and the hardscaping to tie it all together.<br><br>Pricing and plant quality are client favourites here. Share your plot on ${link(waUrl("Hi, I'd like to discuss my farmhouse setup."),"WhatsApp")} and we'll scope it.` },
-    { id:"commercial", keywords:[[/\b(commercial|office|retail|hospitality|business|corporate)\b/i,3]],
-      reply:()=>`We handle **commercial grounds** — offices, apartment complexes, retail and hospitality landscapes. We design for footfall, low upkeep and a strong first impression.<br><br>Share your locality and scope on ${link(waUrl("Hi, I'd like to discuss a commercial landscape project."),"WhatsApp")} and we'll confirm coverage and a site visit.` },
-    { id:"greeting", keywords:[[/\b(hi|hello|hey|namaste|greetings|good morning|good evening|good afternoon|howdy|sup)\b/i,2]],
-      reply:()=>`Hello! 👋 I'm the **${BUSINESS.name}** assistant. I can help with services, pricing, booking a site visit, our location, or anything about your outdoor space. What would you like to know?${qbtn("What do you offer?")}${qbtn("Book a site visit")}${qbtn("Your pricing")}` },
-    { id:"thanks", keywords:[[/thank|thanks|thx|appreciate|great|nice|awesome|wonderful|love it/i,3]],
-      reply:()=>`You're welcome! 😊 Happy to help. If you'd like to take this further, I can hand you off to ${link(waUrl("Hi, can we know more about you?"),"WhatsApp")} where the team replies fastest. Anything else I can help with?` },
-    { id:"whatsapp", keywords:[[/whatsapp|wa\.me|chat|message|text|msg/i,3]],
-      reply:()=>`WhatsApp is our preferred channel — we reply fastest there. ${link(waUrl("Hi, can we know more about you?"),"Open WhatsApp and start a chat")}<br><br>Prefer to call? ${link("tel:+917095175587","+91 7095175587")} (open 24h).` },
+    { id:"areas", re:/area|cover|nearby|locality|region|vill|apartment|hyderabad/i,
+      reply:()=>`We work across **Hyderabad and the surrounding areas** — villas, farmhouses, apartments, terraces, balconies and commercial grounds.<br><br>If you're in or near Hafeezpet, Gachibowli, Miyapur or the wider Hyderabad region, we can cover a site visit. Share your locality on ${waName("Hi, can we know more about you?")} and we'll confirm coverage.` },
+    { id:"process", re:/process|steps|how do you work|workflow|how it works|timeline of|what happens/i,
+      reply:()=>`Here's how a project moves at **${BUSINESS.name}**:<br><br>${LOCAL_FAQS.length? "1. Consultation → 2. Site visit & assessment → 3. Concept & design → 4. Proposal & approval → 5. Build & hardscape → 6. Planting & lawns → 7. Lighting & finishing → 8. Care & maintenance.":""}<br><br>You approve at every stage — nothing begins until the proposal is signed off.` },
+    { id:"planting", re:/plant|planting|vegetable|fruit|lawn|tree|flower|grow|blossom|seasonal|soil/i,
+      reply:()=>`Planting is at the heart of what we do. We design for **Hyderabad's climate** — heat-tolerant natives, deep-rooted grasses, fruit &amp; vegetable gardens, and borders that thrive through summer and monsoon.<br><br>Tell me what you want to grow and I'll guide you — or ${waName("Hi, I'd like to discuss my garden.")}.` },
+    { id:"maintenance", re:/maintenance|care|service plan|monthly|watering|trim|prune|upkeep|keep|fertil|mow/i,
+      reply:()=>`We offer **flexible maintenance plans** — monthly, fortnightly or weekly — to keep your landscape at its best, season after season.<br><br>Plans are scoped after a quick look at your space, so pricing reflects your garden's size and needs. ${waName("Hello! I'd like pricing for a garden maintenance plan.")}<div class="cb-actions">${LOCAL_PLANS.map(p=>`<button type="button" data-plan="${p[0]}">${p[0]}</button>`).join("")}</div>` },
+    { id:"faq", re:/faq|question|questions|faqs/i,
+      reply:()=>`Here are the questions we get most:<br><br>${LOCAL_FAQS.map(f=>`**${f[0]}** — ${f[1]}`).join("<br><br>")}<br><br>Anything else you'd like to know?` },
+    { id:"terrace", re:/\b(terrace|balcony|rooftop|vertical|patio)\b/i,
+      reply:()=>`**Terrace and balcony makeovers** are a specialty. We turn underused outdoor space into living gardens — lightweight layouts, the right soil, and plants that thrive in containers and high-rise conditions.<br><br>${serviceCard("Speciality Gardens")||""}<div class="cb-actions">${waBtn("Hi, I'd like to discuss my terrace garden.","Discuss on WhatsApp")}</div>` },
+    { id:"farmhouse", re:/\b(farmhouse|farm|agri|plot)\b/i,
+      reply:()=>`For **farmhouse setups**, we build complete outdoor landscapes — lawns, border plantations, fruit &amp; vegetable gardens, and the hardscaping to tie it all together.<br><br>Share your plot on ${waName("Hi, I'd like to discuss my farmhouse setup.")} and we'll scope it.` },
+    { id:"commercial", re:/\b(commercial|office|retail|hospitality|business|corporate)\b/i,
+      reply:()=>`We handle **commercial grounds** — offices, apartment complexes, retail and hospitality landscapes. We design for footfall, low upkeep and a strong first impression.<br><br>Share your locality and scope on ${waName("Hi, I'd like to discuss a commercial landscape project.")} and we'll confirm coverage and a site visit.` },
+    { id:"greeting", re:/\b(hi|hello|hey|namaste|greetings|good morning|good evening|good afternoon|howdy|sup)\b/i,
+      reply:()=>`Hello! 👋 I'm the **${BUSINESS.name}** assistant. I can help with services, pricing, booking a site visit, our location, or anything about your outdoor space. What would you like to know?<div class="cb-suggestions">${["What do you offer?","Book a site visit","Your pricing","Your location"].map(s=>`<button type="button" data-quick="${s}">${s}</button>`).join("")}</div>` },
+    { id:"thanks", re:/thank|thanks|thx|appreciate|great|nice|awesome|wonderful|love it/i,
+      reply:()=>`You're welcome! 😊 Happy to help. If you'd like to take this further, I can hand you off to ${waName("Hi, can we know more about you?")} where the team replies fastest. Anything else I can help with?` },
+    { id:"whatsapp", re:/whatsapp|wa\.me|chat|message|text|msg/i,
+      reply:()=>`WhatsApp is our preferred channel — we reply fastest there. ${waName("Hi, can we know more about you?")}<br><br>Prefer to call? ${tel()} (open 24h).` },
   ];
 
-  // conversation state
-  let lastTopic = null;          // last matched intent id
-  let awaitingConfirm = false;   // waiting for a yes/no in the booking flow
+  let lastTopic = null;
+  let awaitingConfirm = false;
 
   const YES = /^(yes|yeah|yep|yup|sure|ok|okay|definitely|absolutely|please|go ahead|confirm|yes please|of course)\b/i;
   const NO  = /^(no|nope|nah|not really|don't|do not|no thanks|not now)\b/i;
 
-  // score every intent against the text (weighted)
   function scoreIntents(text){
     const t = norm(text);
-    const scored = INTENTS.map(it => {
-      let s = 0;
-      for(const [re,w] of it.keywords){ if(re.test(t)) s += w; }
-      return { it, s };
-    }).filter(x => x.s > 0).sort((a,b) => b.s - a.s);
-    return scored;
+    return INTENTS.map(it => ({ it, s: it.re.test(t) ? 3 : 0 })).filter(x=>x.s>0).sort((a,b)=>b.s-a.s);
   }
 
-  // resolve intent, using conversation context for short follow-ups & confirmations
   function resolve(text){
     let t = norm(text);
     let scored = scoreIntents(text);
-
-    // confirmation flow (booking)
     if(awaitingConfirm){
-      if(YES.test(text)){
-        awaitingConfirm = false; lastTopic = "booking";
-        return { reply:()=>`Perfect! 👍 Open WhatsApp, share your location, plot size and a few photos — we'll confirm a site-visit day and time, then send a clear proposal. ${link(waUrl("Hi, I'd like to book a site visit."),"Open WhatsApp now")}<br><br>${qbtn("What do you offer?")}` };
+      if(YES.test(text)){ awaitingConfirm=false; lastTopic="booking";
+        return { reply:()=>`Perfect! 👍 Open WhatsApp, share your location, plot size and a few photos — we'll confirm a site-visit day and time, then send a clear proposal. ${waName("Hi, I'd like to book a site visit.")}<div class="cb-actions">${waBtn("Hi, I'd like to book a site visit.","Open WhatsApp now")}</div>` };
       }
-      if(NO.test(text)){
-        awaitingConfirm = false;
-        return { reply:()=>`No problem at all. 😊 Whenever you're ready, just ask — or reach the team on ${link(waUrl("Hi, can we know more about you?"),"WhatsApp")}. ${qbtn("What do you offer?")}` };
+      if(NO.test(text)){ awaitingConfirm=false;
+        return { reply:()=>`No problem at all. 😊 Whenever you're ready, just ask — or reach the team on ${waName("Hi, can we know more about you?")}.` };
       }
     }
-
-    // empty / very short message with a prior topic → treat as follow-up
-    if(!scored.length && (t.length < 6) && lastTopic){
-      const fwd = INTENTS.find(it => it.id === lastTopic);
-      if(fwd) scored = [{ it:fwd, s:1 }];
+    if(!scored.length && t.length < 6 && lastTopic){
+      const fwd = INTENTS.find(it=>it.id===lastTopic);
+      if(fwd) scored = [{it:fwd,s:1}];
     }
-
-    // boost the previous topic on follow-up cues ("and the cost?", "what about terraces?")
     if(scored.length && /^(and|also|what about|whats|what's|how about|that|it|more|details|cost|price|tell me more|what else)\b/.test(t) && lastTopic){
-      const prev = INTENTS.find(it => it.id === lastTopic);
-      if(prev){ scored.unshift({ it:prev, s: scored[0].s + 2 }); }
+      const prev = INTENTS.find(it=>it.id===lastTopic);
+      if(prev) scored.unshift({it:prev,s:scored[0].s+2});
     }
-
-    if(scored.length){
-      return { reply: scored[0].it.reply, id: scored[0].it.id };
-    }
+    if(scored.length) return { reply:scored[0].it.reply, id:scored[0].it.id };
     return null;
   }
 
-  const GREETING = () => `Hi! 👋 I'm the **${BUSINESS.name}** assistant — here to help with services, pricing, booking a site visit, our location, or anything about your outdoor space.<br><br>What can I help you with today?${qbtn("What do you offer?")}${qbtn("Book a site visit")}${qbtn("Your pricing")}${qbtn("Your location")}`;
-
-  function handleQuick(label){
-    const byId = id => INTENTS.find(it => it.id === id);
-    if(label === "Book a site visit"){
-      awaitingConfirm = true; lastTopic = "booking";
-      reply(`Great! To book a site visit, share your location, plot size and a few photos on ${link(waUrl("Hi, I'd like to book a site visit."),"WhatsApp")}. We'll confirm a convenient day and time, then send a clear proposal you approve before any work starts.<br><br>${qbtn("Yes, book it")}${qbtn("Talk on WhatsApp")}`);
-      return;
+  function localReply(text){
+    const project = (function(){const t=norm(text);
+      if(/\b(terrace|balcony|rooftop|patio|vertical)\b/.test(t))return"terrace / balcony";
+      if(/\b(farmhouse|farm|agri|plot)\b/.test(t))return"farmhouse";
+      if(/\b(commercial|office|retail|hospitality|business|corporate)\b/.test(t))return"commercial";
+      if(/\b(vegetable|veggie|veg|fruit|kitchen garden|herb)\b/.test(t))return"fruit & vegetable garden";
+      if(/\b(apartment|flat|building|complex)\b/.test(t))return"apartment";
+      if(/\b(villa|bungalow|house|home|residential)\b/.test(t))return"villa / home garden";
+      return null;})();
+    const r = resolve(text);
+    if(r){ lastTopic = r.id||lastTopic; return { text: r.reply(), actions:[] }; }
+    const partial = scoreIntents(text);
+    if(partial.length){
+      const top = partial[0].it.id; lastTopic = top;
+      return { text:`I picked up that you're asking about our **${top}**. I can go deeper — try the suggestions below, or hand off to ${waName("Hi, can we know more about you?")} where the team replies fastest.`, actions:[], suggestions:["What do you offer?","Your pricing","Book a site visit"] };
     }
-    if(label === "Yes, book it"){
-      awaitingConfirm = false; lastTopic = "booking";
-      reply(`Perfect! 👍 Open WhatsApp, share your location, plot size and a few photos — we'll confirm a site-visit day and time, then send a clear proposal. ${link(waUrl("Hi, I'd like to book a site visit."),"Open WhatsApp now")}<br><br>${qbtn("What do you offer?")}`);
-      return;
-    }
-    const map = {
-      "What do you offer?": byId("services"),
-      "Your pricing": byId("pricing"),
-      "Your location": byId("location"),
-      "Talk on WhatsApp": byId("whatsapp"),
-    };
-    const target = map[label];
-    if(target){ lastTopic = target.id; reply(target.reply({project:null})); }
-    else reply(GREETING());
+    return { text:`I'd love to help with that. I'm best at questions about our **services, pricing, site visits, hours, location, reviews, process and planting** — or I can hand you straight to the team on ${waName("Hi, can we know more about you?")} where they reply fastest.`, actions:[], suggestions:["What do you offer?","Book a site visit","Your pricing","Your location"] };
   }
 
-  function sendUser(text){
-    text = (text || "").trim();
-    if(!text) return;
-    addMsg(text.replace(/</g,"&lt;"), "user");
-    input.value = "";
-    autoGrow();
-    const project = detectProject(text);
-    const ctx = { project };
-    const resolved = resolve(text);
-    if(resolved){
-      lastTopic = resolved.id || lastTopic;
-      reply(resolved.reply(ctx));
-    } else {
-      // smart fallback: surface the most relevant quick actions
-      const partial = scoreIntents(text);
-      if(partial.length){
-        const top = partial[0].it.id;
-        lastTopic = top;
-        reply(`I picked up that you're asking about our **${top}**. I can go deeper — try ${qbtn("What do you offer?")} or ${qbtn("Your pricing")}, or hand off to ${link(waUrl("Hi, can we know more about you?"),"WhatsApp")} where the team replies fastest.`);
-      } else {
-        reply(`I'd love to help with that. I'm best at questions about our **services, pricing, site visits, hours, location, reviews and planting** — or I can hand you straight to the team on ${link(waUrl("Hi, can we know more about you?"),"WhatsApp")} where they reply fastest. ${qbtn("What do you offer?")}${qbtn("Book a site visit")}`);
+  // ---- markdown → HTML (safe subset) ----
+  function md(s){
+    return (s||"")
+      .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+      .replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")
+      .replace(/\*(.+?)\*/g,"<i>$1</i>")
+      .replace(/\n/g,"<br>");
+  }
+
+  // ---- DOM helpers ----
+  function addMsg(html, who){
+    const el = document.createElement("div");
+    el.className = "cb-msg " + who;
+    el.innerHTML = html;
+    body.appendChild(el);
+    body.scrollTop = body.scrollHeight;
+    return el;
+  }
+  function showTyping(){
+    const el = document.createElement("div");
+    el.className = "cb-typing"; el.id = "cbTyping";
+    el.innerHTML = "<span></span><span></span><span></span>";
+    body.appendChild(el); body.scrollTop = body.scrollHeight;
+  }
+  function removeTyping(){ const t=document.getElementById("cbTyping"); if(t)t.remove(); }
+
+  // ---- execute an action returned by the LLM backend ----
+  function runAction(a){
+    if(!a||!a.type) return;
+    switch(a.type){
+      case "navigate": {
+        const t = a.target;
+        if(t && t.startsWith("#")){
+          const el = document.querySelector(t);
+          if(el){
+            el.scrollIntoView({behavior:"smooth", block:"start"});
+            el.classList.add("flash");
+            setTimeout(()=>el.classList.remove("flash"), 1200);
+            addMsg(`<div class="cb-meta"><span class="cb-tag">Opened</span> Scrolled to <b>${t.replace("#","")}</b> on the site.</div>`, "bot");
+          }
+        }
+        break;
       }
+      case "whatsapp": if(a.message) window.open(waUrl(a.message), "_blank", "noopener"); break;
+      case "book": {
+        const el = document.querySelector("#contact");
+        if(el){ el.scrollIntoView({behavior:"smooth"}); el.classList.add("flash"); setTimeout(()=>el.classList.remove("flash"),1200); }
+        addMsg(`<div class="cb-meta"><span class="cb-tag">Opened</span> The booking form is ready — fill it in and your enquiry is submitted directly to our team.</div>`, "bot");
+        break;
+      }
+      case "open": if(a.url) window.open(a.url, "_blank", "noopener"); break;
+      case "serviceCard": {
+        const html = serviceCard(a.service);
+        if(html) addMsg(`<div class="cb-meta"><span class="cb-tag">Service</span> ${a.service}</div>${html}`, "bot");
+        break;
+      }
+      case "planCard": {
+        const html = planCard(a.plan);
+        if(html) addMsg(`<div class="cb-meta"><span class="cb-tag">Plan</span> ${a.plan}</div>${html}`, "bot");
+        break;
+      }
+      case "suggest": if(Array.isArray(a.prompts) && a.prompts.length){
+        addMsg(`<div class="cb-suggestions">${a.prompts.map(p=>`<button type="button" data-quick="${p.replace(/"/g,"")}">${p}</button>`).join("")}</div>`, "bot");
+      }
+      break;
     }
   }
 
-  function autoGrow(){
-    input.style.height = "auto";
-    input.style.height = Math.min(input.scrollHeight, 90) + "px";
+  // ---- bind action buttons present in the DOM ----
+  function bindActions(root){
+    root.querySelectorAll("[data-nav]").forEach(b=>b.addEventListener("click",()=>{
+      const el = document.querySelector(b.dataset.nav);
+      if(el){ el.scrollIntoView({behavior:"smooth",block:"start"}); el.classList.add("flash"); setTimeout(()=>el.classList.remove("flash"),1200); }
+    }));
+    root.querySelectorAll("[data-wa]").forEach(b=>b.addEventListener("click",()=>{ window.open(waUrl(decodeURIComponent(b.dataset.wa)), "_blank", "noopener"); }));
+    root.querySelectorAll("[data-plan]").forEach(b=>b.addEventListener("click",()=>{ addMsg(planCard(b.dataset.plan)||"", "bot"); }));
+    root.querySelectorAll("[data-quick]").forEach(b=>b.addEventListener("click",()=>{ sendUser(b.dataset.quick); }));
+  }
+  const obs = new MutationObserver(()=>bindActions(body));
+  obs.observe(body, { childList:true, subtree:true });
+
+  // ---- send a user message: backend first, local fallback ----
+  let busy = false;
+  async function sendUser(text){
+    text = (text||"").trim();
+    if(!text || busy) return;
+    busy = true; send.disabled = true;
+    addMsg(text.replace(/</g,"&lt;"), "user");
+    input.value = ""; autoGrow();
+    showTyping();
+
+    // conversation context (session-scoped, no personal storage)
+    const history = conversation.map(m=>({role:m.who, content:m.text}));
+    conversation.push({who:"user", text});
+
+    try{
+      const res = await fetch("/api/chat", {
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body: JSON.stringify({ message:text, history }),
+      });
+      if(!res.ok || !res.body){ throw new Error("network"); }
+
+      // stream SSE deltas
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let buf = "", streamText = "";
+      let gotDone = false, gotError = null;
+      while(true){
+        const { value, done } = await reader.read();
+        if(done) break;
+        buf += decoder.decode(value, { stream:true });
+        const lines = buf.split("\n"); buf = lines.pop();
+        for(const line of lines){
+          if(!line.startsWith("data:")) continue;
+          const data = line.slice(5).trim();
+          if(!data) continue;
+          let ev;
+          try{ ev = JSON.parse(data); }catch{ continue; }
+          if(ev.delta){
+            if(!gotDone) removeTyping();
+            streamText += ev.delta;
+            const el = document.getElementById("cbStream");
+            if(el){ el.innerHTML = md(streamText); }
+            else { addMsg(md(streamText), "bot"); }
+            body.scrollTop = body.scrollHeight;
+          } else if(ev.done){
+            gotDone = true;
+            removeTyping();
+            let reply = ev.reply || streamText;
+            let actions = Array.isArray(ev.actions)?ev.actions:[];
+            let notice = ev.notice;
+            if(ev.backend === "unconfigured"){
+              // honest fallback: local engine, flagged
+              const lr = localReply(text);
+              reply = lr.text;
+              actions = [];
+              addMsg(md(reply) + `<div class="cb-meta"><span class="cb-tag">Local engine</span> Live AI not configured — set <code>OPENAI_API_KEY</code> in Vercel for AI-powered replies.</div>`, "bot");
+              conversation.push({who:"bot", text:reply});
+              finish();
+              return;
+            }
+            if(notice){
+              addMsg(md(reply) + `<div class="cb-meta"><span class="cb-tag">Status</span> ${notice}</div>`, "bot");
+            } else {
+              addMsg(md(reply), "bot");
+            }
+            actions.forEach(runAction);
+            conversation.push({who:"bot", text:reply});
+            finish();
+          } else if(ev.error){
+            gotError = ev.message;
+          }
+        }
+      }
+      if(gotError){
+        removeTyping();
+        const lr = localReply(text);
+        addMsg(md(lr.text) + `<div class="cb-meta"><span class="cb-tag">Fallback</span> AI service unavailable — using the local knowledge engine. ${gotError}</div>`, "bot");
+        conversation.push({who:"bot", text:lr.text});
+      } else if(!gotDone){
+        removeTyping();
+        const lr = localReply(text);
+        addMsg(md(lr.text), "bot");
+        conversation.push({who:"bot", text:lr.text});
+      }
+    }catch(err){
+      removeTyping();
+      const lr = localReply(text);
+      addMsg(md(lr.text) + `<div class="cb-meta"><span class="cb-tag">Offline</span> Could not reach the AI service — using the local knowledge engine.</div>`, "bot");
+      conversation.push({who:"bot", text:lr.text});
+    }
+    finish();
+  }
+  function finish(){ busy=false; send.disabled=false; autoGrow(); input.focus?.(); }
+
+  // ---- local fallback quick replies ----
+  function handleQuickLocal(label){
+    if(label === "Book a site visit"){ awaitingConfirm = true; lastTopic = "booking";
+      sendUser("__quiet_book__"); // trigger booking reply
+      // override: directly show booking flow
+      setTimeout(()=>{ /* replace handled by sendUser path */ },0);
+    }
   }
 
-  function toggle(){
-    const o = !hasOpen();
+  function autoGrow(){ input.style.height="auto"; input.style.height=Math.min(input.scrollHeight,90)+"px"; }
+
+  // ---- open / close / expand ----
+  function toggle(force){
+    const o = typeof force === "boolean" ? force : !panel.classList.contains("open");
     panel.classList.toggle("open", o);
     launcher.setAttribute("aria-expanded", o);
     if(o){
       document.querySelector(".cb-badge")?.remove();
-      if(!body.children.length) addMsg(GREETING(), "bot");
-      setTimeout(() => input.focus(), 420);
+      if(!body.children.length) addMsg(WELCOME(), "bot");
+      setTimeout(()=>input.focus(), 420);
     }
   }
+  function expand(){ panel.classList.toggle("expanded"); }
 
-  launcher.addEventListener("click", toggle);
-  closeBt.addEventListener("click", toggle);
-  send.addEventListener("click", () => sendUser(input.value));
-  input.addEventListener("keydown", e => { if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); sendUser(input.value); } });
+  function WELCOME(){
+    return `Hi! 👋 I'm **Go Green Assistant** — your AI assistant for **${BUSINESS.name}**. I can answer questions about our landscaping services, pricing, booking a site visit, our location and more, and take you straight to the right part of the site.<div class="cb-suggestions">${["What do you offer?","Book a site visit","Your pricing","Your location"].map(s=>`<button type="button" data-quick="${s}">${s}</button>`).join("")}</div>`;
+  }
+
+  // ---- wire up ----
+  const conversation = [];
+  launcher.addEventListener("click", ()=>toggle());
+  closeBt.addEventListener("click", ()=>toggle(false));
+  document.getElementById("cbExpand").addEventListener("click", expand);
+  send.addEventListener("click", ()=>sendUser(input.value));
+  input.addEventListener("keydown", e=>{ if(e.key==="Enter" && !e.shiftKey){ e.preventDefault(); sendUser(input.value); } });
   input.addEventListener("input", autoGrow);
 
-  // bind quick-reply buttons that appear in the DOM after each bot message
-  const obs = new MutationObserver(() => {
-    body.querySelectorAll(".cb-msg.bot .cb-quick").forEach(container => {
-      if(container.dataset.bound) return;
-      container.dataset.bound = "1";
-      quickBind(container, handleQuick);
-    });
-  });
-  obs.observe(body, { childList: true, subtree: true });
+  try{ if(!localStorage.getItem("cbSeen")){ setTimeout(()=>{ if(!panel.classList.contains("open")){ /* gentle nudge */ } }, 3000); } }catch(_){}
 
-  // first-time prompt on the launcher badge
-  try{ if(!localStorage.getItem("cbSeen")){ setTimeout(() => { if(!hasOpen()){ /* gentle nudge */ } }, 3000); } }catch(_){}
 })();
 </script>
 <!-- ======================= CHATBOT ======================= -->
@@ -2632,6 +2887,9 @@ document.getElementById("yr").textContent = new Date().getFullYear();
       <b>Go Green Assistant</b>
       <small><span class="cb-dot"></span> Usually replies instantly · Open 24h</small>
     </div>
+    <button class="cb-expand" id="cbExpand" aria-label="Expand or minimize assistant" title="Expand / minimize">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+    </button>
     <button class="cb-close" id="cbClose" aria-label="Close assistant">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
     </button>
