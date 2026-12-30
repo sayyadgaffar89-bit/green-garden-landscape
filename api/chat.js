@@ -1,5 +1,5 @@
 // =====================================================================
-//  Go Green Landscape & Horticulture — AI Assistant Backend
+//  Ecoscapes Landscaping Private Limited — AI Assistant Backend
 //  Vercel serverless function. Calls a REAL LLM via the OpenAI-compatible
 //  Chat Completions API. The API key lives ONLY in server env vars
 //  (OPENAI_API_KEY) and is never exposed to the frontend.
@@ -20,38 +20,38 @@
 // ---- Business knowledge base (extracted from the live website) --------
 const KNOWLEDGE = {
   business: {
-    name: "Go Green Landscape & Horticulture",
-    short: "Go Green",
-    category: "Landscaper",
-    tagline: "Landscaping and gardening enquiries in Hyderabad.",
-    rating: "4.9",
-    reviewCount: "74",
+    name: "Ecoscapes Landscaping Private Limited",
+    short: "Ecoscapes",
+    category: "Landscape Architect",
+    tagline: "Landscaping and gardening in Kalyan Nagar, Bengaluru.",
+    rating: "4.6",
+    reviewCount: "80",
     description:
-      "Go Green Landscape & Horticulture is a full-service landscape studio in Hafeezpet, Hyderabad. We take outdoor spaces from bare ground to living, usable landscapes — and keep them that way. Design is followed by careful implementation: hardscape built to last, planting chosen for Hyderabad's climate, irrigation and lighting installed to work quietly in the background. One team carries a project from concept through planting to ongoing care.",
+      "Ecoscapes Landscaping Private Limited is a full-service landscape studio in Kalyan Nagar, Bengaluru. We take outdoor spaces from bare ground to living, usable landscapes — and keep them that way. Design is followed by careful implementation: hardscape built to last, planting chosen for Bengaluru's climate, irrigation and lighting installed to work quietly in the background. One team carries a project from concept through planting to ongoing care.",
     approach:
       "Our approach is simple: listen to the people, read the site, then design for how the space will actually be lived in. Sun, soil, drainage and daily use decide the plan — not decoration for its own sake.",
   },
   contact: {
-    whatsapp: "+91 7095175587",
-    whatsappE164: "917095175587",
-    whatsappLink: "https://wa.me/917095175587",
-    phone: "+91 7095175587",
-    phoneTel: "tel:+917095175587",
-    hours: "Open 24 hours, Monday through Sunday.",
+    whatsapp: "+91 87222 22999",
+    whatsappE164: "918722222999",
+    whatsappLink: "https://wa.me/918722222999",
+    phone: "+91 87222 22999",
+    phoneTel: "tel:+918722222999",
+    hours: "Open daily 9:00 AM to 6:30 PM, Monday through Sunday.",
     address:
-      "Gachibowli - Miyapur Road, Allwyn X Road, Indra Reddy Allwyn Colony, Hafeezpet, Hyderabad, Telangana 500049, India",
-    area: "Hafeezpet, Hyderabad",
+      "3rd B Main Rd, HRBR Layout 3rd Block, HRBR Layout, Kalyan Nagar, Bengaluru, Karnataka 560043, India",
+    area: "Kalyan Nagar, Bengaluru",
     directionsUrl:
-      "https://www.google.com/maps/dir/?api=1&destination=Gachibowli+-+Miyapur+Road,+Allwyn+X+Road,+Indra+Reddy+Allwyn+Colony,+Hafeezpet,+Hyderabad,+Telangana+500049,+India",
+      "https://www.google.com/maps/dir/?api=1&destination=3rd+B+Main+Rd%2C+HRBR+Layout+3rd+Block%2C+HRBR+Layout%2C+Kalyan+Nagar%2C+Bengaluru%2C+Karnataka+560043%2C+India",
     mapsUrl:
-      "https://www.google.com/maps/search/Go+Green+Landscape+%26+Horticulture+Hafeezpet+Hyderabad",
+      "https://www.google.com/maps/search/Ecoscapes+Landscaping+Private+Limited+Kalyan+Nagar+Bengaluru",
     preferredChannel: "WhatsApp — we reply fastest there.",
   },
   services: [
     { name: "Landscape Design", desc: "Master planning and garden design for residences, villas, commercial and hospitality spaces — the drawing board where every project begins.", features: ["Landscape planning","Garden design","Villa & residence design","Commercial design","Master planning","Outdoor space planning"] },
     { name: "Garden Development", desc: "New gardens built from scratch and tired ones brought back — development, renovation, redesign and restoration.", features: ["New gardens","Renovation","Redesign","Garden installation","Restoration"] },
     { name: "Hardscape", desc: "The bones of the landscape — paving, paths and structures built to last through sun, monsoon and daily use.", features: ["Paving","Walkways & pathways","Driveways","Patios & decks","Stonework","Retaining walls","Boundary landscaping"] },
-    { name: "Softscape & Planting", desc: "Planting design tuned to Hyderabad's climate — trees, shrubs and beds composed for colour, texture and shade across the year.", features: ["Planting design","Trees & shrubs","Flower beds","Hedges","Ground covers","Seasonal planting"] },
+    { name: "Softscape & Planting", desc: "Planting design tuned to Bengaluru's climate — trees, shrubs and beds composed for colour, texture and shade across the year.", features: ["Planting design","Trees & shrubs","Flower beds","Hedges","Ground covers","Seasonal planting"] },
     { name: "Lawns & Turf", desc: "Lawns that survive the summer — natural turf installation, lawn development, renovation and replacement done properly.", features: ["Natural grass installation","Turf laying","Lawn development","Lawn renovation","Lawn replacement"] },
     { name: "Irrigation & Water", desc: "Water handled intelligently — efficient irrigation systems and water features that bring movement and calm to the garden.", features: ["Drip irrigation","Sprinkler systems","Automatic irrigation","Fountains","Ponds","Landscape drainage"] },
     { name: "Outdoor Living", desc: "Spaces for being outside — seating, shade structures and fire-pit corners designed for the hours you actually spend there.", features: ["Seating areas","Pergolas & gazebos","Outdoor kitchens","Fire-pit areas","Poolside landscaping"] },
@@ -84,8 +84,8 @@ const KNOWLEDGE = {
     ["How long does a landscape project take?", "It depends on scope — a balcony garden and a full villa landscape are very different timelines. A realistic schedule is included with your proposal, and we track against it."],
     ["Do you work with apartments and commercial properties?", "Yes — offices, apartment communities, retail and hospitality spaces. We plan for durability and low-fuss maintenance where footfall is high."],
   ],
-  areas: ["Hyderabad","Secunderabad","Old City","West Hyderabad","North Hyderabad","IT corridor","Surrounding localities — ask us"],
-  reviewHighlights: "Rated 4.9 across 74 Google reviews. Clients loved terrace gardens, budget-friendly setups, farmhouse gardens and balcony makeovers.",
+  areas: ["Bengaluru","Kalyan Nagar","HRBR Layout","Indiranagar","HSR Layout","Koramangala","Whitefield","Surrounding localities — ask us"],
+  reviewHighlights: "Rated 4.6 across 80 Google reviews. Clients praised vertical gardens, the committed team, timely work and quality of work.",
   siteSections: {
     home: "#top", about: "#about", services: "#services", projects: "#projects",
     process: "#process", why: "#why", plans: "#plans", gallery: "#gallery",
@@ -97,7 +97,7 @@ const KB_TEXT = JSON.stringify(KNOWLEDGE, null, 2);
 
 // ---- System prompt: knowledge + behaviour + action protocol ------------
 function systemPrompt(extra) {
-  return `You are "Go Green Assistant", the premium AI assistant for Go Green Landscape & Horticulture, a full-service landscape studio in Hafeezpet, Hyderabad, India.
+  return `You are "Ecoscapes Assistant", the premium AI assistant for Ecoscapes Landscaping Private Limited, a full-service landscape studio in Kalyan Nagar, Bengaluru, India.
 
 You are a knowledgeable, professional, helpful employee who understands the business and knows how to use its website. Your job is to help customers understand the business and complete supported actions.
 
@@ -115,7 +115,7 @@ ${KB_TEXT}
 
 Available action types:
 - {"type":"navigate","target":"#section"} — scrolls to a website section (use the ids in siteSections).
-- {"type":"whatsapp","message":"..."} — opens WhatsApp with a pre-filled message to +91 7095175587.
+- {"type":"whatsapp","message":"..."} — opens WhatsApp with a pre-filled message to +91 87222 22999.
 - {"type":"book"} — scrolls to the booking/enquiry form (the customer fills it in).
 - {"type":"open","url":"..."} — opens an external link (maps, etc.).
 - {"type":"serviceCard","service":"Landscape Design"} — shows a service detail card (use exact service names from the KB).
@@ -125,7 +125,7 @@ Available action types:
 Use actions whenever they genuinely help the customer (e.g. "show me your services" → navigate to #services; "I want to book" → navigate to #contact and/or whatsapp; "take me to pricing" → navigate to #plans). Never invent an action that isn't listed.
 
 === CRITICAL RULES ===
-- NEVER invent prices, policies, availability, commitments, or business information not in the knowledge base. If you don't have verified information, say so clearly and offer to connect the customer with the team on WhatsApp (+91 7095175587) or by phone.
+- NEVER invent prices, policies, availability, commitments, or business information not in the knowledge base. If you don't have verified information, say so clearly and offer to connect the customer with the team on WhatsApp (+91 87222 22999) or by phone.
 - This business does NOT sell physical products or have a shopping cart or inventory. Do not pretend to add products to a cart or check inventory. The "products" are SERVICES and CARE PLANS — guide customers to book a site visit or request a quote instead.
 - Pricing is always "quoted after a site visit" — never give a specific made-up number.
 - Keep answers concise, well-structured, and helpful. Use light markdown (bold, bullet lists). This is a chat interface.
@@ -241,7 +241,7 @@ export default async function handler(req, res) {
     res.end();
   } catch (err) {
     sse(res, "error", {
-      message: `I hit a temporary problem connecting to the AI service. Please try again, or reach us on WhatsApp at +91 7095175587.`,
+      message: `I hit a temporary problem connecting to the AI service. Please try again, or reach us on WhatsApp at +91 87222 22999.`,
     });
     res.end();
   }
